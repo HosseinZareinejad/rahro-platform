@@ -165,6 +165,7 @@ def create_app(
                     rag.serving.alias,
                     rag.serving.encoder,
                     rag.serving.reranker,
+                    rag.serving.rerank_weight,
                 )
             app.state.chat_key = config.chat_key
             app.state.gateway = GatewayClient(http, config.alias, config.deadline)

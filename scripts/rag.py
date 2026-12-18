@@ -40,7 +40,8 @@ DENSE_EXPERIMENTS = {
 BASELINE = DENSE_EXPERIMENTS["A"]
 SELECTION_RULE = (
     "Choose best dense setup by dev Recall@5 then lower p95. D adds Qdrant BM25+RRF. "
-    "E reranks the identical D shortlist. Serve E to exercise the required hybrid/rerank path. "
+    "E reranks the identical D shortlist. Compare pure reranking with three positive rank blends "
+    "on dev. Select by Recall@5, then MRR@10, then the smaller reranker weight. "
     "Set evidence threshold on dev, balancing correct first evidence and rejection of unanswerable cases."
 )
 
@@ -76,7 +77,9 @@ async def run(args: argparse.Namespace) -> None:
             )
 
         def retriever(config: ServingConfig) -> Retriever:
-            return Retriever(db, models, config.alias, config.encoder, config.reranker)
+            return Retriever(
+                db, models, config.alias, config.encoder, config.reranker, config.rerank_weight
+            )
 
         if args.command == "ingest":
             result = await index(settings.serving)
@@ -131,7 +134,21 @@ async def run(args: argparse.Namespace) -> None:
             chosen = DENSE_EXPERIMENTS[dense]
             _, runs["D"] = await evaluate("D", chosen.model_copy(update={"mode": "hybrid"}), dev)
             rerank = chosen.model_copy(update={"mode": "rerank", "reranker": args.reranker})
-            rows, runs["E"] = await evaluate("E", rerank, dev)
+            reranking_runs = {"E": (rerank, *await evaluate("E", rerank, dev))}
+            for weight in (0.2, 0.35, 0.6):
+                name = f"E{int(weight * 100)}"
+                blended = rerank.model_copy(update={"rerank_weight": weight})
+                reranking_runs[name] = (blended, *await evaluate(name, blended, dev))
+            runs.update({name: metrics for name, (_, _, metrics) in reranking_runs.items()})
+            selected_name = max(
+                reranking_runs,
+                key=lambda name: (
+                    runs[name]["recall_at_5"],
+                    runs[name]["mrr_at_10"],
+                    -reranking_runs[name][0].rerank_weight,
+                ),
+            )
+            rerank, rows, _ = reranking_runs[selected_name]
             threshold, calibration = select_threshold(rows)
             serving = rerank.model_copy(update={"threshold": threshold, "alias": "kb_live"})
             write_json(args.output / "metrics.json", {**identity, "runs": runs})
@@ -140,6 +157,7 @@ async def run(args: argparse.Namespace) -> None:
                 {
                     **identity,
                     "dense_winner": dense,
+                    "rerank_winner": selected_name,
                     "serving": serving.model_dump(),
                     "calibration": calibration,
                 },

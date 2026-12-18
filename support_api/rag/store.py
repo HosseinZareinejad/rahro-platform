@@ -193,12 +193,14 @@ class Retriever:
         alias: str,
         encoder: Encoder,
         reranker: Reranker = "bge",
+        rerank_weight: float = 1.0,
     ) -> None:
         self.db = db
         self.models = models
         self.alias = alias
         self.encoder = encoder
         self.reranker = reranker
+        self.rerank_weight = rerank_weight
 
     async def retrieve(
         self,
@@ -225,11 +227,23 @@ class Retriever:
                 query, [hit.chunk.passage for hit in hits], self.reranker
             )
             truncated += count
+            initial_order = {hit.chunk.chunk_id: rank for rank, hit in enumerate(hits, 1)}
             hits = [
                 Hit(hit.chunk, score, hit.retrieval_score)
                 for hit, score in zip(hits, scores, strict=True)
             ]
             hits.sort(key=lambda hit: (-hit.score, -hit.retrieval_score, hit.chunk.chunk_id))
+            if self.rerank_weight < 1:
+                rescored = [
+                    (
+                        self.rerank_weight / (10 + rank)
+                        + (1 - self.rerank_weight) / (10 + initial_order[hit.chunk.chunk_id]),
+                        rank,
+                        hit,
+                    )
+                    for rank, hit in enumerate(hits, 1)
+                ]
+                hits = [entry[2] for entry in sorted(rescored, key=lambda x: (-x[0], x[1]))]
             timings["rerank"] = (time.perf_counter() - start) * 1000
         return Retrieval(hits, {name: round(ms, 3) for name, ms in timings.items()}, truncated)
 

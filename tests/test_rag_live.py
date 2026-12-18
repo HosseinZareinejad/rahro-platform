@@ -40,7 +40,7 @@ async def test_real_qdrant_ingestion_update_deletion_and_filters(tmp_path):
             again = await ingest(q, models, subset, "e5", "fixed", key, cache)
             assert first["published"] and not again["published"]
             assert again["collection"] == first["collection"] and again["chunks"] == first["chunks"]
-            retriever = Retriever(q, models, key, "e5")
+            retriever = Retriever(q, models, key, "e5", settings.serving.reranker)
             for mode in ("dense", "hybrid", "rerank"):
                 lookup = await retriever.retrieve(
                     "روز واریز تسویهٔ راننده و لغو سفر", "passenger", mode, 10

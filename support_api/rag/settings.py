@@ -14,6 +14,7 @@ class ServingConfig(BaseModel):
     strategy: Strategy = "heading"
     mode: Mode = "rerank"
     reranker: Reranker = "bge"
+    rerank_weight: float = Field(default=1.0, gt=0, le=1)
     candidate_limit: int = Field(default=16, ge=10, le=32)
     threshold: float = -3.0
     alias: str = Field(default="kb_live", pattern=r"^[a-z][a-z0-9_]{0,40}$")
