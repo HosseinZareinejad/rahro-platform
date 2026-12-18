@@ -127,3 +127,6 @@ async def test_real_chat_stream_and_abstention():
                 )
             else:
                 assert not events["citations"]["items"]
+        metrics = (await client.get("/metrics")).text
+        assert 'rahro_rag_chat_total{outcome="answered"}' in metrics
+        assert 'rahro_rag_stage_seconds_bucket{stage="rerank",le="+Inf"}' in metrics

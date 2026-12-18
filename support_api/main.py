@@ -23,6 +23,7 @@ from .gateway_client import GatewayClient, GatewayError
 from .rag.answer import generate, redact_question
 from .rag.settings import RagSettings, enabled
 from .rag.store import ModelsClient, Qdrant, RagUnavailable, Retriever
+from .rag.telemetry import RagTelemetry
 
 MAX_REQUEST = 24 << 10
 PROVIDER_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
@@ -144,6 +145,7 @@ def create_app(
             )
             rag = rag_settings or (RagSettings.from_env() if enabled() else None)
             app.state.rag_settings = rag
+            app.state.rag_metrics = RagTelemetry()
             if rag is not None:
                 db_http = await stack.enter_async_context(
                     httpx.AsyncClient(
@@ -176,6 +178,11 @@ def create_app(
     @app.get("/healthz")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.get("/metrics", include_in_schema=False)
+    async def metrics(request: Request) -> Response:
+        telemetry: RagTelemetry = request.app.state.rag_metrics
+        return Response(telemetry.render(), media_type="text/plain; version=0.0.4")
 
     @app.get("/readyz")
     async def ready(request: Request) -> JSONResponse:
@@ -263,28 +270,33 @@ def create_app(
                 yield encode_event("status", {"stage": "retrieving"})
                 retriever: Retriever = request.app.state.retriever
                 gateway: GatewayClient = request.app.state.gateway
+                telemetry: RagTelemetry = request.app.state.rag_metrics
                 try:
-                    results = await retriever.retrieve(
-                        redact_question(chat_input.message),
-                        rag.audience,
-                        rag.serving.mode,
-                        rag.serving.candidate_limit,
-                    )
+                    with anyio.fail_after(gateway.deadline):
+                        results = await retriever.retrieve(
+                            redact_question(chat_input.message),
+                            rag.audience,
+                            rag.serving.mode,
+                            rag.serving.candidate_limit,
+                        )
                     yield encode_event("status", {"stage": "generating"})
-                    grounded = await generate(
-                        gateway,
-                        chat_input.message,
-                        results,
-                        request_id,
-                        rag.serving.threshold,
-                        rag.generation,
-                    )
-                except (RagUnavailable, GatewayError) as exc:
-                    code = (
-                        f"{exc.component}_unavailable"
-                        if isinstance(exc, RagUnavailable)
-                        else exc.code
-                    )
+                    with anyio.fail_after(max(0, gateway.deadline - (time.perf_counter() - start))):
+                        grounded = await generate(
+                            gateway,
+                            chat_input.message,
+                            results,
+                            request_id,
+                            rag.serving.threshold,
+                            rag.generation,
+                        )
+                except (RagUnavailable, GatewayError, TimeoutError) as exc:
+                    if isinstance(exc, RagUnavailable):
+                        code = f"{exc.component}_unavailable"
+                    elif isinstance(exc, GatewayError):
+                        code = exc.code
+                    else:
+                        code = "rag_timeout"
+                    telemetry.record("error", {})
                     LOGGER.info("rag_failed trace_id=%s code=%s", request_id, code)
                     yield encode_event("error", {"code": code})
                     return
@@ -292,6 +304,10 @@ def create_app(
                     "citations", {"items": [source.model_dump() for source in grounded.citations]}
                 )
                 first_answer_ms = round((time.perf_counter() - start) * 1000, 3)
+                telemetry.record(
+                    "abstained" if grounded.abstain else "answered",
+                    {**results.timings_ms, "validated_answer": first_answer_ms},
+                )
                 yield encode_event("token", {"delta": grounded.answer})
                 yield encode_event(
                     "done",
