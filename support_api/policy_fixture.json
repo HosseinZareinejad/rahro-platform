@@ -1,0 +1,31 @@
+{
+  "questions": [
+    "تا چند دقیقه بعد از قبول راننده لغو رایگانه؟",
+    "سفرمو یه دقیقه بعد از قبول راننده لغو کردم، چرا ازم پول کم شد؟"
+  ],
+  "grounded_answer": {
+    "answer": "طبق قانون رهرو، لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است. برای بررسی علت کسر هزینه، اطلاعات سفر لازم است.",
+    "citations": [
+      {"chunk_id": "CANCEL_FREE_WINDOW_v2", "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است."}
+    ],
+    "abstain": false,
+    "abstain_reason": null
+  },
+  "abstention": {
+    "answer": "اطلاعات کافی برای پاسخ به این سؤال ندارم.",
+    "citations": [],
+    "abstain": true,
+    "abstain_reason": "no_fixture_evidence"
+  },
+  "superseded": {
+    "chunk_id": "CANCEL_FREE_WINDOW_v1",
+    "quote": "لغو سفر تا یک دقیقه پس از تخصیص راننده رایگان است."
+  },
+  "future_scenarios": {
+    "users": [{"id": "passenger-a"}, {"id": "passenger-b"}],
+    "rides": [
+      {"id": "R1", "user_id": "passenger-a", "seconds_until_cancel": 60, "disputed_charge": true},
+      {"id": "R2", "user_id": "passenger-b", "seconds_until_cancel": 180, "disputed_charge": false}
+    ]
+  }
+}
