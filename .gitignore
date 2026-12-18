@@ -8,3 +8,5 @@ __pycache__/
 .mypy_cache/
 *.egg-info/
 /results/local/
+/.models/
+/.cache/rag/
