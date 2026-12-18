@@ -1,6 +1,6 @@
 services:
   llama:
-    image: ghcr.io/ggml-org/llama.cpp:server
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:b5197d09c3a2c93bd2b8348b4e9c1080975213ed101f3af1b96276f27ab9a30b
     command: ["--model", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080", "--alias", "qwen-local", "--ctx-size", "4096", "--parallel", "1", "--threads", "4", "--no-webui"]
     volumes:
       - ./.models/qwen:/models:ro

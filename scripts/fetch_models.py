@@ -95,7 +95,7 @@ def main() -> None:
                 fetch(target, url, file["sha256"])
 
     with ThreadPoolExecutor(max_workers=2) as workers:
-        list(workers.map(fetch_model, args.models or ["e5", "minilm", "bge"]))
+        list(workers.map(fetch_model, args.models or ["e5"]))
 
 
 if __name__ == "__main__":

@@ -121,6 +121,14 @@ async def run(args: argparse.Namespace) -> None:
             )
             return rows, metrics
 
+        if args.command == "encoder-dev":
+            dev = load_questions("dev", articles)
+            runs = {}
+            for name in ("B", "C"):
+                _, runs[name] = await evaluate(name, DENSE_EXPERIMENTS[name], dev)
+            write_json(args.output / "metrics.json", {**identity, "runs": runs})
+            return
+
         if args.command == "dev":
             dev = load_questions("dev", articles)
             runs = {}
@@ -220,6 +228,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("ingest").add_argument("--output", type=Path)
+    sub.add_parser("encoder-dev").add_argument("--output", required=True, type=Path)
     dev_parser = sub.add_parser("dev")
     dev_parser.add_argument("--output", required=True, type=Path)
     dev_parser.add_argument("--reranker", choices=["bge", "e5_interaction"], default="bge")

@@ -22,7 +22,7 @@ test:
 	python -m pytest -q
 
 rag-deps:
-	$(RAG_COMPOSE) up --build -d qdrant models
+	$(RAG_COMPOSE) up --build --wait qdrant models
 
 ingest:
 	python -m scripts.rag ingest
@@ -31,8 +31,8 @@ rag-up:
 	$(RAG_COMPOSE) up --build --wait
 
 eval-retrieval:
-	python -m scripts.rag dev --output $(RUN_DIR)/dev
+	python -m scripts.rag dev --reranker e5_interaction --without-second-encoder --output $(RUN_DIR)/dev
 	python -m scripts.rag test --lock $(RUN_DIR)/dev/selection.json --output $(RUN_DIR)/test
 
 eval-answers:
-	python -m scripts.rag answers --lock $(RUN_DIR)/dev/selection.json --output $(RUN_DIR)/answers
+	python -m scripts.rag answers --lock $(RUN_DIR)/dev/selection.json --output $(RUN_DIR)/answers --generation extractive
