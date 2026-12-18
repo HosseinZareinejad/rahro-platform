@@ -58,8 +58,13 @@ func main() {
 func (m *mock) complete(w http.ResponseWriter, r *http.Request) {
 	m.requests.Add(1)
 	var request struct {
-		Model    string `json:"model"`
-		Stream   bool   `json:"stream"`
+		Model  string `json:"model"`
+		Stream bool   `json:"stream"`
+		Format struct {
+			JSONSchema struct {
+				Name string `json:"name"`
+			} `json:"json_schema"`
+		} `json:"response_format"`
 		Messages []struct {
 			Role    string `json:"role"`
 			Content string `json:"content"`
@@ -86,7 +91,19 @@ func (m *mock) complete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	content := "mock completion"
-	if request.Messages[0].Role == "system" {
+	if request.Format.JSONSchema.Name == "evidence_selection" {
+		var selection struct {
+			Evidence []json.RawMessage `json:"evidence"`
+		}
+		if json.Unmarshal([]byte(request.Messages[len(request.Messages)-1].Content), &selection) != nil {
+			http.Error(w, "invalid evidence fixture", http.StatusBadRequest)
+			return
+		}
+		content = `{"picks":[]}`
+		if len(selection.Evidence) != 0 {
+			content = `{"picks":[1]}`
+		}
+	} else if request.Messages[0].Role == "system" {
 		var fixture struct {
 			Questions []string `json:"questions"`
 			Answer    answer   `json:"grounded_answer"`
