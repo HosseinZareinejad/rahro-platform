@@ -1,0 +1,26 @@
+name: Gateway CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Check formatting and vet
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+      - name: Run tests with race detector
+        run: go test -race -count=3 -timeout 60s ./...
+      - name: Build runtime images
+        run: |
+          docker build --target gateway -t rahro-gateway:ci .
+          docker build --target mock -t rahro-mock:ci .
