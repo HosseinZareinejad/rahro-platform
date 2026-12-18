@@ -1,0 +1,25 @@
+{
+  "case": "model-outage",
+  "readiness": 503,
+  "transcript": [
+    [
+      "meta",
+      {
+        "trace_id": "e5d78571344a4d38912606679dea57ef",
+        "mode": "rag"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "retrieving"
+      }
+    ],
+    [
+      "error",
+      {
+        "code": "embedding_unavailable"
+      }
+    ]
+  ]
+}

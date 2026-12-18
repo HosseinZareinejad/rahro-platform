@@ -1,0 +1,121 @@
+{
+  "case": "normal",
+  "readiness": 200,
+  "answer": [
+    [
+      "meta",
+      {
+        "trace_id": "c8a5fbd720e24bca87a290083761e658",
+        "mode": "rag"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "retrieving"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "generating"
+      }
+    ],
+    [
+      "citations",
+      {
+        "items": [
+          {
+            "chunk_id": "43b99a1b-3c91-5a7a-bc17-4013460503ad",
+            "doc_id": "cancel-window",
+            "version": 2,
+            "fact_id": "cancel-window",
+            "title": "پنجرهٔ لغو رایگان",
+            "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.",
+            "char_start": 22,
+            "char_end": 72
+          }
+        ]
+      }
+    ],
+    [
+      "token",
+      {
+        "delta": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است."
+      }
+    ],
+    [
+      "done",
+      {
+        "provider": null,
+        "abstain": false,
+        "abstain_reason": null,
+        "latency_ms": 125.096,
+        "first_validated_answer_ms": 125.067,
+        "gateway_first_event_ms": null,
+        "retrieval_ms": {
+          "embed": 5.65,
+          "qdrant": 8.239,
+          "rerank": 110.704
+        },
+        "truncated_model_inputs": 0,
+        "usage": null,
+        "cost_usd": null,
+        "generation": "extractive"
+      }
+    ]
+  ],
+  "abstention": [
+    [
+      "meta",
+      {
+        "trace_id": "6df821aede4f4b5bbe843798447e6c35",
+        "mode": "rag"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "retrieving"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "generating"
+      }
+    ],
+    [
+      "citations",
+      {
+        "items": []
+      }
+    ],
+    [
+      "token",
+      {
+        "delta": "برای پاسخ دقیق به این سؤال در قوانین رهرو اطلاعات کافی پیدا نکردم. می‌توانید موضوع را از پشتیبانی پیگیری کنید."
+      }
+    ],
+    [
+      "done",
+      {
+        "provider": null,
+        "abstain": true,
+        "abstain_reason": "weak_evidence",
+        "latency_ms": 135.426,
+        "first_validated_answer_ms": 135.398,
+        "gateway_first_event_ms": null,
+        "retrieval_ms": {
+          "embed": 5.696,
+          "qdrant": 5.845,
+          "rerank": 123.442
+        },
+        "truncated_model_inputs": 0,
+        "usage": null,
+        "cost_usd": null,
+        "generation": "extractive"
+      }
+    ]
+  ]
+}

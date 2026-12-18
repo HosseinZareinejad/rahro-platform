@@ -1,0 +1,25 @@
+{
+  "case": "qdrant-outage",
+  "readiness": 503,
+  "transcript": [
+    [
+      "meta",
+      {
+        "trace_id": "1f43d2b3711343ad96b38aff9bd71777",
+        "mode": "rag"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "retrieving"
+      }
+    ],
+    [
+      "error",
+      {
+        "code": "qdrant_unavailable"
+      }
+    ]
+  ]
+}

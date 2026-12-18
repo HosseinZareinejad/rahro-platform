@@ -1,0 +1,530 @@
+{
+  "source_revision": "e405219aca485c33306563b4591771766ffc6555",
+  "dataset_sha256": {
+    "corpus": "2f5afad96aaa192ba341bfce9f152808f211a1ac06ec8ff23b8ddbdc83c91a51",
+    "dev": "a3ec3dba62d5d0b1a5cce837e29211280e1c7f67c629188662cf9d8952b28524",
+    "test": "429c0713cae1fcd48db05fc1677666e12c9ff9f7fc0f5c489d571ceb67eb99c3"
+  },
+  "model_lock": {
+    "e5": {
+      "repo": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "name": "model.onnx",
+          "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+          "bytes": 118308185
+        },
+        {
+          "path": "tokenizer.json",
+          "name": "tokenizer.json",
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "bytes": 17082730
+        }
+      ]
+    },
+    "minilm": {
+      "repo": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+      "files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "name": "model.onnx",
+          "sha256": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+          "bytes": 118308126
+        },
+        {
+          "path": "tokenizer.json",
+          "name": "tokenizer.json",
+          "sha256": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441",
+          "bytes": 17082913
+        }
+      ]
+    },
+    "bge": {
+      "repo": "onnx-community/bge-reranker-v2-m3-ONNX",
+      "revision": "6f5ff65298512715a1e669753bc754d2bc8f367b",
+      "files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "name": "model.onnx",
+          "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+          "bytes": 570727094
+        },
+        {
+          "path": "tokenizer.json",
+          "name": "tokenizer.json",
+          "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+          "bytes": 17082900
+        }
+      ]
+    },
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "files": [
+        {
+          "path": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "name": "model.gguf",
+          "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+          "bytes": 1117320736
+        }
+      ]
+    }
+  },
+  "host": "Windows-10-10.0.26300-SP0",
+  "qdrant": "1.16.3",
+  "selection_rule": "Choose best dense setup by dev Recall@5 then lower p95. D adds Qdrant BM25+RRF. E reranks the identical D shortlist. Compare pure reranking with three positive rank blends on dev. Select by Recall@5, then MRR@10, then the smaller reranker weight. Set evidence threshold on dev, balancing correct first evidence and rejection of unanswerable cases.",
+  "inference_profile": "Windows local inference CPU, ONNX Runtime 1.31.1, four intra-op threads, Qdrant in Docker, warm sequential requests",
+  "selected": {
+    "encoder": "e5",
+    "strategy": "fixed",
+    "mode": "rerank",
+    "reranker": "e5_interaction",
+    "rerank_weight": 0.2,
+    "candidate_limit": 16,
+    "threshold": 0.8023266196250916,
+    "alias": "kb_live"
+  },
+  "runs": {
+    "A": {
+      "config": {
+        "encoder": "e5",
+        "strategy": "fixed",
+        "mode": "dense",
+        "reranker": "bge",
+        "rerank_weight": 1.0,
+        "candidate_limit": 16,
+        "threshold": -3.0,
+        "alias": "kb_eval_a"
+      },
+      "index": {
+        "fingerprint": "e8207bf554d81b32a0b34b4e21a5f3390ed5c971d6e964279289d527dade37e5",
+        "collection": "kb_eval_a_e8207bf554d81b32_76c38c04",
+        "published": false,
+        "articles": 38,
+        "chunks": 70,
+        "truncated_passages": null,
+        "chunk_words": {
+          "min": 22,
+          "max": 78,
+          "mean": 50.49
+        }
+      },
+      "n": 50,
+      "answerable": 42,
+      "recall_at_5": 0.916667,
+      "recall_at_10": 0.952381,
+      "strict_recall_at_5": 0.916667,
+      "hit_at_5": 0.928571,
+      "all_facts_at_5": 0.904762,
+      "mrr_at_10": 0.827608,
+      "latency_ms": {
+        "embed": {
+          "p50": 5.545,
+          "p95": 6.283
+        },
+        "qdrant": {
+          "p50": 3.721,
+          "p95": 4.261
+        },
+        "total": {
+          "p50": 9.256,
+          "p95": 10.206
+        }
+      },
+      "truncated_inputs": 0,
+      "by_type": {
+        "colloquial": {
+          "n": 16,
+          "answerable": 16,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "strict_recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "all_facts_at_5": 1.0,
+          "mrr_at_10": 0.871875,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.486,
+              "p95": 6.125
+            },
+            "qdrant": {
+              "p50": 3.651,
+              "p95": 4.301
+            },
+            "total": {
+              "p50": 9.03,
+              "p95": 9.863
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "finglish": {
+          "n": 3,
+          "answerable": 3,
+          "recall_at_5": 0.333333,
+          "recall_at_10": 0.666667,
+          "strict_recall_at_5": 0.333333,
+          "hit_at_5": 0.333333,
+          "all_facts_at_5": 0.333333,
+          "mrr_at_10": 0.15873,
+          "latency_ms": {
+            "embed": {
+              "p50": 6.259,
+              "p95": 6.283
+            },
+            "qdrant": {
+              "p50": 3.904,
+              "p95": 3.908
+            },
+            "total": {
+              "p50": 9.83,
+              "p95": 10.206
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "formal": {
+          "n": 16,
+          "answerable": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_10": 0.9375,
+          "strict_recall_at_5": 0.9375,
+          "hit_at_5": 0.9375,
+          "all_facts_at_5": 0.9375,
+          "mrr_at_10": 0.875,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.612,
+              "p95": 6.458
+            },
+            "qdrant": {
+              "p50": 3.752,
+              "p95": 4.341
+            },
+            "total": {
+              "p50": 9.398,
+              "p95": 10.31
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "multi_hop": {
+          "n": 5,
+          "answerable": 5,
+          "recall_at_5": 0.9,
+          "recall_at_10": 1.0,
+          "strict_recall_at_5": 0.9,
+          "hit_at_5": 1.0,
+          "all_facts_at_5": 0.8,
+          "mrr_at_10": 1.0,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.992,
+              "p95": 6.206
+            },
+            "qdrant": {
+              "p50": 3.813,
+              "p95": 3.974
+            },
+            "total": {
+              "p50": 9.823,
+              "p95": 10.104
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "typo": {
+          "n": 2,
+          "answerable": 2,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "strict_recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "all_facts_at_5": 1.0,
+          "mrr_at_10": 0.666667,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.718,
+              "p95": 5.95
+            },
+            "qdrant": {
+              "p50": 3.522,
+              "p95": 3.762
+            },
+            "total": {
+              "p50": 9.256,
+              "p95": 9.264
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "unanswerable": {
+          "n": 8,
+          "answerable": 0,
+          "recall_at_5": null,
+          "recall_at_10": null,
+          "strict_recall_at_5": null,
+          "hit_at_5": null,
+          "all_facts_at_5": null,
+          "mrr_at_10": null,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.145,
+              "p95": 5.482
+            },
+            "qdrant": {
+              "p50": 3.633,
+              "p95": 3.793
+            },
+            "total": {
+              "p50": 8.773,
+              "p95": 9.213
+            }
+          },
+          "truncated_inputs": 0
+        }
+      }
+    },
+    "E": {
+      "config": {
+        "encoder": "e5",
+        "strategy": "fixed",
+        "mode": "rerank",
+        "reranker": "e5_interaction",
+        "rerank_weight": 0.2,
+        "candidate_limit": 16,
+        "threshold": 0.8023266196250916,
+        "alias": "kb_live"
+      },
+      "index": {
+        "fingerprint": "e8207bf554d81b32a0b34b4e21a5f3390ed5c971d6e964279289d527dade37e5",
+        "collection": "kb_live_e8207bf554d81b32_96a16dd6",
+        "published": true,
+        "articles": 38,
+        "chunks": 70,
+        "truncated_passages": 0,
+        "chunk_words": {
+          "min": 22,
+          "max": 78,
+          "mean": 50.49
+        }
+      },
+      "n": 50,
+      "answerable": 42,
+      "recall_at_5": 0.904762,
+      "recall_at_10": 0.952381,
+      "strict_recall_at_5": 0.904762,
+      "hit_at_5": 0.904762,
+      "all_facts_at_5": 0.904762,
+      "mrr_at_10": 0.822846,
+      "latency_ms": {
+        "embed": {
+          "p50": 5.637,
+          "p95": 6.837
+        },
+        "qdrant": {
+          "p50": 4.093,
+          "p95": 4.513
+        },
+        "rerank": {
+          "p50": 106.506,
+          "p95": 117.541
+        },
+        "total": {
+          "p50": 116.53,
+          "p95": 127.479
+        }
+      },
+      "truncated_inputs": 0,
+      "by_type": {
+        "colloquial": {
+          "n": 16,
+          "answerable": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_10": 1.0,
+          "strict_recall_at_5": 0.9375,
+          "hit_at_5": 0.9375,
+          "all_facts_at_5": 0.9375,
+          "mrr_at_10": 0.869792,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.597,
+              "p95": 5.942
+            },
+            "qdrant": {
+              "p50": 3.979,
+              "p95": 4.446
+            },
+            "rerank": {
+              "p50": 104.165,
+              "p95": 112.185
+            },
+            "total": {
+              "p50": 113.369,
+              "p95": 122.41
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "finglish": {
+          "n": 3,
+          "answerable": 3,
+          "recall_at_5": 0.333333,
+          "recall_at_10": 0.666667,
+          "strict_recall_at_5": 0.333333,
+          "hit_at_5": 0.333333,
+          "all_facts_at_5": 0.333333,
+          "mrr_at_10": 0.15873,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.453,
+              "p95": 5.917
+            },
+            "qdrant": {
+              "p50": 3.983,
+              "p95": 4.283
+            },
+            "rerank": {
+              "p50": 110.177,
+              "p95": 114.832
+            },
+            "total": {
+              "p50": 119.506,
+              "p95": 125.064
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "formal": {
+          "n": 16,
+          "answerable": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_10": 0.9375,
+          "strict_recall_at_5": 0.9375,
+          "hit_at_5": 0.9375,
+          "all_facts_at_5": 0.9375,
+          "mrr_at_10": 0.864583,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.542,
+              "p95": 6.709
+            },
+            "qdrant": {
+              "p50": 4.104,
+              "p95": 4.561
+            },
+            "rerank": {
+              "p50": 105.264,
+              "p95": 113.924
+            },
+            "total": {
+              "p50": 115.181,
+              "p95": 123.487
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "multi_hop": {
+          "n": 5,
+          "answerable": 5,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "strict_recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "all_facts_at_5": 1.0,
+          "mrr_at_10": 1.0,
+          "latency_ms": {
+            "embed": {
+              "p50": 6.165,
+              "p95": 7.242
+            },
+            "qdrant": {
+              "p50": 4.405,
+              "p95": 4.675
+            },
+            "rerank": {
+              "p50": 114.201,
+              "p95": 130.507
+            },
+            "total": {
+              "p50": 124.214,
+              "p95": 142.183
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "typo": {
+          "n": 2,
+          "answerable": 2,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "strict_recall_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "all_facts_at_5": 1.0,
+          "mrr_at_10": 0.666667,
+          "latency_ms": {
+            "embed": {
+              "p50": 6.235,
+              "p95": 6.727
+            },
+            "qdrant": {
+              "p50": 4.304,
+              "p95": 4.438
+            },
+            "rerank": {
+              "p50": 113.797,
+              "p95": 117.541
+            },
+            "total": {
+              "p50": 124.362,
+              "p95": 127.479
+            }
+          },
+          "truncated_inputs": 0
+        },
+        "unanswerable": {
+          "n": 8,
+          "answerable": 0,
+          "recall_at_5": null,
+          "recall_at_10": null,
+          "strict_recall_at_5": null,
+          "hit_at_5": null,
+          "all_facts_at_5": null,
+          "mrr_at_10": null,
+          "latency_ms": {
+            "embed": {
+              "p50": 5.595,
+              "p95": 6.837
+            },
+            "qdrant": {
+              "p50": 4.167,
+              "p95": 4.442
+            },
+            "rerank": {
+              "p50": 107.632,
+              "p95": 116.033
+            },
+            "total": {
+              "p50": 117.308,
+              "p95": 126.236
+            }
+          },
+          "truncated_inputs": 0
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "recall_at_5_delta": -0.011904761904761904,
+    "ci95": [
+      -0.036585365853658534,
+      0.0
+    ],
+    "families": 11,
+    "resamples": 2000,
+    "seed": 1701
+  }
+}

@@ -60,6 +60,8 @@ python -m pytest -q tests/test_rag_live.py
 
 Use `--generation selector` to evaluate with the local LLM profile. To test the candidate BGE and MiniLM configurations, fetch both pinned artifacts and run `python -m scripts.rag dev --reranker bge --output results/local/phase2/bge-dev`. Preserve the existing holdout record when exploring a new configuration. The answer grader compares selected fact IDs and original source spans to the dataset. Its CSV carries blank columns for independent human judgments. Model-provided usage is recorded when available. External API prices and local compute costs are left unknown.
 
+Run `python -m scripts.rag encoder-dev --output results/local/phase2/encoders` to compare E5 and MiniLM on the same heading-aware chunks. The recorded comparison used identical tokenization. The optional `scripts.check_shared_tokenizer` command reproduces that setup from the original E5 or MiniLM SentencePiece file and the two verified weight files. It checks token IDs on dev inputs before preparing a local model directory.
+
 ## Retrieval decisions
 
 - **Normalize for matching.** The same Unicode, Persian/Arabic letter, numeral and half-space rules run at index and query time. Citations retain the exact original wording. Fixed and heading-aware strategies use the same overlapped word budget and track model truncation separately.
