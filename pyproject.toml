@@ -10,3 +10,7 @@ line-length = 100
 python_version = "3.11"
 strict = true
 files = ["support_api"]
+
+[[tool.mypy.overrides]]
+module = ["numpy", "onnxruntime", "tokenizers"]
+ignore_missing_imports = true

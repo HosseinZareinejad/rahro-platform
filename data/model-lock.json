@@ -6,12 +6,14 @@
       {
         "path": "onnx/model_quantized.onnx",
         "name": "model.onnx",
-        "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+        "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        "bytes": 118308185
       },
       {
         "path": "tokenizer.json",
         "name": "tokenizer.json",
-        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "bytes": 17082730
       }
     ]
   },
@@ -22,12 +24,14 @@
       {
         "path": "onnx/model_quantized.onnx",
         "name": "model.onnx",
-        "sha256": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc"
+        "sha256": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+        "bytes": 118308126
       },
       {
         "path": "tokenizer.json",
         "name": "tokenizer.json",
-        "sha256": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441"
+        "sha256": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441",
+        "bytes": 17082913
       }
     ]
   },
@@ -38,12 +42,14 @@
       {
         "path": "onnx/model_quantized.onnx",
         "name": "model.onnx",
-        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d"
+        "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+        "bytes": 570727094
       },
       {
         "path": "tokenizer.json",
         "name": "tokenizer.json",
-        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3"
+        "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+        "bytes": 17082900
       }
     ]
   },
@@ -54,7 +60,8 @@
       {
         "path": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
         "name": "model.gguf",
-        "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+        "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "bytes": 1117320736
       }
     ]
   }

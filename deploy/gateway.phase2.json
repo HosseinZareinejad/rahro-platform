@@ -1,0 +1,8 @@
+{
+  "alias": "support-default",
+  "request_timeout": "60s",
+  "key_env": "GATEWAY_KEY",
+  "providers": [
+    {"name":"qwen-local","base_url":"http://llama:8080/v1","model":"qwen-local","timeout":"55s"}
+  ]
+}

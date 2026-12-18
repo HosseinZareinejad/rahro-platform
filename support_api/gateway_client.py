@@ -1,6 +1,8 @@
 import json
+import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
+from typing import Any
 
 import anyio
 import httpx
@@ -19,6 +21,8 @@ class GatewayError(Exception):
 class GatewayDraft:
     content: str
     provider: str
+    first_event_ms: float | None = None
+    usage: dict[str, int] | None = None
 
 
 async def event_data(chunks: AsyncIterator[bytes]) -> AsyncIterator[bytes]:
@@ -53,8 +57,16 @@ class GatewayClient:
         self.model = model
         self.deadline = deadline
 
-    async def draft(self, system_fixture: str, message: str, request_id: str) -> GatewayDraft:
-        payload = {
+    async def draft(
+        self,
+        system_fixture: str,
+        message: str,
+        request_id: str,
+        *,
+        response_format: dict[str, Any] | None = None,
+        max_tokens: int | None = None,
+    ) -> GatewayDraft:
+        payload: dict[str, Any] = {
             "model": self.model,
             "stream": True,
             "temperature": 0,
@@ -63,6 +75,11 @@ class GatewayClient:
                 {"role": "user", "content": message},
             ],
         }
+        if response_format is not None:
+            payload.update(response_format=response_format, stream_options={"include_usage": True})
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
+        start = time.perf_counter()
         try:
             with anyio.fail_after(self.deadline):
                 async with self.http.stream(
@@ -79,21 +96,28 @@ class GatewayClient:
                         raise GatewayError("invalid_model_stream")
                     if response.headers.get("x-request-id") != request_id:
                         raise GatewayError("invalid_gateway_correlation")
-                    return await self._read_draft(response)
+                    return await self._read_draft(response, start)
         except (httpx.TimeoutException, TimeoutError) as exc:
             raise GatewayError("gateway_timeout") from exc
         except httpx.RequestError as exc:
             raise GatewayError("gateway_unavailable") from exc
 
-    async def _read_draft(self, response: httpx.Response) -> GatewayDraft:
+    async def _read_draft(self, response: httpx.Response, start: float) -> GatewayDraft:
         pieces: list[str] = []
         size = 0
         stopped = False
+        first_event_ms = None
+        usage = None
         async for data in event_data(response.aiter_bytes()):
             if data == b"[DONE]":
                 if not stopped or not pieces:
                     raise GatewayError("incomplete_model_stream")
-                return GatewayDraft("".join(pieces), response.headers.get("x-gateway-provider", ""))
+                return GatewayDraft(
+                    "".join(pieces),
+                    response.headers.get("x-gateway-provider", ""),
+                    first_event_ms,
+                    usage,
+                )
             if not data:
                 continue
             try:
@@ -101,6 +125,13 @@ class GatewayClient:
             except (ValueError, RecursionError) as exc:
                 raise GatewayError("invalid_model_stream") from exc
             choices = event.get("choices") if isinstance(event, dict) else None
+            if isinstance(event, dict) and isinstance(event.get("usage"), dict):
+                counts = {
+                    key: event["usage"].get(key)
+                    for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                }
+                if all(type(value) is int and value >= 0 for value in counts.values()):
+                    usage = counts
             if choices == []:
                 continue
             if stopped or not isinstance(choices, list) or len(choices) != 1:
@@ -121,6 +152,8 @@ class GatewayClient:
             ):
                 raise GatewayError("invalid_model_stream")
             if content:
+                if first_event_ms is None:
+                    first_event_ms = round((time.perf_counter() - start) * 1000, 3)
                 try:
                     size += len(content.encode("utf-8"))
                 except UnicodeEncodeError as exc:

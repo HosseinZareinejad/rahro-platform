@@ -21,3 +21,8 @@ jobs:
       - run: python -m mypy
       - run: python -m pytest -q
       - run: docker build -t rahro-api:ci .
+      - name: Gate retrieval on pinned dev vectors
+        run: |
+          docker run -d --name qdrant-ci -p 127.0.0.1:6333:6333 qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 3 --fail --silent http://127.0.0.1:6333/readyz
+          python -m scripts.rag_gate

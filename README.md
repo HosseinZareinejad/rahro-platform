@@ -1,6 +1,8 @@
 # Rahro Persian Support API
 
-Rahro is a fictional ride-hailing support platform. Phase 1 connects an async FastAPI endpoint to an OpenAI-compatible Go gateway that routes to two deterministic upstreams. The demo answers a Persian cancellation-policy question, cites the active policy fixture and abstains on other questions.
+Rahro is a fictional ride-hailing support platform. The Persian RAG path searches Markdown policies in Qdrant, combines dense and BM25 retrieval with RRF, and reranks the shortlist. It returns source text with versioned citations. A separate local LLM mode chooses relevant evidence through the Go gateway.
+
+See the [RAG quickstart and evaluation procedure](docs/phase2.md). The commands below run the phase 1 fixture and transport demo.
 
 ## Run the demo
 
@@ -62,4 +64,4 @@ python -m mypy
 python -m pytest -q
 ```
 
-See [phase 1 decisions](docs/phase1.md) and [the verification report](results/phase1/README.md). Planned follow-up work includes Qdrant retrieval, real model inference, conversation state, MCP actions and deployment.
+See [phase 1 decisions](docs/phase1.md) and [the verification report](results/phase1/README.md). Subsequent work covers conversation state, MCP actions and deployment.

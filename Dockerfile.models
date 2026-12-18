@@ -1,0 +1,8 @@
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+WORKDIR /app
+COPY requirements.txt requirements-models.txt ./
+RUN --mount=type=cache,target=/root/.cache/pip python -m pip install --timeout 90 -r requirements-models.txt
+COPY support_api ./support_api
+USER 65532:65532
+CMD ["python", "-m", "uvicorn", "support_api.rag.inference:app", "--host", "0.0.0.0", "--port", "8010", "--no-access-log"]

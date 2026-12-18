@@ -7,7 +7,7 @@ import re
 import time
 import uuid
 from collections.abc import AsyncGenerator, AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass
 
 import anyio
@@ -20,6 +20,9 @@ from starlette.types import Receive, Scope, Send
 
 from .contracts import ChatInput, load_fixture
 from .gateway_client import GatewayClient, GatewayError
+from .rag.answer import generate, redact_question
+from .rag.settings import RagSettings, enabled
+from .rag.store import ModelsClient, Qdrant, RagUnavailable, Retriever
 
 MAX_REQUEST = 24 << 10
 PROVIDER_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
@@ -119,7 +122,9 @@ def error_response(status: int, code: str, request_id: str) -> JSONResponse:
 
 
 def create_app(
-    settings: Settings | None = None, transport: httpx.AsyncBaseTransport | None = None
+    settings: Settings | None = None,
+    transport: httpx.AsyncBaseTransport | None = None,
+    rag_settings: RagSettings | None = None,
 ) -> FastAPI:
     fixture = load_fixture()
     fixture_payload = fixture.model_dump_json()
@@ -127,13 +132,40 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         config = settings or Settings.from_env()
-        async with httpx.AsyncClient(
-            base_url=config.gateway_url.rstrip("/") + "/",
-            headers={"Authorization": f"Bearer {config.gateway_key}"},
-            timeout=httpx.Timeout(config.deadline, connect=min(config.deadline, 2.0)),
-            transport=transport,
-            trust_env=False,
-        ) as http:
+        async with AsyncExitStack() as stack:
+            http = await stack.enter_async_context(
+                httpx.AsyncClient(
+                    base_url=config.gateway_url.rstrip("/") + "/",
+                    headers={"Authorization": f"Bearer {config.gateway_key}"},
+                    timeout=httpx.Timeout(config.deadline, connect=min(config.deadline, 2.0)),
+                    transport=transport,
+                    trust_env=False,
+                )
+            )
+            rag = rag_settings or (RagSettings.from_env() if enabled() else None)
+            app.state.rag_settings = rag
+            if rag is not None:
+                db_http = await stack.enter_async_context(
+                    httpx.AsyncClient(
+                        base_url=rag.qdrant_url.rstrip("/") + "/",
+                        timeout=4,
+                        trust_env=False,
+                    )
+                )
+                model_http = await stack.enter_async_context(
+                    httpx.AsyncClient(
+                        base_url=rag.model_url.rstrip("/") + "/",
+                        timeout=httpx.Timeout(20, connect=2),
+                        trust_env=False,
+                    )
+                )
+                app.state.retriever = Retriever(
+                    Qdrant(db_http, "qdrant"),
+                    ModelsClient(model_http, "embedding"),
+                    rag.serving.alias,
+                    rag.serving.encoder,
+                    rag.serving.reranker,
+                )
             app.state.chat_key = config.chat_key
             app.state.gateway = GatewayClient(http, config.alias, config.deadline)
             yield
@@ -147,17 +179,37 @@ def create_app(
     @app.get("/readyz")
     async def ready(request: Request) -> JSONResponse:
         client: GatewayClient = request.app.state.gateway
+        rag: RagSettings | None = request.app.state.rag_settings
         try:
-            with anyio.fail_after(1):
-                result = await client.http.get("models")
-                models = result.json().get("data", []) if result.status_code == 200 else []
-                if any(
-                    isinstance(model, dict) and model.get("id") == client.model for model in models
-                ):
-                    return JSONResponse({"status": "ready"})
-        except (httpx.HTTPError, TimeoutError, ValueError, AttributeError, TypeError):
+            with anyio.fail_after(2):
+                if rag is None or rag.generation == "selector":
+                    result = await client.http.get("models")
+                    models = result.json().get("data", []) if result.status_code == 200 else []
+                    if not any(
+                        isinstance(model, dict) and model.get("id") == client.model
+                        for model in models
+                    ):
+                        return JSONResponse({"status": "gateway_unavailable"}, status_code=503)
+                if rag is not None:
+                    retriever: Retriever = request.app.state.retriever
+                    if not await retriever.models.ready(
+                        rag.serving.encoder,
+                        rag.serving.reranker,
+                    ) or not await retriever.db.resolve(rag.serving.alias):
+                        return JSONResponse({"status": "rag_not_ready"}, status_code=503)
+                return JSONResponse({"status": "ready"})
+        except (
+            httpx.HTTPError,
+            TimeoutError,
+            ValueError,
+            AttributeError,
+            TypeError,
+            RagUnavailable,
+        ):
             pass
-        return JSONResponse({"status": "gateway_unavailable"}, status_code=503)
+        return JSONResponse(
+            {"status": "rag_not_ready" if rag else "gateway_unavailable"}, status_code=503
+        )
 
     @app.post(
         "/chat",
@@ -202,7 +254,61 @@ def create_app(
 
         async def events() -> AsyncGenerator[bytes, None]:
             start = time.perf_counter()
-            yield encode_event("meta", {"trace_id": request_id, "mode": "fixture"})
+            rag: RagSettings | None = request.app.state.rag_settings
+            yield encode_event(
+                "meta", {"trace_id": request_id, "mode": "rag" if rag else "fixture"}
+            )
+            if rag is not None:
+                yield encode_event("status", {"stage": "retrieving"})
+                retriever: Retriever = request.app.state.retriever
+                gateway: GatewayClient = request.app.state.gateway
+                try:
+                    results = await retriever.retrieve(
+                        redact_question(chat_input.message),
+                        rag.audience,
+                        rag.serving.mode,
+                        rag.serving.candidate_limit,
+                    )
+                    yield encode_event("status", {"stage": "generating"})
+                    grounded = await generate(
+                        gateway,
+                        chat_input.message,
+                        results,
+                        request_id,
+                        rag.serving.threshold,
+                        rag.generation,
+                    )
+                except (RagUnavailable, GatewayError) as exc:
+                    code = (
+                        f"{exc.component}_unavailable"
+                        if isinstance(exc, RagUnavailable)
+                        else exc.code
+                    )
+                    LOGGER.info("rag_failed trace_id=%s code=%s", request_id, code)
+                    yield encode_event("error", {"code": code})
+                    return
+                yield encode_event(
+                    "citations", {"items": [source.model_dump() for source in grounded.citations]}
+                )
+                first_answer_ms = round((time.perf_counter() - start) * 1000, 3)
+                yield encode_event("token", {"delta": grounded.answer})
+                yield encode_event(
+                    "done",
+                    {
+                        "provider": grounded.provider,
+                        "abstain": grounded.abstain,
+                        "abstain_reason": grounded.abstain_reason,
+                        "latency_ms": round((time.perf_counter() - start) * 1000, 3),
+                        "first_validated_answer_ms": first_answer_ms,
+                        "gateway_first_event_ms": grounded.gateway_first_event_ms,
+                        "retrieval_ms": results.timings_ms,
+                        "truncated_model_inputs": results.truncated,
+                        "usage": grounded.usage,
+                        "cost_usd": None,
+                        "generation": rag.generation,
+                    },
+                )
+                return
             yield encode_event("status", {"stage": "generating"})
             client: GatewayClient = request.app.state.gateway
             try:
