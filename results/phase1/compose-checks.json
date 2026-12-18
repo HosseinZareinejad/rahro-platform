@@ -1,0 +1,279 @@
+{
+  "recorded_at_utc": "2026-12-18T17:56:23.109687+00:00",
+  "host": "Windows-10-10.0.26300-SP0",
+  "docker_client_server": "27.3.1 / 27.3.1",
+  "docker_compose": "2.29.7-desktop.1",
+  "source": {
+    "support_rag": "3df265a477c547167b7fd76e476b8bf0053e719e",
+    "llm_gateway": "7e85495e8decef914db967318d18e8abe0475ab2"
+  },
+  "checks": [
+    {
+      "case": "normal",
+      "trace_id": "ec2a756f18ba48fe976160556959b85c",
+      "events": [
+        "meta",
+        "status",
+        "citations",
+        "token",
+        "done"
+      ],
+      "provider": "mock-a",
+      "error": null,
+      "backup_attempted": false,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "success",
+          "status": 200,
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "case": "failure",
+      "trace_id": "f2d6b100b38643cb9828001b8bd15c8d",
+      "events": [
+        "meta",
+        "status",
+        "citations",
+        "token",
+        "done"
+      ],
+      "provider": "mock-b",
+      "error": null,
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "retryable_status",
+          "status": 503,
+          "elapsed_ms": 1
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "success",
+          "status": 200,
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "stopped",
+      "trace_id": "aae862a2f2774815ae57a8b2d352e6fc",
+      "events": [
+        "meta",
+        "status",
+        "citations",
+        "token",
+        "done"
+      ],
+      "provider": "mock-b",
+      "error": null,
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "timeout",
+          "status": 0,
+          "elapsed_ms": 2000
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "success",
+          "status": 200,
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "case": "timeout",
+      "trace_id": "3585c6cd4ee84bd98d0f481df3788619",
+      "events": [
+        "meta",
+        "status",
+        "citations",
+        "token",
+        "done"
+      ],
+      "provider": "mock-b",
+      "error": null,
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "timeout",
+          "status": 0,
+          "elapsed_ms": 2000
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "success",
+          "status": 200,
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "case": "rate_limit",
+      "trace_id": "01ce606958334b58bb2b2828b889b2ab",
+      "events": [
+        "meta",
+        "status",
+        "citations",
+        "token",
+        "done"
+      ],
+      "provider": "mock-b",
+      "error": null,
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "retryable_status",
+          "status": 429,
+          "elapsed_ms": 1
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "success",
+          "status": 200,
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "early_close",
+      "trace_id": "ae335852495740528fd55f4ded4645da",
+      "events": [
+        "meta",
+        "status",
+        "citations",
+        "token",
+        "done"
+      ],
+      "provider": "mock-b",
+      "error": null,
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "invalid_first_event",
+          "status": 0,
+          "elapsed_ms": 1
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "success",
+          "status": 200,
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "case": "cut",
+      "trace_id": "e1f7f5c55bc644cf89ce98f3ccea8d9d",
+      "events": [
+        "meta",
+        "status",
+        "error"
+      ],
+      "provider": null,
+      "error": "incomplete_model_stream",
+      "backup_attempted": false,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "incomplete_stream",
+          "status": 200,
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "case": "rejected",
+      "trace_id": "ffc8d062089e48ff93804f97db947fb7",
+      "events": [
+        "meta",
+        "status",
+        "error"
+      ],
+      "provider": null,
+      "error": "gateway_unavailable",
+      "backup_attempted": false,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "rejected_status",
+          "status": 422,
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "exhausted",
+      "trace_id": "ae0aa844a54642dfa17711521a72c927",
+      "events": [
+        "meta",
+        "status",
+        "error"
+      ],
+      "provider": null,
+      "error": "gateway_unavailable",
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "retryable_status",
+          "status": 503,
+          "elapsed_ms": 0
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "retryable_status",
+          "status": 503,
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "all_timeout",
+      "trace_id": "c5a67b3442ab403aa9604e5d787fe5cf",
+      "events": [
+        "meta",
+        "status",
+        "error"
+      ],
+      "provider": null,
+      "error": "gateway_timeout",
+      "backup_attempted": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "timeout",
+          "status": 0,
+          "elapsed_ms": 2000
+        },
+        {
+          "provider": "mock-b",
+          "outcome": "timeout",
+          "status": 0,
+          "elapsed_ms": 2000
+        }
+      ]
+    },
+    {
+      "case": "cancel",
+      "trace_id": "e42be8b4a1984c679e53b7a5b317391a",
+      "upstream_cancelled": true,
+      "gateway_attempts": [
+        {
+          "provider": "mock-a",
+          "outcome": "cancelled",
+          "status": 200,
+          "elapsed_ms": 21
+        }
+      ]
+    }
+  ]
+}
