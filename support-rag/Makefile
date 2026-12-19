@@ -1,4 +1,4 @@
-.PHONY: up down smoke verify test rag-deps rag-up ingest eval-retrieval eval-answers agent-up agent-down verify-agent eval-agent agent-gate k8s-drill
+.PHONY: up down smoke verify test rag-deps rag-up ingest eval-retrieval eval-answers agent-up agent-down verify-agent eval-agent agent-gate k8s-drill hpa-drill
 
 RAG_COMPOSE = docker compose -f compose.yaml -f compose.rag.yaml
 RUN_DIR ?= results/local/phase2
@@ -56,3 +56,6 @@ agent-gate: eval-agent
 
 k8s-drill:
 	python -m scripts.k8s_drill --output results/local/phase6
+
+hpa-drill:
+	python -m scripts.hpa_drill --output results/local/phase6/hpa

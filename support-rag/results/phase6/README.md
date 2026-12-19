@@ -14,7 +14,7 @@ The `rahro-platform` chart ([`deploy/helm/rahro-platform`](../../deploy/helm/rah
 
 Images are loaded with `kind load docker-image` and never pulled. Every container has CPU and memory requests and limits, readiness and liveness probes, a read-only root filesystem and a non-root user. The Python services also have a startup probe. The backend and API wait in an init container until Postgres accepts TCP. Secrets come from a Secret built from values (local demo credentials). Deployments use `maxUnavailable: 0, maxSurge: 1`.
 
-**Outside the cluster:** Qdrant and the E5 model service (in-cluster policy answers use the lexical stand-in), Langfuse, Prometheus, Grafana and llama.cpp. No metrics-server is installed, so there is no HPA and no autoscaling claim.
+**Outside the cluster:** Qdrant and the E5 model service (in-cluster policy answers use the lexical stand-in), Langfuse, Prometheus, Grafana and llama.cpp. metrics-server and the gateway HPA were added afterwards for the [autoscaling drill](#gateway-autoscaling-hpa).
 
 **Environment note:** Docker Desktop's VM on this laptop exposes cgroup v1, and the kubelet in Kubernetes 1.35+ refuses cgroup v1 by default. The kind config sets `failCgroupV1: false`, a deprecated mode. The first `kind create` without it failed with `kubelet is configured to not run on a host using cgroup v1`.
 
@@ -40,6 +40,27 @@ The run after rollback repeated the flow with the second passenger and their own
 3. `helm upgrade --wait --timeout 90s` failed after **90.5 s** with `resource Deployment/default/gateway not ready`, and the revision was marked `failed`.
 4. An in-cluster client called the `gateway` Service by DNS every 100 ms from before the upgrade until after recovery. **All 807 requests returned 200**, with 0 errors.
 5. `helm rollback` returned the release to the deployed state. The rollout was ready **0.5 s** after the rollback command, because the old replicas had never been removed. The unready pod was terminated.
+
+## Gateway autoscaling (HPA)
+
+Recorded afterwards on the same cluster with `python -m scripts.hpa_drill --output results/phase6/hpa`. [Report](hpa/report.json) · [Timeline every 5 s](hpa/timeline.json) · [k6 summary](hpa/k6-summary.json) · [Commands](hpa/transcript.json)
+
+- **Setup.** metrics-server v0.9.1 manifest ([`deploy/metrics-server`](../../deploy/metrics-server)) with `--kubelet-insecure-tls` for kind's self-signed kubelet certificates. registry.k8s.io was unreachable from this network, so the [mirror overlay](../../deploy/metrics-server/mirror/kustomization.yaml) used the third-party `bitnamilegacy/metrics-server:0.8.0` image. `helm upgrade --set gateway.autoscaling.enabled=true` added an `autoscaling/v2` HPA: 2–6 replicas, target 60% of the 100m CPU request, 60 s scale-down stabilization. With the HPA enabled, the Deployment omits `replicas` so Helm and the HPA do not compete.
+- **Load.** A k6 pod inside the cluster called the `gateway` Service. It ramped to 600 requests/s over 60 s, held 180 s, then stopped. The mock upstream answers after a fixed 20 ms.
+- **Result.** **130,499 requests, 0 failed, 0 dropped iterations.** Latency p50 21.1 ms, p99 22.5 ms, max 95 ms. The average rate across ramp and hold was 522 requests/s.
+
+| Time after load start | Replicas (current → desired) | Gateway CPU, % of request |
+|---|---|---:|
+| 0 s | 2 | 1% |
+| 48 s | 2 → 3 | 87% |
+| 64 s | 3 → 4 | 115% |
+| 95 s | 4 → 6 | 103% |
+| 110 s onward, under load | 6 | 53–65% |
+| 92 s after load end | 2 | 1% |
+
+The first scale-up decision came 42.7 s after the load started. The HPA reached 6 replicas, its maximum, at 105 s. Gateway CPU peaked at 125% of the request before new pods were ready. Every new pod joined the Service endpoints. Scale-down began after the 60 s stabilization window and returned to 2 replicas 92 s after the load ended.
+
+**What this does not show:** One node runs every pod, so extra gateway replicas share the same 16 vCPUs. The run shows the HPA control loop working, not added capacity. The latency stayed flat because one replica already handled this rate (phase 4: 4,800 requests/s within budget on 2 CPUs). Tuning the target for real traffic would need production CPU profiles.
 
 ## Limits
 

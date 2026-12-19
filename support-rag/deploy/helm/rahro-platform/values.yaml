@@ -16,12 +16,20 @@ secrets:
   backendMcpSecret: rahro-local-backend-mcp-secret-0000000000
   backendApiSecret: rahro-local-backend-api-secret-0000000000
   postgresPassword: rahro-local-db
+  loadtestKey: rahro-local-loadtest
 
 gateway:
   replicas: 2
   # A values change can break readiness on purpose for the rollback drill.
   redisAddr: redis:6379
   resources: {requests: {cpu: 100m, memory: 32Mi}, limits: {cpu: "1", memory: 128Mi}}
+  # CPU-based HPA; needs metrics-server. When enabled the HPA owns the replica count.
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 6
+    cpuUtilization: 60
+    scaleDownStabilizationSeconds: 60
 mock:
   delayMs: 20
   resources: {requests: {cpu: 50m, memory: 16Mi}, limits: {cpu: 500m, memory: 64Mi}}

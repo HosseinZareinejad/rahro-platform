@@ -1,0 +1,11 @@
+# metrics-server v0.9.1 (upstream components.yaml, sha256 3c7f57cd...c2a1) for the local kind cluster.
+# kind kubelets serve self-signed certificates, so this local-only patch skips kubelet TLS verification.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [components.yaml]
+patches:
+  - target: {kind: Deployment, name: metrics-server, namespace: kube-system}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls

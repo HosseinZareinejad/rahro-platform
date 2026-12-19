@@ -12,7 +12,10 @@ data:
         {"name": "mock-b", "base_url": "http://mock-b:8081/v1", "timeout": "5s"}
       ],
       "models": {"support-default": {"chain": [{"provider": "mock-a", "model": "fixture-a"}, {"provider": "mock-b", "model": "fixture-b"}]}},
-      "keys": [{"key_env": "GATEWAY_KEY", "tenant": "support-rag", "rpm": 600, "tpm": 400000, "allowed_models": ["support-default"]}],
+      "keys": [
+        {"key_env": "GATEWAY_KEY", "tenant": "support-rag", "rpm": 600, "tpm": 400000, "allowed_models": ["support-default"]},
+        {"key_env": "LOADTEST_KEY", "tenant": "loadtest", "rpm": 10000000, "tpm": 2000000000, "allowed_models": ["support-default"]}
+      ],
       "breaker": {"failures": 3, "open_for": "15s"},
       "redis": {"addr_env": "REDIS_ADDR", "on_error": "deny"}
     }
@@ -24,7 +27,9 @@ metadata:
   labels: {{- include "rahro.labels" . | nindent 4 }}
     app: gateway
 spec:
+  {{- if not .Values.gateway.autoscaling.enabled }}
   replicas: {{ .Values.gateway.replicas }}
+  {{- end }}
   revisionHistoryLimit: 5
   strategy:
     type: RollingUpdate
@@ -48,6 +53,8 @@ spec:
             - {name: REDIS_ADDR, value: {{ .Values.gateway.redisAddr | quote }}}
             - name: GATEWAY_KEY
               valueFrom: {secretKeyRef: {name: rahro-secrets, key: GATEWAY_KEY}}
+            - name: LOADTEST_KEY
+              valueFrom: {secretKeyRef: {name: rahro-secrets, key: LOADTEST_KEY}}
           ports: [{containerPort: 8080, name: http}]
           readinessProbe: {{- include "rahro.probe" (dict "path" "/readyz" "port" 8080) | nindent 12 }}
           livenessProbe: {{- include "rahro.probe" (dict "path" "/healthz" "port" 8080 "period" 10) | nindent 12 }}
@@ -66,3 +73,25 @@ metadata:
 spec:
   selector: {app: gateway}
   ports: [{port: 8080, targetPort: http, name: http}]
+{{- with .Values.gateway.autoscaling }}
+{{- if .enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gateway
+  labels: {{- include "rahro.labels" $ | nindent 4 }}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: gateway}
+  minReplicas: {{ .minReplicas }}
+  maxReplicas: {{ .maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ .cpuUtilization }}}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: {{ .scaleDownStabilizationSeconds }}
+{{- end }}
+{{- end }}

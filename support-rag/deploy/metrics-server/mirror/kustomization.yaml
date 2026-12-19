@@ -1,0 +1,10 @@
+# Same manifest, image from Docker Hub. Use this overlay only when registry.k8s.io is
+# unreachable (it was from the network this drill ran on). bitnamilegacy/metrics-server
+# is a third-party rebuild of upstream metrics-server 0.8.0, not the official image.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../base]
+images:
+  - name: registry.k8s.io/metrics-server/metrics-server
+    newName: docker.io/bitnamilegacy/metrics-server
+    newTag: 0.8.0

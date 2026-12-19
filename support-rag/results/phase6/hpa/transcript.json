@@ -1,0 +1,74 @@
+{
+ "steps": [
+  {
+   "t": 0.0,
+   "cmd": "helm --kube-context kind-rahro upgrade rahro deploy/helm/rahro-platform --set gateway.autoscaling.enabled=true --wait --timeout 5m",
+   "exit": 0,
+   "seconds": 2.4,
+   "output": "Release \"rahro\" has been upgraded. Happy Helming!\nNAME: rahro\nLAST DEPLOYED: Sat Dec 19 13:38:58 2026\nNAMESPACE: default\nSTATUS: deployed\nREVISION: 4\nDESCRIPTION: Upgrade complete\nTEST SUITE: None"
+  },
+  {
+   "t": 2.4,
+   "cmd": "kubectl --context kind-rahro rollout status deploy/gateway",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "deployment \"gateway\" successfully rolled out"
+  },
+  {
+   "t": 2.5,
+   "cmd": "kubectl --context kind-rahro get hpa gateway -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME      REFERENCE            TARGETS              MINPODS   MAXPODS   REPLICAS   AGE\ngateway   Deployment/gateway   cpu: <unknown>/60%   2         6         1          1s"
+  },
+  {
+   "t": 34.2,
+   "cmd": "kubectl --context kind-rahro delete configmap hpa-k6 --ignore-not-found",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": ""
+  },
+  {
+   "t": 34.3,
+   "cmd": "kubectl --context kind-rahro create configmap hpa-k6 --from-file=load.js=results\\phase6\\hpa\\load.js",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "configmap/hpa-k6 created"
+  },
+  {
+   "t": 34.4,
+   "cmd": "kubectl --context kind-rahro delete pod hpa-k6 --ignore-not-found",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": ""
+  },
+  {
+   "t": 49.5,
+   "cmd": "kubectl --context kind-rahro run hpa-k6 --image=grafana/k6:1.2.0 --restart=Never --overrides={\"spec\": {\"restartPolicy\": \"Never\", \"containers\": [{\"name\": \"k6\", \"image\": \"grafana/k6:1.2.0\", \"imagePullPolicy\": \"Never\", \"args\": [\"run\", \"--quiet\", \"-e\", \"RATE=600\", \"-e\", \"HOLD=180s\", \"/scripts/load.js\"], \"volumeMounts\": [{\"name\": \"s\", \"mountPath\": \"/scripts\"}], \"resources\": {\"requests\": {\"cpu\": \"500m\"}, \"limits\": {\"cpu\": \"4\"}}}], \"volumes\": [{\"name\": \"s\", \"configMap\": {\"name\": \"hpa-k6\"}}]}}",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "pod/hpa-k6 created"
+  },
+  {
+   "t": 49.6,
+   "cmd": "kubectl --context kind-rahro wait pod/hpa-k6 --for=jsonpath={.status.phase}=Succeeded --timeout=900s",
+   "exit": 0,
+   "seconds": 253.6,
+   "output": "pod/hpa-k6 condition met"
+  },
+  {
+   "t": 543.3,
+   "cmd": "kubectl --context kind-rahro describe hpa gateway",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "Name:                                                  gateway\nNamespace:                                             default\nLabels:                                                app.kubernetes.io/managed-by=Helm\n                                                       app.kubernetes.io/part-of=rahro\n                                                       helm.sh/chart=rahro-platform-0.6.0\nAnnotations:                                           meta.helm.sh/release-name: rahro\n                                                       meta.helm.sh/release-namespace: default\nCreationTimestamp:                                     Sat, 19 Dec 2026 13:38:59 +0330\nReference:                                             Deployment/gateway\nMetrics:                                               ( current / target )\n  resource cpu on pods  (as a percentage of request):  1% (1m) / 60%\nMin replicas:                                          2\nMax replicas:                                          6\nBehavior:\n  Scale Up:\n    Stabilization Window: 0 seconds\n    Select Policy: Max\n    Policies:\n      - Type: Pods     Value: 4    Period: 15 seconds\n      - Type: Percent  Value: 100  Period: 15 seconds\n  Scale Down:\n    Stabilization Window: 60 seconds\n    Select Policy: Max\n    Policies:\n      - Type: Percent  Value: 100  Period: 15 seconds\nDeployment pods:       2 current / 2 desired\nConditions:\n  Type            Status  Reason            Message\n  ----            ------  ------            -------\n  AbleToScale     True    ReadyForNewScale  recommended size matches current size\n  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero\n  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)\n  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count\nEvents:\n  Type     Reason                        Age    From                       Message\n  ----     ------                        ----   ----                       -------\n  Normal   SuccessfulRescale             9m2s   horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas\n  Warning  FailedGetResourceMetric       8m47s  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API\n  Warning  FailedComputeMetricsReplicas  8m47s  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API\n  Normal   SuccessfulRescale             7m32s  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target\n  Normal   SuccessfulRescale             7m17s  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target\n  Normal   SuccessfulRescale             6m47s  horizontal-pod-autoscaler  New size: 6; reason: cpu resource utilization (percentage of request) above target\n  Normal   SuccessfulRescale             3m2s   horizontal-pod-autoscaler  New size: 4; reason: All metrics below target\n  Normal   SuccessfulRescale             2m47s  horizontal-pod-autoscaler  New size: 2; reason: All metrics below target"
+  },
+  {
+   "t": 543.4,
+   "cmd": "kubectl --context kind-rahro delete pod hpa-k6 --wait=false",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "pod \"hpa-k6\" deleted"
+  }
+ ]
+}

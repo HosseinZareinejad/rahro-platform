@@ -1,0 +1,36 @@
+{
+  "hpa": {
+    "min": 2,
+    "max": 6,
+    "target_cpu_pct_of_request": 60,
+    "cpu_request": "100m"
+  },
+  "load": {
+    "target_rps": 600,
+    "hold": "180s",
+    "started_s": 15.0,
+    "ended_s": 268.7,
+    "requests": 130499,
+    "achieved_rps": 522.0,
+    "checks_passed_rate": 1,
+    "http_req_failed_rate": 0,
+    "dropped_iterations": 0,
+    "latency_ms": {
+      "avg": 21.22,
+      "p(50)": 21.11,
+      "p(95)": 21.91,
+      "p(99)": 22.51,
+      "max": 95.15
+    }
+  },
+  "observed": {
+    "start_replicas": 2,
+    "peak_replicas": 6,
+    "end_replicas": 2,
+    "first_scale_up_decision_s_after_load_start": 42.7,
+    "peak_reached_s_after_load_start": 105.3,
+    "back_to_min_s_after_load_end": 91.7,
+    "max_cpu_utilization_pct": 125,
+    "autoscaled": true
+  }
+}
