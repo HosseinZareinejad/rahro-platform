@@ -1,0 +1,174 @@
+{
+  "host": "Windows-10-10.0.26300-SP0",
+  "providers": {
+    "llama-a": "llama.cpp server, Qwen2.5-1.5B-Instruct Q4_K_M, CPU",
+    "llama-b": "second llama.cpp server, same model"
+  },
+  "served_models": {
+    "llama-a": [
+      "qwen-local"
+    ],
+    "llama-b": [
+      "qwen-local"
+    ]
+  },
+  "config": {
+    "request_timeout": "90s",
+    "providers": [
+      {
+        "name": "llama-a",
+        "base_url": "http://llama-a:8080/v1",
+        "timeout": "60s",
+        "capabilities": {
+          "stream": true,
+          "json_schema": true,
+          "tools": false,
+          "stream_usage": true
+        }
+      },
+      {
+        "name": "llama-b",
+        "base_url": "http://llama-b:8080/v1",
+        "timeout": "60s",
+        "capabilities": {
+          "stream": true,
+          "json_schema": true,
+          "tools": false,
+          "stream_usage": true
+        }
+      }
+    ],
+    "models": {
+      "support-default": {
+        "chain": [
+          {
+            "provider": "llama-a",
+            "model": "qwen-local"
+          },
+          {
+            "provider": "llama-b",
+            "model": "qwen-local"
+          }
+        ]
+      }
+    },
+    "keys": [
+      {
+        "key_env": "GATEWAY_KEY",
+        "tenant": "failover-drill",
+        "rpm": 6000,
+        "tpm": 4000000,
+        "allowed_models": [
+          "support-default"
+        ]
+      }
+    ],
+    "breaker": {
+      "failures": 3,
+      "open_for": "15s"
+    },
+    "retry": {
+      "attempts_per_provider": 1,
+      "backoff": "50ms",
+      "max_backoff": "500ms"
+    },
+    "redis": {
+      "addr_env": "REDIS_ADDR",
+      "on_error": "deny"
+    }
+  },
+  "outage": {
+    "workers": 2,
+    "events": [
+      {
+        "t_s": 25.719,
+        "event": "llama-a killed (SIGKILL)"
+      },
+      {
+        "t_s": 70.641,
+        "event": "llama-a container started"
+      },
+      {
+        "t_s": 84.047,
+        "event": "llama-a healthy after 13.4s"
+      }
+    ],
+    "overall": {
+      "requests": 246,
+      "succeeded": 246,
+      "failed": 0,
+      "by_provider": {
+        "llama-a": 123,
+        "llama-b": 123
+      },
+      "latency_s": {
+        "p50": 0.875,
+        "p95": 0.984,
+        "max": 9.093
+      }
+    },
+    "before_kill": {
+      "requests": 58,
+      "succeeded": 58,
+      "failed": 0,
+      "by_provider": {
+        "llama-a": 56,
+        "llama-b": 2
+      },
+      "latency_s": {
+        "p50": 0.891,
+        "p95": 0.937,
+        "max": 1.657
+      }
+    },
+    "while_a_down": {
+      "requests": 109,
+      "succeeded": 109,
+      "failed": 0,
+      "by_provider": {
+        "llama-b": 109
+      },
+      "latency_s": {
+        "p50": 0.86,
+        "p95": 0.921,
+        "max": 9.093
+      }
+    },
+    "after_a_healthy": {
+      "requests": 79,
+      "succeeded": 79,
+      "failed": 0,
+      "by_provider": {
+        "llama-b": 12,
+        "llama-a": 67
+      },
+      "latency_s": {
+        "p50": 0.89,
+        "p95": 0.985,
+        "max": 1.39
+      }
+    },
+    "first_request_back_on_a_after_healthy_s": 5.266
+  },
+  "metrics_delta": {
+    "rahro_gateway_circuit_transitions_total{provider=\"llama-a\",state=\"closed\"}": 1.0,
+    "rahro_gateway_circuit_transitions_total{provider=\"llama-a\",state=\"half_open\"}": 3.0,
+    "rahro_gateway_circuit_transitions_total{provider=\"llama-a\",state=\"open\"}": 3.0,
+    "rahro_gateway_fallbacks_total{alias=\"support-default\",provider=\"llama-b\"}": 123.0,
+    "rahro_gateway_upstream_attempts_total{outcome=\"circuit_open\",provider=\"llama-a\"}": 117.0,
+    "rahro_gateway_upstream_attempts_total{outcome=\"connection_error\",provider=\"llama-a\"}": 5.0,
+    "rahro_gateway_upstream_attempts_total{outcome=\"retryable_status\",provider=\"llama-a\"}": 1.0,
+    "rahro_gateway_upstream_attempts_total{outcome=\"success\",provider=\"llama-a\"}": 123.0,
+    "rahro_gateway_upstream_attempts_total{outcome=\"success\",provider=\"llama-b\"}": 123.0
+  },
+  "stream_cut": {
+    "provider": "llama-a",
+    "killed_after_s": 0.813,
+    "content_chunks_received": 9,
+    "partial_text": "هزینه لغو سفر گ",
+    "done_marker_seen": false,
+    "terminal_error_events": [],
+    "client_close_error": null,
+    "passed": true
+  }
+}

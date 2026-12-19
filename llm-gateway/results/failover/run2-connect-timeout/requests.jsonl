@@ -1,0 +1,271 @@
+{"i": 0, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 0.0}
+{"i": 1, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 0.0}
+{"i": 3, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.812, "sent_s": 0.844}
+{"i": 2, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.812, "sent_s": 0.844}
+{"i": 5, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 1.656}
+{"i": 4, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 1.656}
+{"i": 6, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 2.516}
+{"i": 7, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 2.516}
+{"i": 9, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 3.344}
+{"i": 8, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 3.344}
+{"i": 11, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 4.203}
+{"i": 10, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 4.203}
+{"i": 12, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 5.031}
+{"i": 13, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 5.063}
+{"i": 14, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 5.875}
+{"i": 15, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.907, "sent_s": 5.906}
+{"i": 16, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 6.734}
+{"i": 17, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 6.813}
+{"i": 18, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 7.594}
+{"i": 19, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 7.656}
+{"i": 20, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 8.438}
+{"i": 21, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 8.516}
+{"i": 22, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 9.281}
+{"i": 23, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 9.359}
+{"i": 24, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 10.125}
+{"i": 25, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 10.203}
+{"i": 26, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 11.016}
+{"i": 27, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 11.094}
+{"i": 28, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 11.859}
+{"i": 29, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 11.938}
+{"i": 30, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 12.734}
+{"i": 31, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 12.797}
+{"i": 32, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 13.578}
+{"i": 33, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 13.656}
+{"i": 34, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 14.453}
+{"i": 35, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 14.531}
+{"i": 36, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 15.313}
+{"i": 37, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 15.391}
+{"i": 38, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 16.188}
+{"i": 39, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 16.266}
+{"i": 40, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 17.047}
+{"i": 41, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 17.125}
+{"i": 42, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 17.906}
+{"i": 43, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 17.984}
+{"i": 44, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 18.797}
+{"i": 45, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 18.859}
+{"i": 46, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 19.641}
+{"i": 47, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 19.719}
+{"i": 48, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 20.5}
+{"i": 49, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 20.578}
+{"i": 50, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 21.359}
+{"i": 51, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 21.438}
+{"i": 52, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 22.219}
+{"i": 53, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 22.313}
+{"i": 54, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 23.109}
+{"i": 55, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 23.172}
+{"i": 56, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 23.969}
+{"i": 57, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 24.047}
+{"i": 58, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 1.141, "sent_s": 24.859}
+{"i": 59, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 1.078, "sent_s": 24.922}
+{"i": 60, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 1.875, "sent_s": 26.0}
+{"i": 61, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 1.875, "sent_s": 26.0}
+{"i": 63, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 27.875}
+{"i": 62, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 27.875}
+{"i": 64, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 28.719}
+{"i": 65, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 28.719}
+{"i": 66, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 29.547}
+{"i": 67, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 29.578}
+{"i": 68, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 30.375}
+{"i": 69, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 30.406}
+{"i": 70, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 31.25}
+{"i": 71, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 31.266}
+{"i": 72, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 32.094}
+{"i": 73, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 32.109}
+{"i": 74, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 32.953}
+{"i": 75, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 32.984}
+{"i": 76, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 33.797}
+{"i": 77, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 33.828}
+{"i": 78, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 34.672}
+{"i": 79, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 34.688}
+{"i": 80, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 35.516}
+{"i": 81, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 35.547}
+{"i": 82, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 36.375}
+{"i": 83, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 36.391}
+{"i": 84, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.829, "sent_s": 37.234}
+{"i": 85, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 37.266}
+{"i": 86, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 38.063}
+{"i": 87, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 38.094}
+{"i": 88, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 38.906}
+{"i": 89, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 38.938}
+{"i": 90, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 39.766}
+{"i": 91, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 39.797}
+{"i": 92, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 40.609}
+{"i": 93, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 40.688}
+{"i": 94, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 41.484}
+{"i": 95, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.828, "sent_s": 41.563}
+{"i": 96, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 1.875, "sent_s": 42.344}
+{"i": 97, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.672, "sent_s": 42.391}
+{"i": 98, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.718, "sent_s": 43.063}
+{"i": 99, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 43.781}
+{"i": 100, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 44.219}
+{"i": 101, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 44.656}
+{"i": 102, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 45.094}
+{"i": 103, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.907, "sent_s": 45.531}
+{"i": 104, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 45.953}
+{"i": 105, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 46.438}
+{"i": 106, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 46.828}
+{"i": 107, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 47.297}
+{"i": 108, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 47.688}
+{"i": 109, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 48.156}
+{"i": 110, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 48.563}
+{"i": 111, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 49.031}
+{"i": 112, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 49.422}
+{"i": 113, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 49.891}
+{"i": 114, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 50.313}
+{"i": 115, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 50.75}
+{"i": 116, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 51.188}
+{"i": 117, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 51.625}
+{"i": 118, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 52.047}
+{"i": 119, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 52.5}
+{"i": 120, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 52.922}
+{"i": 121, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 53.375}
+{"i": 122, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 53.781}
+{"i": 123, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 54.25}
+{"i": 124, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 54.672}
+{"i": 125, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 55.125}
+{"i": 126, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 55.547}
+{"i": 127, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 55.984}
+{"i": 128, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 56.422}
+{"i": 129, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 56.875}
+{"i": 130, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 57.313}
+{"i": 131, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 57.75}
+{"i": 132, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.75, "sent_s": 58.156}
+{"i": 133, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 1.844, "sent_s": 58.594}
+{"i": 134, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.657, "sent_s": 58.906}
+{"i": 135, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.796, "sent_s": 59.563}
+{"i": 136, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 60.359}
+{"i": 137, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 60.438}
+{"i": 138, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 61.234}
+{"i": 139, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 61.344}
+{"i": 140, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 62.094}
+{"i": 141, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 62.203}
+{"i": 142, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 62.953}
+{"i": 143, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 63.078}
+{"i": 144, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 63.813}
+{"i": 145, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 63.969}
+{"i": 146, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 64.688}
+{"i": 147, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 64.828}
+{"i": 148, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 65.563}
+{"i": 149, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 65.703}
+{"i": 150, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 66.422}
+{"i": 151, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 66.578}
+{"i": 152, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 67.313}
+{"i": 153, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 67.453}
+{"i": 154, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 68.156}
+{"i": 155, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 68.313}
+{"i": 156, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 69.016}
+{"i": 157, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 69.188}
+{"i": 158, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 69.891}
+{"i": 159, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 70.047}
+{"i": 160, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 70.781}
+{"i": 161, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 70.922}
+{"i": 162, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.985, "sent_s": 71.656}
+{"i": 163, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.984, "sent_s": 71.813}
+{"i": 164, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.922, "sent_s": 72.641}
+{"i": 165, "status": 200, "provider": "llama-b", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.922, "sent_s": 72.797}
+{"i": 166, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.953, "sent_s": 73.563}
+{"i": 167, "status": 200, "provider": "llama-b", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.969, "sent_s": 73.719}
+{"i": 168, "status": 200, "provider": "llama-b", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.953, "sent_s": 74.516}
+{"i": 169, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 1.453, "sent_s": 74.688}
+{"i": 170, "status": 200, "provider": "llama-b", "text": "بازپرداخت یک جمله است که طول آن حداقل 3-", "completion_tokens": 24, "latency_s": 0.937, "sent_s": 75.469}
+{"i": 171, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 1.125, "sent_s": 76.141}
+{"i": 172, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر به زمانی که سفر شما انجام می‌ش", "completion_tokens": 24, "latency_s": 1.11, "sent_s": 76.406}
+{"i": 173, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 1.047, "sent_s": 77.266}
+{"i": 174, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین امر است.", "completion_tokens": 24, "latency_s": 0.953, "sent_s": 77.516}
+{"i": 175, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 78.313}
+{"i": 176, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 78.469}
+{"i": 177, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 79.203}
+{"i": 178, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 79.359}
+{"i": 179, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 80.047}
+{"i": 180, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.907, "sent_s": 80.234}
+{"i": 181, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 80.922}
+{"i": 182, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 81.141}
+{"i": 183, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 81.797}
+{"i": 184, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 82.016}
+{"i": 185, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 82.672}
+{"i": 186, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 82.891}
+{"i": 187, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 83.547}
+{"i": 188, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 83.766}
+{"i": 189, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.937, "sent_s": 84.438}
+{"i": 190, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 84.672}
+{"i": 191, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 85.375}
+{"i": 192, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 85.531}
+{"i": 193, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 86.266}
+{"i": 194, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.907, "sent_s": 86.406}
+{"i": 195, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 87.156}
+{"i": 196, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.843, "sent_s": 87.313}
+{"i": 197, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 88.016}
+{"i": 198, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 88.156}
+{"i": 199, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 88.875}
+{"i": 200, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 89.031}
+{"i": 201, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 89.766}
+{"i": 202, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 89.922}
+{"i": 203, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 90.641}
+{"i": 204, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 90.797}
+{"i": 205, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 91.516}
+{"i": 206, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 91.656}
+{"i": 207, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 92.406}
+{"i": 208, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 92.516}
+{"i": 209, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 93.297}
+{"i": 210, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 93.391}
+{"i": 211, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 94.188}
+{"i": 212, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 94.266}
+{"i": 213, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 95.078}
+{"i": 214, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 95.156}
+{"i": 215, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 95.969}
+{"i": 216, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 96.016}
+{"i": 217, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 96.859}
+{"i": 218, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 96.891}
+{"i": 219, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 97.719}
+{"i": 220, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 97.75}
+{"i": 221, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 98.563}
+{"i": 222, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 98.594}
+{"i": 223, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 99.453}
+{"i": 224, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 99.469}
+{"i": 225, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.844, "sent_s": 100.297}
+{"i": 226, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 100.313}
+{"i": 227, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 101.141}
+{"i": 228, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 101.219}
+{"i": 229, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 102.031}
+{"i": 230, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 102.109}
+{"i": 231, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 102.906}
+{"i": 232, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 102.984}
+{"i": 233, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 103.781}
+{"i": 234, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.922, "sent_s": 103.859}
+{"i": 235, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 104.672}
+{"i": 236, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.907, "sent_s": 104.781}
+{"i": 237, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 105.578}
+{"i": 238, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 105.688}
+{"i": 239, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 106.453}
+{"i": 240, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.921, "sent_s": 106.563}
+{"i": 241, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 107.328}
+{"i": 242, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 107.484}
+{"i": 243, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 108.203}
+{"i": 244, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 108.344}
+{"i": 245, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 109.063}
+{"i": 246, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 109.203}
+{"i": 247, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 109.938}
+{"i": 248, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 110.078}
+{"i": 249, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 110.797}
+{"i": 250, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 110.953}
+{"i": 251, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 111.703}
+{"i": 252, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 111.828}
+{"i": 253, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 112.578}
+{"i": 254, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 112.688}
+{"i": 255, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 113.453}
+{"i": 256, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 113.578}
+{"i": 257, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 114.344}
+{"i": 258, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 114.453}
+{"i": 259, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.906, "sent_s": 115.25}
+{"i": 260, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.89, "sent_s": 115.344}
+{"i": 261, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.891, "sent_s": 116.156}
+{"i": 262, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 116.234}
+{"i": 263, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.859, "sent_s": 117.047}
+{"i": 264, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 117.109}
+{"i": 265, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 117.906}
+{"i": 266, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 117.984}
+{"i": 267, "status": 200, "provider": "llama-a", "text": "با پشتیبانی تماس بگیرید، می‌توانید به مناطقی", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 118.781}
+{"i": 268, "status": 200, "provider": "llama-a", "text": "هزینه لغو سفر گرفته می‌شود قبل از اقدام به س", "completion_tokens": 24, "latency_s": 0.875, "sent_s": 118.859}
+{"i": 269, "status": 200, "provider": "llama-a", "text": "اگر وسیله‌ام در ماشین جا ماند، می‌توان", "completion_tokens": 24, "latency_s": 0.86, "sent_s": 119.656}
+{"i": 270, "status": 200, "provider": "llama-a", "text": "بازپرداخت یک جمله است که شامل چندین کلمه است", "completion_tokens": 24, "latency_s": 0.829, "sent_s": 119.734}

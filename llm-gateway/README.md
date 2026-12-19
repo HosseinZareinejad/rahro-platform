@@ -2,7 +2,7 @@
 
 An OpenAI-compatible chat-completions gateway in Go for the Rahro support platform. Each model alias maps to an ordered provider chain. The gateway relays JSON and SSE, fails over before the response is committed, opens a circuit breaker on failing providers, enforces per-tenant request and token quotas in Redis, caches explicitly public FAQ answers, and records token usage and cost. The companion `support-rag` repository runs it in front of the support agent.
 
-[Phase 4 load, failure and quota results](results/phase4/README.md) · [Design decisions](docs/decisions/)
+[Phase 4 load, failure and quota results](results/phase4/README.md) · [Failover between two real llama.cpp servers](results/failover/README.md) · [Design decisions](docs/decisions/)
 
 ## Endpoints
 
@@ -22,6 +22,7 @@ Response headers: `X-Request-ID` (propagated or created), `X-Gateway-Provider` (
 
 | Section | Meaning |
 |---|---|
+| `request_timeout`, `connect_timeout` | Whole-request deadline across the chain; DNS plus TCP connect bound per attempt (default 5 s), so a vanished host fails over quickly |
 | `providers` | Name, base URL, per-attempt timeout, optional `token_env` and `capabilities` (`stream`, `json_schema`, `tools`, `stream_usage`). Incompatible providers are skipped for a request. |
 | `models` | Alias → chain of `{provider, model}`, tried in order |
 | `keys` | `key_env`, `tenant`, `rpm`, `tpm`, `allowed_models`, `allow_cache` |
@@ -60,12 +61,17 @@ curl.exe -s http://127.0.0.1:8080/v1/chat/completions -H 'Authorization: Bearer 
 
 The mocks accept `POST /control` with `{"mode":"ok|fail|rate_limit|timeout|cut|...","delay_ms":20,"chunk_delay_ms":20,"error_rate":0.3}` for failure drills. Reproduce the recorded series with `python loadtest/run_phase4.py --out results/local/phase4` (k6 runs in the pinned `grafana/k6:1.2.0` image).
 
+`deploy/compose.failover.yaml` puts the gateway in front of two llama.cpp servers running the local Qwen GGUF. `python loadtest/failover_drill.py --out results/local/failover` kills and restarts provider A under traffic and cuts a committed stream ([results](results/failover/README.md)).
+
 ## Checks
 
 ```text
 go fmt ./...
 go vet ./...
+golangci-lint run ./...
 go test -race -count=3 -timeout 300s ./...
 ```
+
+golangci-lint 2.16.0 (default linters: errcheck, govet, ineffassign, staticcheck, unused) reports 0 issues. Its first run found 11, all fixed: unchecked `Body.Close` errors, numeric HTTP status literals, raw zero-width non-joiners in string literals, a duplicated boolean expression in a test and an unused method. Without a local install: `docker run --rm -v ${PWD}:/app -w /app golangci/golangci-lint:v2.16.0 golangci-lint run ./...`.
 
 The race detector needs CGO and a C toolchain. Without a local Go install, use `docker run --rm -v ${PWD}:/src -w /src golang:1.26-alpine sh -c "apk add build-base && CGO_ENABLED=1 go test -race ./..."`.

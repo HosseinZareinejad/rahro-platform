@@ -103,7 +103,10 @@ type Config struct {
 	Alias  string `json:"alias,omitempty"`
 	KeyEnv string `json:"key_env,omitempty"`
 
-	RequestTimeout string            `json:"request_timeout"`
+	RequestTimeout string `json:"request_timeout"`
+	// ConnectTimeout bounds DNS resolution plus TCP connect for one upstream
+	// attempt, so a vanished host fails over quickly. Default 5s.
+	ConnectTimeout string            `json:"connect_timeout,omitempty"`
 	Providers      []Provider        `json:"providers"`
 	Models         map[string]*Route `json:"models,omitempty"`
 	Keys           []KeySpec         `json:"keys,omitempty"`
@@ -113,6 +116,7 @@ type Config struct {
 	Retry          *RetrySpec        `json:"retry,omitempty"`
 	Redis          *RedisSpec        `json:"redis,omitempty"`
 	timeout        time.Duration
+	connectTimeout time.Duration
 	providers      map[string]*Provider
 	revision       string
 }
@@ -145,6 +149,12 @@ func (c Config) resolve() (Config, error) {
 	c.timeout, err = parseTimeout(c.RequestTimeout, 2*time.Minute)
 	if err != nil {
 		return Config{}, fmt.Errorf("request timeout: %w", err)
+	}
+	c.connectTimeout = 5 * time.Second
+	if c.ConnectTimeout != "" {
+		if c.connectTimeout, err = parseTimeout(c.ConnectTimeout, 30*time.Second); err != nil {
+			return Config{}, fmt.Errorf("connect timeout: %w", err)
+		}
 	}
 	if len(c.Providers) < 1 || len(c.Providers) > 8 {
 		return Config{}, errors.New("configure one to eight providers")

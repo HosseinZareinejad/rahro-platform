@@ -1,0 +1,19 @@
+{
+  "request_timeout": "90s",
+  "connect_timeout": "1s",
+  "providers": [
+    {"name": "llama-a", "base_url": "http://llama-a:8080/v1", "timeout": "60s",
+     "capabilities": {"stream": true, "json_schema": true, "tools": false, "stream_usage": true}},
+    {"name": "llama-b", "base_url": "http://llama-b:8080/v1", "timeout": "60s",
+     "capabilities": {"stream": true, "json_schema": true, "tools": false, "stream_usage": true}}
+  ],
+  "models": {
+    "support-default": {"chain": [{"provider": "llama-a", "model": "qwen-local"}, {"provider": "llama-b", "model": "qwen-local"}]}
+  },
+  "keys": [
+    {"key_env": "GATEWAY_KEY", "tenant": "failover-drill", "rpm": 6000, "tpm": 4000000, "allowed_models": ["support-default"]}
+  ],
+  "breaker": {"failures": 3, "open_for": "15s"},
+  "retry": {"attempts_per_provider": 1, "backoff": "50ms", "max_backoff": "500ms"},
+  "redis": {"addr_env": "REDIS_ADDR", "on_error": "deny"}
+}

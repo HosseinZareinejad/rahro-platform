@@ -15,6 +15,7 @@ import (
 	"math"
 	mrand "math/rand/v2"
 	"mime"
+	"net"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -37,6 +38,8 @@ var requestIDPattern = regexp.MustCompile(`^[a-f0-9]{32}$`)
 type Options struct {
 	Redis redis.UniversalClient
 	Now   func() time.Time
+	// Dial replaces the upstream dialer (tests). The connect timeout still applies.
+	Dial func(ctx context.Context, network, address string) (net.Conn, error)
 }
 
 type server struct {
@@ -62,6 +65,16 @@ func NewWithOptions(config Config, logger *slog.Logger, options Options) (http.H
 		return nil, err
 	}
 	transport := http.DefaultTransport.(*http.Transport).Clone()
+	dial := options.Dial
+	if dial == nil {
+		dial = (&net.Dialer{KeepAlive: 30 * time.Second}).DialContext
+	}
+	connectTimeout := config.connectTimeout
+	transport.DialContext = func(ctx context.Context, network, address string) (net.Conn, error) {
+		ctx, cancel := context.WithTimeout(ctx, connectTimeout)
+		defer cancel()
+		return dial(ctx, network, address)
+	}
 	transport.MaxIdleConns = 512
 	transport.MaxIdleConnsPerHost = 256
 	s := &server{
@@ -565,7 +578,7 @@ func (s *server) attempt(ctx context.Context, w http.ResponseWriter, controller 
 	if err != nil {
 		return failure("connection_error")
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != 200 {
 		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 		switch {

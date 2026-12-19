@@ -1,0 +1,52 @@
+# Failover drill between two real inference servers (llama.cpp, Qwen2.5-1.5B Q4_K_M on CPU).
+#   docker compose -p rahro-failover -f deploy/compose.failover.yaml up --build --wait
+#   python loadtest/failover_drill.py --out results/failover
+# QWEN_DIR must point at the folder holding model.gguf (support-rag/.models/qwen).
+x-llama: &llama
+  image: ghcr.io/ggml-org/llama.cpp:server@sha256:b5197d09c3a2c93bd2b8348b4e9c1080975213ed101f3af1b96276f27ab9a30b
+  command: ["--model", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080", "--alias", "qwen-local",
+            "--ctx-size", "2048", "--parallel", "2", "--threads", "4", "--no-webui"]
+  volumes:
+    - ${QWEN_DIR:-../../support-rag/.models/qwen}:/models:ro
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+    interval: 2s
+    retries: 60
+  deploy:
+    resources:
+      limits: {cpus: "4", memory: 2560M}
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 15
+  llama-a:
+    <<: *llama
+    ports: ["127.0.0.1:8181:8080"]
+  llama-b:
+    <<: *llama
+    ports: ["127.0.0.1:8182:8080"]
+  gateway:
+    image: rahro/phase1-gateway:local
+    build: {context: .., target: gateway}
+    read_only: true
+    environment:
+      GATEWAY_ADDR: 0.0.0.0:8080
+      GATEWAY_CONFIG: /config/gateway.json
+      GATEWAY_KEY: ${GATEWAY_KEY:-rahro-local-gateway}
+      REDIS_ADDR: redis:6379
+    volumes:
+      - ./gateway.failover.json:/config/gateway.json:ro
+    ports: ["127.0.0.1:8180:8080"]
+    depends_on:
+      redis: {condition: service_healthy}
+      llama-a: {condition: service_healthy}
+      llama-b: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "/healthcheck", "http://127.0.0.1:8080/readyz"]
+      interval: 2s
+      retries: 15

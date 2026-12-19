@@ -1,10 +1,12 @@
 package gateway
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -161,7 +163,9 @@ func TestBreakerStateMachine(t *testing.T) {
 		t.Fatal("expected a second probe")
 	}
 	b.success()
-	if !b.allow() || !b.allow() {
+	// Two calls on purpose: a closed circuit admits every request, not just one probe.
+	first, second := b.allow(), b.allow()
+	if !first || !second {
 		t.Fatal("a successful probe must close the circuit")
 	}
 	want := "open,half_open,open,half_open,closed"
@@ -455,7 +459,7 @@ func TestAliasesKeysAndCapabilities(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	var listed struct {
 		Data []struct{ ID string } `json:"data"`
 	}
@@ -500,7 +504,59 @@ func scrape(t *testing.T, h *harness) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	body, _ := io.ReadAll(resp.Body)
 	return string(body)
+}
+
+// A provider whose host no longer answers (for example a container that was
+// removed) must fail within connect_timeout and fall back, instead of waiting
+// for the provider's full timeout.
+func TestConnectTimeoutFailsOverQuickly(t *testing.T) {
+	var goodHits counter
+	good := completionServer(t, &goodHits, always(200))
+	config := baseConfig(t, good, good)
+	config.Providers[0].BaseURL = "http://vanished.invalid:8080/v1"
+	config.Providers[0].Timeout = "10s"
+	config.RequestTimeout = "20s"
+	config.ConnectTimeout = "200ms"
+	var hung atomic.Int64
+	var dialer net.Dialer
+	dial := func(ctx context.Context, network, address string) (net.Conn, error) {
+		if strings.HasPrefix(address, "vanished.invalid") {
+			hung.Add(1)
+			<-ctx.Done() // never resolves, like a stale DNS lookup
+			return nil, ctx.Err()
+		}
+		return dialer.DialContext(ctx, network, address)
+	}
+	handler, err := NewWithOptions(config, slog.New(slog.NewTextHandler(io.Discard, nil)), Options{Dial: dial})
+	if err != nil {
+		t.Fatal(err)
+	}
+	server := httptest.NewServer(handler)
+	t.Cleanup(server.Close)
+	start := time.Now()
+	resp := post(t, &harness{server: server}, "tenant-a-key", plain)
+	elapsed := time.Since(start)
+	if resp.StatusCode != 200 || resp.Header.Get("X-Gateway-Provider") != "p2" {
+		t.Fatalf("status %d provider %q", resp.StatusCode, resp.Header.Get("X-Gateway-Provider"))
+	}
+	if hung.Load() != 1 || elapsed > 2*time.Second {
+		t.Fatalf("dial attempts %d, elapsed %s; want one bounded attempt", hung.Load(), elapsed)
+	}
+}
+
+func TestConnectTimeoutValidation(t *testing.T) {
+	srv := httptest.NewServer(http.NotFoundHandler())
+	t.Cleanup(srv.Close)
+	config := baseConfig(t, srv)
+	resolved, err := config.resolve()
+	if err != nil || resolved.connectTimeout != 5*time.Second {
+		t.Fatalf("default connect timeout %s, err %v", resolved.connectTimeout, err)
+	}
+	config.ConnectTimeout = "45s"
+	if _, err := config.resolve(); err == nil {
+		t.Fatal("a connect timeout above 30s must be rejected")
+	}
 }
