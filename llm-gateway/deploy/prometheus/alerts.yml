@@ -1,0 +1,38 @@
+groups:
+  - name: rahro-gateway
+    rules:
+      - alert: GatewayCircuitOpen
+        expr: max by (provider) (rahro_gateway_circuit_state) == 1
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: "Provider {{ $labels.provider }} circuit is open; traffic is failing over."
+      - alert: GatewayHighErrorRate
+        expr: |
+          sum(rate(rahro_gateway_requests_total{code="5xx"}[1m]))
+            / clamp_min(sum(rate(rahro_gateway_requests_total[1m])), 1e-9) > 0.05
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 5% of gateway responses are 5xx."
+      - alert: GatewayHighP99Latency
+        expr: |
+          histogram_quantile(0.99, sum by (le) (rate(rahro_gateway_request_duration_seconds_bucket{stream="false"}[1m]))) > 1
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Non-streaming p99 latency above 1 s."
+      - alert: GatewayQuotaBackendDown
+        expr: increase(rahro_gateway_ratelimit_errors_total[1m]) > 0
+        for: 15s
+        labels: {severity: critical}
+        annotations:
+          summary: "Quota checks are failing; on_error decides whether requests pass."
+  - name: rahro-agent
+    rules:
+      - alert: AgentToolErrors
+        expr: sum(increase(rahro_agent_tool_calls_total{status=~"transport_error|error"}[5m])) > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "MCP tool calls are failing."

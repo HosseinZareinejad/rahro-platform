@@ -1,0 +1,1615 @@
+{
+ "environment": {
+  "host": "Windows-10-10.0.26300-SP0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "docker": "27.3.1",
+  "docker_vm": "16 CPUs, 8187625472 bytes",
+  "gateway_limits": "2 CPUs, 256 MiB per replica (compose deploy limits)",
+  "upstream_delay_ms": 20,
+  "k6": "grafana/k6:1.2.0",
+  "gateway_commit": "f58a827",
+  "note": "k6, both gateways, mocks, Redis and Prometheus share one laptop; results compare paths, not production capacity."
+ },
+ "paired": {
+  "rate": 200,
+  "runs": [
+   {
+    "requests": 6001,
+    "achieved_rps": 149.9,
+    "ok_200": 6001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 20.85,
+     "p(90)": 21.51,
+     "p(95)": 21.69,
+     "p(99)": 22.03,
+     "max": 25.32,
+     "avg": 20.9,
+     "min": 18.73
+    },
+    "first_byte_ms": {
+     "min": 18.66,
+     "med": 20.73,
+     "p(90)": 21.35,
+     "p(95)": 21.5,
+     "p(99)": 21.79,
+     "max": 25.27,
+     "avg": 20.79
+    },
+    "name": "paired-direct-1",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627611.1031263,
+    "path": "direct",
+    "repeat": 1
+   },
+   {
+    "requests": 6001,
+    "achieved_rps": 149.9,
+    "ok_200": 6001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 21.74,
+     "p(90)": 22.42,
+     "p(95)": 22.63,
+     "p(99)": 23.2,
+     "max": 89.19,
+     "avg": 21.83,
+     "min": 19.19
+    },
+    "first_byte_ms": {
+     "med": 21.65,
+     "p(90)": 22.31,
+     "p(95)": 22.51,
+     "p(99)": 23.05,
+     "max": 89.13,
+     "avg": 21.74,
+     "min": 19.08
+    },
+    "name": "paired-proxy-1",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627652.6316845,
+    "path": "proxy",
+    "repeat": 1
+   },
+   {
+    "requests": 6001,
+    "achieved_rps": 150.0,
+    "ok_200": 6001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "p(99)": 21.97,
+     "max": 25.94,
+     "avg": 20.92,
+     "min": 19.52,
+     "med": 20.88,
+     "p(90)": 21.55,
+     "p(95)": 21.71
+    },
+    "first_byte_ms": {
+     "max": 25.71,
+     "avg": 20.81,
+     "min": 19.37,
+     "med": 20.75,
+     "p(90)": 21.4,
+     "p(95)": 21.53,
+     "p(99)": 21.77
+    },
+    "name": "paired-direct-2",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627694.2704883,
+    "path": "direct",
+    "repeat": 2
+   },
+   {
+    "requests": 6001,
+    "achieved_rps": 149.9,
+    "ok_200": 6001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 21.73,
+     "min": 19.87,
+     "med": 21.71,
+     "p(90)": 22.41,
+     "p(95)": 22.6,
+     "p(99)": 22.95,
+     "max": 29.53
+    },
+    "first_byte_ms": {
+     "p(90)": 22.3,
+     "p(95)": 22.48,
+     "p(99)": 22.83,
+     "max": 27.71,
+     "avg": 21.64,
+     "min": 19.8,
+     "med": 21.63
+    },
+    "name": "paired-proxy-2",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627735.8839269,
+    "path": "proxy",
+    "repeat": 2
+   },
+   {
+    "requests": 6001,
+    "achieved_rps": 149.9,
+    "ok_200": 6001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "p(90)": 21.5,
+     "p(95)": 21.67,
+     "p(99)": 21.95,
+     "max": 26.02,
+     "avg": 20.89,
+     "min": 18.68,
+     "med": 20.85
+    },
+    "first_byte_ms": {
+     "p(90)": 21.34,
+     "p(95)": 21.49,
+     "p(99)": 21.72,
+     "max": 25.96,
+     "avg": 20.78,
+     "min": 18.59,
+     "med": 20.73
+    },
+    "name": "paired-direct-3",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627777.5484166,
+    "path": "direct",
+    "repeat": 3
+   },
+   {
+    "requests": 6001,
+    "achieved_rps": 149.9,
+    "ok_200": 6001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "min": 20.67,
+     "med": 21.72,
+     "p(90)": 22.4,
+     "p(95)": 22.57,
+     "p(99)": 23.04,
+     "max": 30.03,
+     "avg": 21.74
+    },
+    "first_byte_ms": {
+     "avg": 21.65,
+     "min": 20.61,
+     "med": 21.64,
+     "p(90)": 22.3,
+     "p(95)": 22.46,
+     "p(99)": 22.86,
+     "max": 30.0
+    },
+    "name": "paired-proxy-3",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627819.2090273,
+    "path": "proxy",
+    "repeat": 3
+   }
+  ]
+ },
+ "steps": {
+  "budget": {
+   "p99_ms": 60.0,
+   "error_rate": 0.001,
+   "dropped": 0
+  },
+  "runs": [
+   {
+    "requests": 12001,
+    "achieved_rps": 299.9,
+    "ok_200": 12001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "max": 30.13,
+     "avg": 20.76,
+     "min": 18.56,
+     "med": 20.69,
+     "p(90)": 21.27,
+     "p(95)": 21.34,
+     "p(99)": 21.5
+    },
+    "first_byte_ms": {
+     "max": 30.1,
+     "avg": 20.69,
+     "min": 18.47,
+     "med": 20.6,
+     "p(90)": 21.2,
+     "p(95)": 21.27,
+     "p(99)": 21.4
+    },
+    "name": "step-direct-400",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "400",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627860.7757645,
+    "path": "direct",
+    "rate": 400,
+    "meets_budget": true
+   },
+   {
+    "requests": 12001,
+    "achieved_rps": 299.9,
+    "ok_200": 12001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "p(99)": 22.74,
+     "max": 35.34,
+     "avg": 21.37,
+     "min": 19.64,
+     "med": 21.31,
+     "p(90)": 21.86,
+     "p(95)": 22.0
+    },
+    "first_byte_ms": {
+     "avg": 21.3,
+     "min": 19.59,
+     "med": 21.24,
+     "p(90)": 21.79,
+     "p(95)": 21.93,
+     "p(99)": 22.59,
+     "max": 35.26
+    },
+    "name": "step-proxy-400",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "400",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627902.5656996,
+    "path": "proxy",
+    "rate": 400,
+    "meets_budget": true
+   },
+   {
+    "requests": 24001,
+    "achieved_rps": 599.7,
+    "ok_200": 24001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 20.52,
+     "p(90)": 21.1,
+     "p(95)": 21.21,
+     "p(99)": 21.43,
+     "max": 78.78,
+     "avg": 20.64,
+     "min": 18.76
+    },
+    "first_byte_ms": {
+     "avg": 20.57,
+     "min": 18.68,
+     "med": 20.46,
+     "p(90)": 21.03,
+     "p(95)": 21.15,
+     "p(99)": 21.35,
+     "max": 71.03
+    },
+    "name": "step-direct-800",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "800",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627944.3333294,
+    "path": "direct",
+    "rate": 800,
+    "meets_budget": true
+   },
+   {
+    "requests": 23989,
+    "achieved_rps": 599.4,
+    "ok_200": 23989,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 12,
+    "latency_ms": {
+     "max": 140.51,
+     "avg": 21.63,
+     "min": 19.7,
+     "med": 21.09,
+     "p(90)": 21.73,
+     "p(95)": 21.83,
+     "p(99)": 22.91
+    },
+    "first_byte_ms": {
+     "p(90)": 21.68,
+     "p(95)": 21.78,
+     "p(99)": 22.81,
+     "max": 136.14,
+     "avg": 21.57,
+     "min": 19.64,
+     "med": 21.03
+    },
+    "name": "step-proxy-800",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "800",
+     "DURATION": "30s"
+    },
+    "started_at": 1797627985.807053,
+    "path": "proxy",
+    "rate": 800,
+    "meets_budget": false
+   },
+   {
+    "requests": 48001,
+    "achieved_rps": 1199.5,
+    "ok_200": 48001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 20.59,
+     "p(90)": 21.11,
+     "p(95)": 21.25,
+     "p(99)": 21.66,
+     "max": 68.18,
+     "avg": 20.69,
+     "min": 19.09
+    },
+    "first_byte_ms": {
+     "p(95)": 21.19,
+     "p(99)": 21.55,
+     "max": 68.14,
+     "avg": 20.64,
+     "min": 19.04,
+     "med": 20.55,
+     "p(90)": 21.06
+    },
+    "name": "step-direct-1600",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "1600",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628027.4565034,
+    "path": "direct",
+    "rate": 1600,
+    "meets_budget": true
+   },
+   {
+    "requests": 48001,
+    "achieved_rps": 1199.4,
+    "ok_200": 48001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 21.05,
+     "p(90)": 21.72,
+     "p(95)": 21.85,
+     "p(99)": 23.49,
+     "max": 110.78,
+     "avg": 21.47,
+     "min": 18.99
+    },
+    "first_byte_ms": {
+     "avg": 21.43,
+     "min": 18.93,
+     "med": 21.0,
+     "p(90)": 21.68,
+     "p(95)": 21.81,
+     "p(99)": 23.45,
+     "max": 110.73
+    },
+    "name": "step-proxy-1600",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "1600",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628068.9748428,
+    "path": "proxy",
+    "rate": 1600,
+    "meets_budget": true
+   },
+   {
+    "requests": 72000,
+    "achieved_rps": 1799.2,
+    "ok_200": 72000,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "p(90)": 21.13,
+     "p(95)": 21.28,
+     "p(99)": 22.24,
+     "max": 84.08,
+     "avg": 20.7,
+     "min": 18.64,
+     "med": 20.55
+    },
+    "first_byte_ms": {
+     "p(90)": 21.08,
+     "p(95)": 21.23,
+     "p(99)": 22.07,
+     "max": 83.97,
+     "avg": 20.66,
+     "min": 18.6,
+     "med": 20.51
+    },
+    "name": "step-direct-2400",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "2400",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628110.6273518,
+    "path": "direct",
+    "rate": 2400,
+    "meets_budget": true
+   },
+   {
+    "requests": 72001,
+    "achieved_rps": 1799.1,
+    "ok_200": 72001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 21.05,
+     "p(90)": 21.73,
+     "p(95)": 21.88,
+     "p(99)": 24.06,
+     "max": 71.76,
+     "avg": 21.25,
+     "min": 19.17
+    },
+    "first_byte_ms": {
+     "max": 71.71,
+     "avg": 21.21,
+     "min": 19.13,
+     "med": 21.01,
+     "p(90)": 21.69,
+     "p(95)": 21.84,
+     "p(99)": 24.01
+    },
+    "name": "step-proxy-2400",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "2400",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628152.281672,
+    "path": "proxy",
+    "rate": 2400,
+    "meets_budget": true
+   }
+  ],
+  "highest_rate_meeting_budget": {
+   "direct": 2400,
+   "proxy": 2400
+  }
+ },
+ "streaming": {
+  "rate": 100,
+  "chunk_delay_ms": 20,
+  "runs": [
+   {
+    "requests": 3001,
+    "achieved_rps": 74.9,
+    "ok_200": 3001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 62.35,
+     "min": 60.39,
+     "med": 62.34,
+     "p(90)": 63.3,
+     "p(95)": 63.53,
+     "p(99)": 64.2,
+     "max": 76.4
+    },
+    "first_byte_ms": {
+     "p(90)": 21.54,
+     "p(95)": 21.73,
+     "p(99)": 22.05,
+     "max": 28.52,
+     "avg": 20.95,
+     "min": 19.61,
+     "med": 20.94
+    },
+    "name": "stream-direct",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "100",
+     "DURATION": "30s",
+     "STREAM": "1"
+    },
+    "started_at": 1797628193.90663,
+    "path": "direct"
+   },
+   {
+    "requests": 3001,
+    "achieved_rps": 74.9,
+    "ok_200": 3001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "p(90)": 64.61,
+     "p(95)": 64.98,
+     "p(99)": 65.75,
+     "max": 67.48,
+     "avg": 63.34,
+     "min": 60.87,
+     "med": 63.27
+    },
+    "first_byte_ms": {
+     "min": 18.91,
+     "med": 21.53,
+     "p(90)": 22.44,
+     "p(95)": 22.7,
+     "p(99)": 23.23,
+     "max": 24.76,
+     "avg": 21.57
+    },
+    "name": "stream-proxy",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "100",
+     "DURATION": "30s",
+     "STREAM": "1"
+    },
+    "started_at": 1797628235.5100915,
+    "path": "proxy"
+   }
+  ],
+  "note": "first_byte_ms is k6 http_req_waiting, the time to the first SSE byte."
+ },
+ "chaos": {
+  "requests": 12000,
+  "achieved_rps": 184.5,
+  "ok_200": 12000,
+  "status_429": 0,
+  "status_503": 0,
+  "failed_rate": 0,
+  "complete_rate": 1,
+  "dropped_iterations": 0,
+  "latency_ms": {
+   "p(99)": 43.79,
+   "max": 48.75,
+   "avg": 27.99,
+   "min": 19.93,
+   "med": 21.96,
+   "p(90)": 42.88,
+   "p(95)": 43.2
+  },
+  "first_byte_ms": {
+   "min": 19.85,
+   "med": 21.87,
+   "p(90)": 42.79,
+   "p(95)": 43.11,
+   "p(99)": 43.68,
+   "max": 48.63,
+   "avg": 27.91
+  },
+  "name": "chaos-30pct",
+  "env": {
+   "TARGET": "http://gateway:8080/v1/chat/completions",
+   "RATE": "200",
+   "DURATION": "60s",
+   "WARMUP": "5s"
+  },
+  "started_at": 1797628277.1573322,
+  "fallbacks": 3750.0,
+  "mock_a_attempts": 12523.0,
+  "mock_a_injected_errors_total": 3750
+ },
+ "outage": {
+  "requests": 12001,
+  "achieved_rps": 96.0,
+  "ok_200": 12001,
+  "status_429": 0,
+  "status_503": 0,
+  "failed_rate": 0,
+  "complete_rate": 1,
+  "dropped_iterations": 0,
+  "latency_ms": {
+   "p(95)": 24.11,
+   "p(99)": 24.66,
+   "max": 44.56,
+   "avg": 22.39,
+   "min": 19.92,
+   "med": 22.06,
+   "p(90)": 23.84
+  },
+  "first_byte_ms": {
+   "avg": 22.27,
+   "min": 19.86,
+   "med": 21.96,
+   "p(90)": 23.63,
+   "p(95)": 23.91,
+   "p(99)": 24.46,
+   "max": 44.47
+  },
+  "name": "outage",
+  "env": {
+   "TARGET": "http://gateway:8080/v1/chat/completions",
+   "RATE": "100",
+   "DURATION": "120s",
+   "WARMUP": "5s"
+  },
+  "started_at": 1797628349.721948,
+  "events": [
+   {
+    "t": 1797628374.7,
+    "event": "mock-a returns 503 for every request"
+   },
+   {
+    "t": 1797628434.8,
+    "event": "mock-a restored"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 1797628349.7,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628354.8,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628359.8,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628364.8,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628369.9,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628374.9,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628379.9,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628385.0,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "pending"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628390.0,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "pending"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628395.0,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "pending"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628400.1,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628405.1,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628410.1,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628415.2,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628420.2,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628425.2,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628430.3,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628435.3,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "1",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628440.3,
+    "alerts": [
+     {
+      "name": "GatewayCircuitOpen",
+      "state": "firing"
+     }
+    ],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628445.3,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628450.4,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628455.4,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628460.4,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628465.4,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628470.5,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628475.5,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628480.5,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628485.5,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628490.5,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   },
+   {
+    "t": 1797628495.6,
+    "alerts": [],
+    "circuit": {
+     "gateway-2:8080/mock-a": "0",
+     "gateway-2:8080/mock-b": "0",
+     "gateway:8080/mock-a": "0",
+     "gateway:8080/mock-b": "0"
+    }
+   }
+  ],
+  "alerts_fired": [
+   "GatewayCircuitOpen"
+  ]
+ },
+ "quota": {
+  "shared_quota": {
+   "requests": 301,
+   "achieved_rps": 9.7,
+   "ok_200": 79,
+   "status_429": 222,
+   "status_503": 0,
+   "failed_rate": 0.7375415282392026,
+   "complete_rate": 0.26245847176079734,
+   "dropped_iterations": 0,
+   "latency_ms": {
+    "min": 0.48,
+    "med": 1.82,
+    "p(90)": 23.88,
+    "p(95)": 25.69,
+    "p(99)": 26.77,
+    "max": 28.55,
+    "avg": 7.07
+   },
+   "first_byte_ms": {
+    "med": 1.52,
+    "p(90)": 23.67,
+    "p(95)": 25.18,
+    "p(99)": 26.47,
+    "max": 28.12,
+    "avg": 6.87,
+    "min": 0.38
+   },
+   "name": "quota-two-replicas",
+   "env": {
+    "TARGET": "http://gateway:8080/v1/chat/completions,http://gateway-2:8080/v1/chat/completions",
+    "RATE": "10",
+    "DURATION": "30s",
+    "WARMUP": "1s"
+   },
+   "started_at": 1797628497.3183792,
+   "rpm_limit": 60,
+   "note": "bucket starts full (60) and refills 1/s"
+  },
+  "redis_down": {
+   "requests": 196,
+   "achieved_rps": 17.8,
+   "ok_200": 0,
+   "status_429": 0,
+   "status_503": 196,
+   "failed_rate": 1,
+   "complete_rate": 0,
+   "dropped_iterations": 5,
+   "latency_ms": {
+    "avg": 1438.41,
+    "min": 10.97,
+    "med": 2435.21,
+    "p(90)": 2905.84,
+    "p(95)": 2907.21,
+    "p(99)": 2908.76,
+    "max": 2908.99
+   },
+   "first_byte_ms": {
+    "min": 10.89,
+    "med": 2434.5,
+    "p(90)": 2905.52,
+    "p(95)": 2906.76,
+    "p(99)": 2908.35,
+    "max": 2908.72,
+    "avg": 1438.14
+   },
+   "name": "redis-down",
+   "env": {
+    "TARGET": "http://gateway:8080/v1/chat/completions",
+    "RATE": "20",
+    "DURATION": "10s",
+    "WARMUP": "1s"
+   },
+   "started_at": 1797628533.645101,
+   "readyz_status": "503",
+   "on_error": "deny"
+  },
+  "redis_recovered": {
+   "requests": 201,
+   "achieved_rps": 18.2,
+   "ok_200": 201,
+   "status_429": 0,
+   "status_503": 0,
+   "failed_rate": 0,
+   "complete_rate": 1,
+   "dropped_iterations": 0,
+   "latency_ms": {
+    "avg": 23.17,
+    "min": 21.19,
+    "med": 21.99,
+    "p(90)": 25.86,
+    "p(95)": 26.38,
+    "p(99)": 27.44,
+    "max": 28.04
+   },
+   "first_byte_ms": {
+    "avg": 22.99,
+    "min": 21.11,
+    "med": 21.87,
+    "p(90)": 25.57,
+    "p(95)": 26.09,
+    "p(99)": 27.21,
+    "max": 27.75
+   },
+   "name": "redis-recovered",
+   "env": {
+    "TARGET": "http://gateway:8080/v1/chat/completions",
+    "RATE": "20",
+    "DURATION": "10s",
+    "WARMUP": "1s"
+   },
+   "started_at": 1797628549.9228446
+  }
+ },
+ "overhead": {
+  "p50_ms": 0.414,
+  "p90_ms": 0.853,
+  "p99_ms": 2.301,
+  "samples": 224295,
+  "definition": "gateway receipt to response written, minus upstream request-sent to body-read; histogram bucket interpolation"
+ },
+ "steps_extra": {
+  "budget": {
+   "p99_ms": 60.0,
+   "error_rate": 0.001,
+   "dropped": 0
+  },
+  "runs": [
+   {
+    "requests": 24001,
+    "achieved_rps": 599.7,
+    "ok_200": 24001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 20.63,
+     "min": 18.69,
+     "med": 20.53,
+     "p(90)": 21.12,
+     "p(95)": 21.23,
+     "p(99)": 21.48,
+     "max": 44.34
+    },
+    "first_byte_ms": {
+     "p(90)": 21.05,
+     "p(95)": 21.16,
+     "p(99)": 21.4,
+     "max": 44.16,
+     "avg": 20.57,
+     "min": 18.64,
+     "med": 20.47
+    },
+    "name": "step2-direct-800",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "800",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628601.8393486,
+    "path": "direct",
+    "rate": 800,
+    "meets_budget": true
+   },
+   {
+    "requests": 24001,
+    "achieved_rps": 599.7,
+    "ok_200": 24001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "max": 57.22,
+     "avg": 21.21,
+     "min": 19.22,
+     "med": 21.08,
+     "p(90)": 21.72,
+     "p(95)": 21.81,
+     "p(99)": 22.28
+    },
+    "first_byte_ms": {
+     "max": 57.15,
+     "avg": 21.16,
+     "min": 19.17,
+     "med": 21.03,
+     "p(90)": 21.67,
+     "p(95)": 21.76,
+     "p(99)": 22.2
+    },
+    "name": "step2-proxy-800",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "800",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628643.410689,
+    "path": "proxy",
+    "rate": 800,
+    "meets_budget": true
+   },
+   {
+    "requests": 96001,
+    "achieved_rps": 2398.9,
+    "ok_200": 96001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "med": 20.59,
+     "p(90)": 21.14,
+     "p(95)": 21.29,
+     "p(99)": 21.93,
+     "max": 65.23,
+     "avg": 20.69,
+     "min": 18.67
+    },
+    "first_byte_ms": {
+     "max": 65.19,
+     "avg": 20.65,
+     "min": 18.63,
+     "med": 20.56,
+     "p(90)": 21.1,
+     "p(95)": 21.24,
+     "p(99)": 21.76
+    },
+    "name": "step2-direct-3200",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "3200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628685.017215,
+    "path": "direct",
+    "rate": 3200,
+    "meets_budget": true
+   },
+   {
+    "requests": 96002,
+    "achieved_rps": 2398.8,
+    "ok_200": 96002,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 21.49,
+     "min": 19.46,
+     "med": 21.08,
+     "p(90)": 21.81,
+     "p(95)": 22.06,
+     "p(99)": 27.94,
+     "max": 102.63
+    },
+    "first_byte_ms": {
+     "med": 21.04,
+     "p(90)": 21.77,
+     "p(95)": 22.01,
+     "p(99)": 27.85,
+     "max": 102.55,
+     "avg": 21.45,
+     "min": 19.42
+    },
+    "name": "step2-proxy-3200",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "3200",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628726.7520113,
+    "path": "proxy",
+    "rate": 3200,
+    "meets_budget": true
+   },
+   {
+    "requests": 144003,
+    "achieved_rps": 3598.3,
+    "ok_200": 144003,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "p(90)": 21.31,
+     "p(95)": 21.54,
+     "p(99)": 23.11,
+     "max": 128.22,
+     "avg": 20.88,
+     "min": 18.7,
+     "med": 20.64
+    },
+    "first_byte_ms": {
+     "med": 20.59,
+     "p(90)": 21.24,
+     "p(95)": 21.45,
+     "p(99)": 22.87,
+     "max": 128.17,
+     "avg": 20.82,
+     "min": 18.68
+    },
+    "name": "step2-direct-4800",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "4800",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628768.3627453,
+    "path": "direct",
+    "rate": 4800,
+    "meets_budget": true
+   },
+   {
+    "requests": 144001,
+    "achieved_rps": 3597.8,
+    "ok_200": 144001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 21.89,
+     "min": 20.02,
+     "med": 21.18,
+     "p(90)": 22.82,
+     "p(95)": 25.03,
+     "p(99)": 33.98,
+     "max": 112.28
+    },
+    "first_byte_ms": {
+     "min": 19.99,
+     "med": 21.14,
+     "p(90)": 22.77,
+     "p(95)": 24.97,
+     "p(99)": 33.9,
+     "max": 112.18,
+     "avg": 21.84
+    },
+    "name": "step2-proxy-4800",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "4800",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628810.0338733,
+    "path": "proxy",
+    "rate": 4800,
+    "meets_budget": true
+   }
+  ],
+  "highest_rate_meeting_budget": {
+   "direct": 4800,
+   "proxy": 4800
+  }
+ },
+ "steps_high": {
+  "budget": {
+   "p99_ms": 60.0,
+   "error_rate": 0.001,
+   "dropped": 0
+  },
+  "runs": [
+   {
+    "requests": 192005,
+    "achieved_rps": 4797.9,
+    "ok_200": 192005,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 20.91,
+     "min": 18.6,
+     "med": 20.7,
+     "p(90)": 21.46,
+     "p(95)": 21.76,
+     "p(99)": 24.16,
+     "max": 85.66
+    },
+    "first_byte_ms": {
+     "med": 20.63,
+     "p(90)": 21.37,
+     "p(95)": 21.62,
+     "p(99)": 23.63,
+     "max": 85.62,
+     "avg": 20.83,
+     "min": 18.53
+    },
+    "name": "step3-direct-6400",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "6400",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628863.6564114,
+    "path": "direct",
+    "rate": 6400,
+    "meets_budget": true
+   },
+   {
+    "requests": 191801,
+    "achieved_rps": 4792.5,
+    "ok_200": 191801,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 201,
+    "latency_ms": {
+     "avg": 23.15,
+     "min": 19.13,
+     "med": 21.34,
+     "p(90)": 27.02,
+     "p(95)": 30.49,
+     "p(99)": 40.51,
+     "max": 153.53
+    },
+    "first_byte_ms": {
+     "min": 19.04,
+     "med": 21.29,
+     "p(90)": 26.97,
+     "p(95)": 30.43,
+     "p(99)": 40.41,
+     "max": 152.47,
+     "avg": 23.1
+    },
+    "name": "step3-proxy-6400",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "6400",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628905.8271987,
+    "path": "proxy",
+    "rate": 6400,
+    "meets_budget": false
+   },
+   {
+    "requests": 239999,
+    "achieved_rps": 5996.9,
+    "ok_200": 239999,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 20.84,
+     "min": 18.73,
+     "med": 20.64,
+     "p(90)": 21.4,
+     "p(95)": 21.7,
+     "p(99)": 25.01,
+     "max": 61.55
+    },
+    "first_byte_ms": {
+     "p(95)": 21.58,
+     "p(99)": 24.51,
+     "max": 61.52,
+     "avg": 20.77,
+     "min": 18.68,
+     "med": 20.58,
+     "p(90)": 21.32
+    },
+    "name": "step3-direct-8000",
+    "env": {
+     "TARGET": "http://mock-a:8081/v1/chat/completions",
+     "RATE": "8000",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628947.803678,
+    "path": "direct",
+    "rate": 8000,
+    "meets_budget": true
+   },
+   {
+    "requests": 240001,
+    "achieved_rps": 5996.7,
+    "ok_200": 240001,
+    "status_429": 0,
+    "status_503": 0,
+    "failed_rate": 0,
+    "complete_rate": 1,
+    "dropped_iterations": 0,
+    "latency_ms": {
+     "avg": 25.82,
+     "min": 20.4,
+     "med": 21.8,
+     "p(90)": 34.83,
+     "p(95)": 40.75,
+     "p(99)": 75.45,
+     "max": 130.44
+    },
+    "first_byte_ms": {
+     "max": 130.33,
+     "avg": 25.76,
+     "min": 20.37,
+     "med": 21.75,
+     "p(90)": 34.75,
+     "p(95)": 40.59,
+     "p(99)": 75.3
+    },
+    "name": "step3-proxy-8000",
+    "env": {
+     "TARGET": "http://gateway:8080/v1/chat/completions",
+     "RATE": "8000",
+     "DURATION": "30s"
+    },
+    "started_at": 1797628989.69125,
+    "path": "proxy",
+    "rate": 8000,
+    "meets_budget": false
+   }
+  ],
+  "highest_rate_meeting_budget": {
+   "direct": 8000,
+   "proxy": 0
+  }
+ }
+}
