@@ -20,6 +20,10 @@ jobs:
       - run: python -m ruff check .
       - run: python -m mypy
       - run: python -m pytest -q
+      - name: Agent scenarios, red team and release gate
+        run: |
+          python -m scripts.eval_agent --output results/local/agent-ci
+          python -m scripts.agent_gate results/local/agent-ci/metrics.json
       - run: docker build -t rahro-api:ci .
       - name: Gate retrieval on pinned dev vectors
         run: |

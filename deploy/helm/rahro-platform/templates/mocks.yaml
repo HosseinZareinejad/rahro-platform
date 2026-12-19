@@ -1,0 +1,40 @@
+{{- range $name := list "mock-a" "mock-b" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "rahro.labels" $ | nindent 4 }}
+    app: {{ $name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: {{ $name }}}
+  template:
+    metadata:
+      labels: {app: {{ $name }}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65532}
+      containers:
+        - name: mock
+          image: {{ $.Values.images.mock }}
+          imagePullPolicy: {{ $.Values.pullPolicy }}
+          env:
+            - {name: MOCK_ADDR, value: "0.0.0.0:8081"}
+            - {name: MOCK_ENABLE_STATS, value: "1"}
+            - {name: MOCK_DELAY_MS, value: {{ $.Values.mock.delayMs | quote }}}
+          ports: [{containerPort: 8081, name: http}]
+          readinessProbe: {{- include "rahro.probe" (dict "path" "/healthz" "port" 8081) | nindent 12 }}
+          livenessProbe: {{- include "rahro.probe" (dict "path" "/healthz" "port" 8081 "period" 10) | nindent 12 }}
+          resources: {{- toYaml $.Values.mock.resources | nindent 12 }}
+          securityContext: {readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "rahro.labels" $ | nindent 4 }}
+spec:
+  selector: {app: {{ $name }}}
+  ports: [{port: 8081, targetPort: http, name: http}]
+---
+{{- end }}

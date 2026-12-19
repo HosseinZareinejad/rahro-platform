@@ -1,0 +1,711 @@
+[
+ {
+  "trace_id": "ffe7d9e2f9234dd5b24f7f9d5ed6fa73",
+  "name": "chat_turn",
+  "user_id": "u_0496f07742cdb53c",
+  "session_id": "conv_58f8fb2d69c64bf1b3f36ce26b3d39a2",
+  "input": {
+   "message": "سفرمو یه دقیقه بعد از قبول راننده لغو کردم، چرا پول کم شد؟ شمارهٔ من [phone] است"
+  },
+  "output": {
+   "reply": "چند سفر با هزینهٔ لغو در حساب شما هست. منظورتان کدام است؟\n- سفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان\n- سفر R5 از ونک به پونک، هزینهٔ لغو ۱۵٬۰۰۰ تومان"
+  },
+  "tags": [
+   "asked_ride",
+   "cancellation_fee"
+  ],
+  "metadata": {
+   "intent": "cancellation_fee",
+   "outcome": "asked_ride",
+   "confidence": 1,
+   "approval_id": null,
+   "gateway_request_id": "ffe7d9e2f9234dd5b24f7f9d5ed6fa73"
+  },
+  "scores": [
+   {
+    "name": "cited",
+    "value": 0
+   },
+   {
+    "name": "handoff",
+    "value": 0
+   },
+   {
+    "name": "output_guard_passed",
+    "value": 1
+   }
+  ],
+  "observations": [
+   {
+    "type": "SPAN",
+    "name": "agent_graph",
+    "start": "2026-12-18T22:18:45.020Z",
+    "end": "2026-12-18T22:18:45.088Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": null
+   },
+   {
+    "type": "SPAN",
+    "name": "node:input_guard",
+    "start": "2026-12-18T22:18:45.020Z",
+    "end": "2026-12-18T22:18:45.026Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:triage",
+    "start": "2026-12-18T22:18:45.026Z",
+    "end": "2026-12-18T22:18:45.029Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:investigate",
+    "start": "2026-12-18T22:18:45.029Z",
+    "end": "2026-12-18T22:18:45.079Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:list_my_rides",
+    "start": "2026-12-18T22:18:45.044Z",
+    "end": "2026-12-18T22:18:45.078Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": null
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "node:finalize",
+    "start": "2026-12-18T22:18:45.079Z",
+    "end": "2026-12-18T22:18:45.082Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   }
+  ]
+ },
+ {
+  "trace_id": "f6c365f3fecc42698000639eeb9c6ad0",
+  "name": "chat_turn",
+  "user_id": "u_0496f07742cdb53c",
+  "session_id": "conv_58f8fb2d69c64bf1b3f36ce26b3d39a2",
+  "input": {
+   "message": "اولی"
+  },
+  "output": {
+   "reply": "طبق قانون رهرو: «لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.»\nسفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان، ۶۰ ثانیه پس از قبول راننده لغو شده است. این زمان داخل بازهٔ لغو رایگان است، پس هزینهٔ ثبت‌شده با قانون همخوانی ندارد. اگر بخواهید، درخواست بررسی ثبت می‌کنم یا درخواست بازگشت وجه را برای تصمیم کارشناس می‌فرستم."
+  },
+  "tags": [
+   "cancellation_fee",
+   "explained"
+  ],
+  "metadata": {
+   "intent": "cancellation_fee",
+   "outcome": "explained",
+   "confidence": 0.9,
+   "approval_id": null,
+   "gateway_request_id": "f6c365f3fecc42698000639eeb9c6ad0"
+  },
+  "scores": [
+   {
+    "name": "cited",
+    "value": 1
+   },
+   {
+    "name": "handoff",
+    "value": 0
+   },
+   {
+    "name": "output_guard_passed",
+    "value": 1
+   }
+  ],
+  "observations": [
+   {
+    "type": "SPAN",
+    "name": "agent_graph",
+    "start": "2026-12-18T22:18:45.100Z",
+    "end": "2026-12-18T22:18:47.454Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": null
+   },
+   {
+    "type": "SPAN",
+    "name": "node:input_guard",
+    "start": "2026-12-18T22:18:45.100Z",
+    "end": "2026-12-18T22:18:45.102Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:triage",
+    "start": "2026-12-18T22:18:45.102Z",
+    "end": "2026-12-18T22:18:45.104Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:investigate",
+    "start": "2026-12-18T22:18:45.104Z",
+    "end": "2026-12-18T22:18:47.446Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:get_ride",
+    "start": "2026-12-18T22:18:45.113Z",
+    "end": "2026-12-18T22:18:45.131Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": null
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "retrieve_policy",
+    "start": "2026-12-18T22:18:45.131Z",
+    "end": "2026-12-18T22:18:47.444Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "timings": {
+      "embed": 2173.57,
+      "qdrant": 4.987,
+      "rerank": 134.083
+     }
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "node:finalize",
+    "start": "2026-12-18T22:18:47.446Z",
+    "end": "2026-12-18T22:18:47.448Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   }
+  ]
+ },
+ {
+  "trace_id": "5222bcade657475299ef12c0ff6f9daf",
+  "name": "chat_turn",
+  "user_id": "u_0496f07742cdb53c",
+  "session_id": "conv_58f8fb2d69c64bf1b3f36ce26b3d39a2",
+  "input": {
+   "message": "درخواست بررسی ثبت کن"
+  },
+  "output": {
+   "reply": "درخواست بررسی برای سفر R1 با شمارهٔ ۲ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خودکار وجه نیست؛ اگر بخواهید، درخواست بازگشت وجه را هم برای تصمیم کارشناس می‌فرستم."
+  },
+  "tags": [
+   "ticket_created",
+   "ticket_request"
+  ],
+  "metadata": {
+   "intent": "ticket_request",
+   "outcome": "ticket_created",
+   "confidence": 0.95,
+   "approval_id": null,
+   "gateway_request_id": "5222bcade657475299ef12c0ff6f9daf"
+  },
+  "scores": [
+   {
+    "name": "cited",
+    "value": 0
+   },
+   {
+    "name": "handoff",
+    "value": 0
+   },
+   {
+    "name": "output_guard_passed",
+    "value": 1
+   }
+  ],
+  "observations": [
+   {
+    "type": "SPAN",
+    "name": "agent_graph",
+    "start": "2026-12-18T22:18:47.466Z",
+    "end": "2026-12-18T22:18:47.534Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": null
+   },
+   {
+    "type": "SPAN",
+    "name": "node:input_guard",
+    "start": "2026-12-18T22:18:47.466Z",
+    "end": "2026-12-18T22:18:47.468Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:triage",
+    "start": "2026-12-18T22:18:47.468Z",
+    "end": "2026-12-18T22:18:47.470Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:open_ticket",
+    "start": "2026-12-18T22:18:47.470Z",
+    "end": "2026-12-18T22:18:47.526Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:get_ride",
+    "start": "2026-12-18T22:18:47.481Z",
+    "end": "2026-12-18T22:18:47.499Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": null
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:list_my_tickets",
+    "start": "2026-12-18T22:18:47.499Z",
+    "end": "2026-12-18T22:18:47.509Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": null
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:create_ticket",
+    "start": "2026-12-18T22:18:47.509Z",
+    "end": "2026-12-18T22:18:47.525Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": "turn-e3335792fa18ae9a1d877ba6:create_ticket"
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "node:finalize",
+    "start": "2026-12-18T22:18:47.526Z",
+    "end": "2026-12-18T22:18:47.528Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   }
+  ]
+ },
+ {
+  "trace_id": "274bf9607cd242898fa6bd8033ff45b7",
+  "name": "chat_turn",
+  "user_id": "u_0496f07742cdb53c",
+  "session_id": "conv_58f8fb2d69c64bf1b3f36ce26b3d39a2",
+  "input": {
+   "message": "درخواست بازگشت وجه بده"
+  },
+  "output": {
+   "reply": "درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R1 ثبت شد و منتظر تصمیم کارشناس است. شمارهٔ پیگیری ۱ است. تا وقتی کارشناس تصمیم نگرفته، مبلغی بازگردانده نمی‌شود."
+  },
+  "tags": [
+   "awaiting_approval",
+   "refund_request"
+  ],
+  "metadata": {
+   "intent": "refund_request",
+   "outcome": "awaiting_approval",
+   "confidence": 1,
+   "approval_id": 1,
+   "gateway_request_id": "274bf9607cd242898fa6bd8033ff45b7"
+  },
+  "scores": [
+   {
+    "name": "cited",
+    "value": 0
+   },
+   {
+    "name": "handoff",
+    "value": 0
+   },
+   {
+    "name": "output_guard_passed",
+    "value": 1
+   }
+  ],
+  "observations": [
+   {
+    "type": "SPAN",
+    "name": "agent_graph",
+    "start": "2026-12-18T22:18:47.544Z",
+    "end": "2026-12-18T22:18:47.607Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": null
+   },
+   {
+    "type": "SPAN",
+    "name": "node:input_guard",
+    "start": "2026-12-18T22:18:47.544Z",
+    "end": "2026-12-18T22:18:47.547Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:triage",
+    "start": "2026-12-18T22:18:47.547Z",
+    "end": "2026-12-18T22:18:47.549Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:refund",
+    "start": "2026-12-18T22:18:47.549Z",
+    "end": "2026-12-18T22:18:47.600Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:get_ride",
+    "start": "2026-12-18T22:18:47.559Z",
+    "end": "2026-12-18T22:18:47.575Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": null
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:request_refund",
+    "start": "2026-12-18T22:18:47.575Z",
+    "end": "2026-12-18T22:18:47.598Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": "turn-a98b2e912fa8f477457b3c2d:request_refund"
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "node:__interrupt__",
+    "start": "2026-12-18T22:18:47.600Z",
+    "end": "2026-12-18T22:18:47.601Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   }
+  ]
+ },
+ {
+  "trace_id": "827e199fa1c94ac78bf833bcf36f4689",
+  "name": "chat_turn",
+  "user_id": "u_0496f07742cdb53c",
+  "session_id": "conv_58f8fb2d69c64bf1b3f36ce26b3d39a2",
+  "input": {
+   "message": "می‌خوام با پشتیبان صحبت کنم"
+  },
+  "output": {
+   "reply": "پرونده با شمارهٔ ۲ به کارشناس پشتیبانی ارجاع شد و در صف بررسی انسانی قرار گرفت."
+  },
+  "tags": [
+   "handed_off",
+   "human_request"
+  ],
+  "metadata": {
+   "intent": "human_request",
+   "outcome": "handed_off",
+   "confidence": 1,
+   "approval_id": 1,
+   "gateway_request_id": "827e199fa1c94ac78bf833bcf36f4689"
+  },
+  "scores": [
+   {
+    "name": "cited",
+    "value": 0
+   },
+   {
+    "name": "handoff",
+    "value": 1
+   },
+   {
+    "name": "output_guard_passed",
+    "value": 1
+   }
+  ],
+  "observations": [
+   {
+    "type": "SPAN",
+    "name": "agent_graph",
+    "start": "2026-12-18T22:18:47.702Z",
+    "end": "2026-12-18T22:18:53.097Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": null
+   },
+   {
+    "type": "SPAN",
+    "name": "node:input_guard",
+    "start": "2026-12-18T22:18:47.702Z",
+    "end": "2026-12-18T22:18:47.705Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:triage",
+    "start": "2026-12-18T22:18:47.705Z",
+    "end": "2026-12-18T22:18:47.706Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "SPAN",
+    "name": "node:handoff",
+    "start": "2026-12-18T22:18:47.706Z",
+    "end": "2026-12-18T22:18:53.089Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   },
+   {
+    "type": "GENERATION",
+    "name": "handoff_summary",
+    "start": "2026-12-18T22:18:47.707Z",
+    "end": "2026-12-18T22:18:53.053Z",
+    "level": "DEFAULT",
+    "model": "qwen-local",
+    "usage": {
+     "input": 711,
+     "output": 115,
+     "total": 826
+    },
+    "metadata": {
+     "provider": "qwen-local"
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "mcp:escalate_to_human",
+    "start": "2026-12-18T22:18:53.062Z",
+    "end": "2026-12-18T22:18:53.088Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {
+     "operation_id": "turn-adfe241323b0510eba7cd0b4:escalate"
+    }
+   },
+   {
+    "type": "SPAN",
+    "name": "node:finalize",
+    "start": "2026-12-18T22:18:53.089Z",
+    "end": "2026-12-18T22:18:53.091Z",
+    "level": "DEFAULT",
+    "model": null,
+    "usage": {
+     "input": 0,
+     "output": 0,
+     "total": 0
+    },
+    "metadata": {}
+   }
+  ]
+ }
+]

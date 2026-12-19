@@ -1,0 +1,36 @@
+# Local kind deployment. Images are loaded with `kind load docker-image`, never pulled.
+images:
+  gateway: rahro/phase1-gateway:local
+  mock: rahro/phase1-mock:local
+  api: rahro/agent-api:local
+  redis: redis:7.4-alpine
+  postgres: postgres:17-alpine
+pullPolicy: Never
+
+# Demo credentials only. Override with --set or a private values file.
+secrets:
+  gatewayKey: rahro-local-gateway
+  chatPrincipals: rahro-local-chat-a=passenger-a,rahro-local-chat-b=passenger-b
+  operatorKeys: rahro-local-operator=operator-1
+  mcpTokenSecret: rahro-local-mcp-token-secret-000000000000
+  backendMcpSecret: rahro-local-backend-mcp-secret-0000000000
+  backendApiSecret: rahro-local-backend-api-secret-0000000000
+  postgresPassword: rahro-local-db
+
+gateway:
+  replicas: 2
+  # A values change can break readiness on purpose for the rollback drill.
+  redisAddr: redis:6379
+  resources: {requests: {cpu: 100m, memory: 32Mi}, limits: {cpu: "1", memory: 128Mi}}
+mock:
+  delayMs: 20
+  resources: {requests: {cpu: 50m, memory: 16Mi}, limits: {cpu: 500m, memory: 64Mi}}
+api:
+  replicas: 1
+  resources: {requests: {cpu: 200m, memory: 192Mi}, limits: {cpu: "1", memory: 512Mi}}
+backend:
+  resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 384Mi}}
+mcp:
+  resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 384Mi}}
+postgres:
+  storage: 1Gi

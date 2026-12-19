@@ -1,0 +1,14 @@
+{
+  "request_timeout": "120s",
+  "providers": [
+    {"name": "qwen-local", "base_url": "http://rahro-llama:8080/v1", "timeout": "110s",
+     "capabilities": {"stream": true, "json_schema": true, "tools": false, "stream_usage": true}}
+  ],
+  "models": {
+    "support-default": {"chain": [{"provider": "qwen-local", "model": "qwen-local"}]}
+  },
+  "keys": [
+    {"key_env": "GATEWAY_KEY", "tenant": "support-rag", "rpm": 600, "tpm": 2000000, "allowed_models": ["support-default"]}
+  ],
+  "breaker": {"failures": 5, "open_for": "10s"}
+}

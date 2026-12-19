@@ -1,0 +1,6 @@
+{
+ "candidate": "results\\local\\agent-ci-normal\\metrics.json",
+ "baseline": "results\\phase5\\agent-lexical\\metrics.json",
+ "passed": true,
+ "failures": []
+}

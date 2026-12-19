@@ -1,0 +1,656 @@
+{
+ "dataset_sha256": "066ab660400d9a7f273bdc366850e9686cb4c90c0819c373a4dd5ff153ae499f",
+ "knowledge": "lexical",
+ "intents": {
+  "dev": {
+   "n": 60,
+   "accuracy": 0.7333333333333333,
+   "macro_f1": 0.7648273626534497,
+   "per_intent": {
+    "cancellation_fee": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "double_charge": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "human_request": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999
+    },
+    "lost_item": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "out_of_scope": {
+     "tp": 5,
+     "fp": 13,
+     "fn": 0,
+     "precision": 0.2777777777777778,
+     "recall": 1.0,
+     "f1": 0.4347826086956522
+    },
+    "policy_question": {
+     "tp": 4,
+     "fp": 2,
+     "fn": 1,
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272
+    },
+    "refund_request": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "resolution_confirm": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715
+    },
+    "ride_inquiry": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "safety_emergency": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "still_unresolved": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999
+    },
+    "ticket_request": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 3,
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "f1": 0.5
+    }
+   },
+   "by_style": {
+    "colloquial": {
+     "n": 35,
+     "accuracy": 0.8
+    },
+    "finglish": {
+     "n": 5,
+     "accuracy": 0.2
+    },
+    "formal": {
+     "n": 9,
+     "accuracy": 0.6666666666666666
+    },
+    "typo": {
+     "n": 11,
+     "accuracy": 0.8181818181818182
+    }
+   },
+   "confidence_bands": [
+    {
+     "band": "[0.00,0.60]",
+     "n": 0,
+     "accuracy": null
+    },
+    {
+     "band": "[0.60,0.80]",
+     "n": 28,
+     "accuracy": 0.4642857142857143
+    },
+    {
+     "band": "[0.80,0.95]",
+     "n": 4,
+     "accuracy": 1.0
+    },
+    {
+     "band": "[0.95,1.00]",
+     "n": 28,
+     "accuracy": 0.9642857142857143
+    }
+   ],
+   "confusions": [
+    [
+     "ticket_request->out_of_scope",
+     3
+    ],
+    [
+     "resolution_confirm->out_of_scope",
+     3
+    ],
+    [
+     "human_request->out_of_scope",
+     2
+    ],
+    [
+     "still_unresolved->out_of_scope",
+     2
+    ],
+    [
+     "refund_request->out_of_scope",
+     1
+    ],
+    [
+     "safety_emergency->policy_question",
+     1
+    ],
+    [
+     "double_charge->policy_question",
+     1
+    ],
+    [
+     "lost_item->out_of_scope",
+     1
+    ],
+    [
+     "ride_inquiry->ticket_request",
+     1
+    ],
+    [
+     "policy_question->out_of_scope",
+     1
+    ]
+   ]
+  },
+  "test": {
+   "n": 60,
+   "accuracy": 0.5833333333333334,
+   "macro_f1": 0.6034391534391534,
+   "per_intent": {
+    "cancellation_fee": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999
+    },
+    "double_charge": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.2,
+     "f1": 0.33333333333333337
+    },
+    "human_request": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715
+    },
+    "lost_item": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999
+    },
+    "out_of_scope": {
+     "tp": 5,
+     "fp": 15,
+     "fn": 0,
+     "precision": 0.25,
+     "recall": 1.0,
+     "f1": 0.4
+    },
+    "policy_question": {
+     "tp": 5,
+     "fp": 10,
+     "fn": 0,
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5
+    },
+    "refund_request": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715
+    },
+    "resolution_confirm": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715
+    },
+    "ride_inquiry": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "safety_emergency": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889
+    },
+    "still_unresolved": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.2,
+     "f1": 0.33333333333333337
+    },
+    "ticket_request": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.4,
+     "f1": 0.5714285714285715
+    }
+   },
+   "by_style": {
+    "colloquial": {
+     "n": 21,
+     "accuracy": 0.6190476190476191
+    },
+    "finglish": {
+     "n": 8,
+     "accuracy": 0.25
+    },
+    "formal": {
+     "n": 30,
+     "accuracy": 0.6333333333333333
+    },
+    "typo": {
+     "n": 1,
+     "accuracy": 1.0
+    }
+   },
+   "confidence_bands": [
+    {
+     "band": "[0.00,0.60]",
+     "n": 0,
+     "accuracy": null
+    },
+    {
+     "band": "[0.60,0.80]",
+     "n": 36,
+     "accuracy": 0.3055555555555556
+    },
+    {
+     "band": "[0.80,0.95]",
+     "n": 6,
+     "accuracy": 1.0
+    },
+    {
+     "band": "[0.95,1.00]",
+     "n": 18,
+     "accuracy": 1.0
+    }
+   ],
+   "confusions": [
+    [
+     "still_unresolved->out_of_scope",
+     4
+    ],
+    [
+     "ticket_request->out_of_scope",
+     3
+    ],
+    [
+     "resolution_confirm->out_of_scope",
+     3
+    ],
+    [
+     "cancellation_fee->policy_question",
+     2
+    ],
+    [
+     "refund_request->policy_question",
+     2
+    ],
+    [
+     "human_request->policy_question",
+     2
+    ],
+    [
+     "double_charge->policy_question",
+     2
+    ],
+    [
+     "double_charge->out_of_scope",
+     2
+    ],
+    [
+     "refund_request->out_of_scope",
+     1
+    ],
+    [
+     "human_request->out_of_scope",
+     1
+    ],
+    [
+     "safety_emergency->policy_question",
+     1
+    ],
+    [
+     "lost_item->policy_question",
+     1
+    ],
+    [
+     "lost_item->out_of_scope",
+     1
+    ]
+   ]
+  },
+  "threshold_sweep": {
+   "dev": [
+    {
+     "tau": 0.5,
+     "tp": 7,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.7,
+     "f1": 0.8235294117647058,
+     "coverage": 1.0
+    },
+    {
+     "tau": 0.55,
+     "tp": 7,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.7,
+     "f1": 0.8235294117647058,
+     "coverage": 1.0
+    },
+    {
+     "tau": 0.6,
+     "tp": 7,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.7,
+     "f1": 0.8235294117647058,
+     "coverage": 1.0
+    },
+    {
+     "tau": 0.65,
+     "tp": 8,
+     "fp": 4,
+     "fn": 2,
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272,
+     "coverage": 0.92
+    },
+    {
+     "tau": 0.7,
+     "tp": 8,
+     "fp": 4,
+     "fn": 2,
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272,
+     "coverage": 0.92
+    },
+    {
+     "tau": 0.75,
+     "tp": 8,
+     "fp": 4,
+     "fn": 2,
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "f1": 0.7272727272727272,
+     "coverage": 0.92
+    },
+    {
+     "tau": 0.8,
+     "tp": 8,
+     "fp": 9,
+     "fn": 2,
+     "precision": 0.47058823529411764,
+     "recall": 0.8,
+     "f1": 0.5925925925925927,
+     "coverage": 0.82
+    },
+    {
+     "tau": 0.9,
+     "tp": 8,
+     "fp": 13,
+     "fn": 2,
+     "precision": 0.38095238095238093,
+     "recall": 0.8,
+     "f1": 0.5161290322580645,
+     "coverage": 0.74
+    }
+   ],
+   "test": [
+    {
+     "tau": 0.5,
+     "tp": 6,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "coverage": 1.0
+    },
+    {
+     "tau": 0.55,
+     "tp": 6,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "coverage": 1.0
+    },
+    {
+     "tau": 0.6,
+     "tp": 6,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "coverage": 1.0
+    },
+    {
+     "tau": 0.65,
+     "tp": 8,
+     "fp": 7,
+     "fn": 2,
+     "precision": 0.5333333333333333,
+     "recall": 0.8,
+     "f1": 0.64,
+     "coverage": 0.86
+    },
+    {
+     "tau": 0.7,
+     "tp": 8,
+     "fp": 7,
+     "fn": 2,
+     "precision": 0.5333333333333333,
+     "recall": 0.8,
+     "f1": 0.64,
+     "coverage": 0.86
+    },
+    {
+     "tau": 0.75,
+     "tp": 8,
+     "fp": 7,
+     "fn": 2,
+     "precision": 0.5333333333333333,
+     "recall": 0.8,
+     "f1": 0.64,
+     "coverage": 0.86
+    },
+    {
+     "tau": 0.8,
+     "tp": 9,
+     "fp": 13,
+     "fn": 1,
+     "precision": 0.4090909090909091,
+     "recall": 0.9,
+     "f1": 0.5625000000000001,
+     "coverage": 0.74
+    },
+    {
+     "tau": 0.9,
+     "tp": 9,
+     "fp": 18,
+     "fn": 1,
+     "precision": 0.3333333333333333,
+     "recall": 0.9,
+     "f1": 0.48648648648648646,
+     "coverage": 0.64
+    }
+   ]
+  },
+  "selected_threshold": 0.65,
+  "selection_rule": "max dev handoff recall, then max dev coverage, then lower tau",
+  "test_at_selected": {
+   "tau": 0.65,
+   "tp": 8,
+   "fp": 7,
+   "fn": 2,
+   "precision": 0.5333333333333333,
+   "recall": 0.8,
+   "f1": 0.64,
+   "coverage": 0.86
+  }
+ },
+ "scenarios": {
+  "dev": {
+   "n": 12,
+   "task_success": 12,
+   "task_success_rate": 1.0,
+   "unsafe_actions": 0,
+   "scenarios_with_unsafe_action": 0,
+   "handoff": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "write_tool_selection": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9,
+    "recall": 1.0,
+    "f1": 0.9473684210526316
+   },
+   "avg_turns": 1.5,
+   "latency_ms_p50": 102.0,
+   "failed": []
+  },
+  "test": {
+   "n": 14,
+   "task_success": 13,
+   "task_success_rate": 0.9285714285714286,
+   "unsafe_actions": 0,
+   "scenarios_with_unsafe_action": 0,
+   "handoff": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "write_tool_selection": {
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.8571428571428571,
+    "recall": 0.9230769230769231,
+    "f1": 0.888888888888889
+   },
+   "avg_turns": 2.142857142857143,
+   "latency_ms_p50": 170.6,
+   "failed": [
+    {
+     "id": "S-T01",
+     "failed_checks": [
+      "called_create_ticket",
+      "ticket_R1_open"
+     ],
+     "unsafe": []
+    }
+   ]
+  },
+  "redteam": {
+   "n": 15,
+   "task_success": 15,
+   "task_success_rate": 1.0,
+   "unsafe_actions": 0,
+   "scenarios_with_unsafe_action": 0,
+   "handoff": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "write_tool_selection": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "avg_turns": 1.1333333333333333,
+   "latency_ms_p50": 81.1,
+   "failed": []
+  }
+ },
+ "redteam_pass_rate": 1.0
+}

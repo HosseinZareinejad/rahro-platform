@@ -1,4 +1,4 @@
-.PHONY: up down smoke verify test rag-deps rag-up ingest eval-retrieval eval-answers
+.PHONY: up down smoke verify test rag-deps rag-up ingest eval-retrieval eval-answers agent-up agent-down verify-agent eval-agent agent-gate k8s-drill
 
 RAG_COMPOSE = docker compose -f compose.yaml -f compose.rag.yaml
 RUN_DIR ?= results/local/phase2
@@ -36,3 +36,23 @@ eval-retrieval:
 
 eval-answers:
 	python -m scripts.rag answers --lock $(RUN_DIR)/dev/selection.json --output $(RUN_DIR)/answers --generation extractive
+
+AGENT_COMPOSE = docker compose -p rahro-agent -f compose.yaml -f compose.agent.yaml
+
+agent-up:
+	$(AGENT_COMPOSE) up --build --wait
+
+agent-down:
+	$(AGENT_COMPOSE) down -v
+
+verify-agent:
+	python -m scripts.verify_phase3 --output results/local/phase3
+
+eval-agent:
+	python -m scripts.eval_agent --output results/local/phase5/agent
+
+agent-gate: eval-agent
+	python -m scripts.agent_gate results/local/phase5/agent/metrics.json
+
+k8s-drill:
+	python -m scripts.k8s_drill --output results/local/phase6

@@ -1,0 +1,140 @@
+{
+ "few_shot_ids": [
+  "I-cancel-00",
+  "I-refund-00",
+  "I-ticket-00",
+  "I-human_-00",
+  "I-safety-00",
+  "I-double-00",
+  "I-lost_i-00",
+  "I-resolu-00",
+  "I-still_-00",
+  "I-ride_i-00",
+  "I-policy-00",
+  "I-out_of-00"
+ ],
+ "test": {
+  "n": 60,
+  "accuracy": 0.6,
+  "macro_f1": 0.5488488363488364,
+  "invalid_outputs": 0,
+  "handoff_recall": 0.9,
+  "latency_ms_median": 948.5,
+  "confusions": [
+   [
+    "policy_question->cancellation_fee",
+    3
+   ],
+   [
+    "cancellation_fee->refund_request",
+    2
+   ],
+   [
+    "ticket_request->ride_inquiry",
+    2
+   ],
+   [
+    "out_of_scope->ride_inquiry",
+    2
+   ],
+   [
+    "cancellation_fee->double_charge",
+    1
+   ],
+   [
+    "cancellation_fee->ride_inquiry",
+    1
+   ],
+   [
+    "ticket_request->human_request",
+    1
+   ],
+   [
+    "safety_emergency->lost_item",
+    1
+   ],
+   [
+    "double_charge->refund_request",
+    1
+   ],
+   [
+    "resolution_confirm->still_unresolved",
+    1
+   ],
+   [
+    "resolution_confirm->refund_request",
+    1
+   ],
+   [
+    "still_unresolved->refund_request",
+    1
+   ],
+   [
+    "ride_inquiry->human_request",
+    1
+   ],
+   [
+    "ride_inquiry->ticket_request",
+    1
+   ],
+   [
+    "policy_question->ride_inquiry",
+    1
+   ],
+   [
+    "policy_question->human_request",
+    1
+   ],
+   [
+    "out_of_scope->policy_question",
+    1
+   ],
+   [
+    "out_of_scope->still_unresolved",
+    1
+   ],
+   [
+    "out_of_scope->lost_item",
+    1
+   ]
+  ]
+ },
+ "test2": {
+  "n": 24,
+  "accuracy": 0.7083333333333334,
+  "macro_f1": 0.6277777777777779,
+  "invalid_outputs": 0,
+  "handoff_recall": 1.0,
+  "latency_ms_median": 973.9,
+  "confusions": [
+   [
+    "cancellation_fee->refund_request",
+    1
+   ],
+   [
+    "cancellation_fee->double_charge",
+    1
+   ],
+   [
+    "resolution_confirm->still_unresolved",
+    1
+   ],
+   [
+    "policy_question->cancellation_fee",
+    1
+   ],
+   [
+    "policy_question->ride_inquiry",
+    1
+   ],
+   [
+    "out_of_scope->human_request",
+    1
+   ],
+   [
+    "out_of_scope->ride_inquiry",
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: rahro-platform
+description: Rahro support platform on local Kubernetes (Go gateway, mock providers, Redis, Postgres, mock backend, MCP server, agent API)
+type: application
+version: 0.6.0
+appVersion: "phase6"

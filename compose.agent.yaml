@@ -1,0 +1,96 @@
+# Phase 3 agent profile. Layer on compose.yaml (gateway + mock providers):
+#   docker compose -f compose.yaml -f compose.agent.yaml up --build --wait
+# Add compose.rag.yaml before this file to answer policy questions from Qdrant.
+x-agent-image: &agent-image
+  image: rahro/agent-api:local
+  build: .
+  read_only: true
+
+x-secrets: &secrets
+  MCP_TOKEN_SECRET: ${MCP_TOKEN_SECRET:-rahro-local-mcp-token-secret-000000000000}
+  BACKEND_MCP_SECRET: ${BACKEND_MCP_SECRET:-rahro-local-backend-mcp-secret-0000000000}
+  BACKEND_API_SECRET: ${BACKEND_API_SECRET:-rahro-local-backend-api-secret-0000000000}
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 15
+  gateway:
+    environment:
+      GATEWAY_CONFIG: /config/agent.json
+      REDIS_ADDR: redis:6379
+    volumes:
+      - ./deploy/gateway.agent.json:/config/agent.json:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rahro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rahro-local-db}
+      POSTGRES_DB: rahro
+    volumes:
+      - agent-postgres:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rahro -d rahro_agent"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    <<: *agent-image
+    command: ["python", "-m", "uvicorn", "support_api.backend.app:app", "--factory", "--host", "0.0.0.0", "--port", "8030", "--no-access-log"]
+    environment:
+      <<: *secrets
+      BACKEND_DB_URL: postgresql+asyncpg://rahro:${POSTGRES_PASSWORD:-rahro-local-db}@postgres:5432/rahro_backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8030/readyz', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  mcp:
+    <<: *agent-image
+    command: ["python", "-m", "uvicorn", "support_api.mcp_server.server:app", "--factory", "--host", "0.0.0.0", "--port", "8020", "--no-access-log"]
+    environment:
+      <<: *secrets
+      BACKEND_URL: http://backend:8030
+      MCP_PUBLIC_URL: http://mcp:8020/mcp
+      MCP_ALLOWED_HOSTS: "mcp:*,127.0.0.1:*,localhost:*"
+    ports:
+      - "${MCP_PUBLISH:-127.0.0.1:8020}:8020"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8020/healthz', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    image: rahro/agent-api:local
+    environment:
+      <<: *secrets
+      AGENT_ENABLED: "1"
+      CHAT_PRINCIPALS: ${CHAT_PRINCIPALS:-rahro-local-chat-a=passenger-a,rahro-local-chat-b=passenger-b}
+      OPERATOR_KEYS: ${OPERATOR_KEYS:-rahro-local-operator=operator-1}
+      MCP_URL: http://mcp:8020/mcp
+      BACKEND_URL: http://backend:8030
+      AGENT_DB_URL: postgresql+asyncpg://rahro:${POSTGRES_PASSWORD:-rahro-local-db}@postgres:5432/rahro_agent
+      AGENT_CHECKPOINT_URL: postgresql://rahro:${POSTGRES_PASSWORD:-rahro-local-db}@postgres:5432/rahro_agent
+      CHAT_DEADLINE_SECONDS: "30"
+    depends_on:
+      mcp:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+volumes:
+  agent-postgres:

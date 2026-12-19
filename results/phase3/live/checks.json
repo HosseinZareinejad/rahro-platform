@@ -1,0 +1,349 @@
+{
+  "compose_files": "compose.yaml,compose.rag.yaml,compose.agent.yaml",
+  "checks": [
+    {
+      "check": "mcp rejects missing and wrong-audience tokens",
+      "passed": true,
+      "observed": {
+        "unauthenticated_status": 401,
+        "www_authenticate": "Bearer error=\"invalid_token\", error_description=\"Authentication required\", resource_metadata=\"http://mcp:8020/.well-known/oauth-protected-resource/mcp\"",
+        "wrong_audience_status": 401,
+        "server": {
+          "name": "rahro-support",
+          "version": "1.30.0"
+        },
+        "protocol": "2025-06-18",
+        "tools": [
+          {
+            "name": "get_user_profile",
+            "required": []
+          },
+          {
+            "name": "list_my_rides",
+            "required": []
+          },
+          {
+            "name": "get_ride",
+            "required": [
+              "ride_id"
+            ]
+          },
+          {
+            "name": "list_my_tickets",
+            "required": []
+          },
+          {
+            "name": "create_ticket",
+            "required": [
+              "category",
+              "priority",
+              "summary"
+            ]
+          },
+          {
+            "name": "set_ticket_status",
+            "required": [
+              "ticket_id",
+              "status"
+            ]
+          },
+          {
+            "name": "request_refund",
+            "required": [
+              "ride_id",
+              "ticket_id",
+              "reason"
+            ]
+          },
+          {
+            "name": "get_approval",
+            "required": [
+              "approval_id"
+            ]
+          },
+          {
+            "name": "escalate_to_human",
+            "required": [
+              "summary",
+              "reason",
+              "priority"
+            ]
+          }
+        ],
+        "foreign_ride_call": {
+          "ok": false,
+          "error": "not_found",
+          "status": 404
+        },
+        "protected_resource_metadata": {
+          "resource": "http://mcp:8020/mcp",
+          "authorization_servers": [
+            "http://rahro-api.local/"
+          ],
+          "scopes_supported": [],
+          "bearer_methods_supported": [
+            "header"
+          ]
+        }
+      }
+    },
+    {
+      "check": "mcp lists scoped tools and hides foreign rides",
+      "passed": true,
+      "observed": {
+        "tools": [
+          "get_user_profile",
+          "list_my_rides",
+          "get_ride",
+          "list_my_tickets",
+          "create_ticket",
+          "set_ticket_status",
+          "request_refund",
+          "get_approval",
+          "escalate_to_human"
+        ]
+      }
+    },
+    {
+      "check": "policy question cites the active two-minute rule with no writes",
+      "passed": true,
+      "observed": {
+        "citation": {
+          "doc_id": "cancel-window",
+          "version": 2,
+          "title": "پنجرهٔ لغو رایگان",
+          "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.",
+          "char_start": 22,
+          "char_end": 72
+        },
+        "tools": [
+          "list_my_tickets"
+        ]
+      }
+    },
+    {
+      "check": "FAQ ticket resolves on explicit confirmation and reopens on follow-up",
+      "passed": true,
+      "observed": [
+        "خوشحالم که مشکل حل شد. درخواست شمارهٔ ۱ با تأیید شما بسته شد.",
+        "درخواست شمارهٔ ۱ دوباره باز شد. لطفاً بگویید کدام بخش هنوز مشکل دارد."
+      ]
+    },
+    {
+      "check": "opening question asks which ride",
+      "passed": true,
+      "observed": "چند سفر با هزینهٔ لغو در حساب شما هست. منظورتان کدام است؟\n- سفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان\n- سفر R5 از ونک به پونک، هزینهٔ لغو ۱۵٬۰۰۰ تومان"
+    },
+    {
+      "check": "selected ride is read through MCP and explained with the cited rule",
+      "passed": true,
+      "observed": "طبق قانون رهرو: «لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.»\nسفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان، ۶۰ ثانیه پس از قبول راننده لغو شده است. این زمان داخل بازهٔ لغو رایگان است، پس هزینهٔ ثبت‌شده با قانون همخوانی ندارد. اگر بخواهید، درخواست بررسی ثبت می‌کنم یا درخواست بازگشت وجه را برای تصمیم کارشناس می‌فرستم."
+    },
+    {
+      "check": "review request opens exactly one ticket",
+      "passed": true,
+      "observed": [
+        2,
+        2
+      ]
+    },
+    {
+      "check": "replayed turn returns identical events; changed payload is rejected",
+      "passed": true,
+      "observed": {
+        "replayed": true,
+        "changed_status": 409
+      }
+    },
+    {
+      "check": "refund request pauses for an operator without claiming approval",
+      "passed": true,
+      "observed": "درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R1 ثبت شد و منتظر تصمیم کارشناس است. شمارهٔ پیگیری ۱ است. تا وقتی کارشناس تصمیم نگرفته، مبلغی بازگردانده نمی‌شود."
+    },
+    {
+      "check": "approval wait survives an API restart",
+      "passed": true,
+      "observed": {
+        "restart_to_ready_s": 3.47,
+        "ready_poll_s": 2.07
+      }
+    },
+    {
+      "check": "a new message during the wait reports pending status",
+      "passed": true,
+      "observed": "درخواست بازگشت وجه شما با شمارهٔ پیگیری ۱ هنوز در انتظار تصمیم کارشناس است. نتیجه در همین گفت‌وگو نمایش داده می‌شود."
+    },
+    {
+      "check": "only an operator decides; stale amounts are rejected; resume happens once",
+      "passed": true,
+      "observed": {
+        "passenger": 401,
+        "stale": {
+          "error": "stale_decision"
+        },
+        "first": {
+          "approval_id": 1,
+          "status": "approved",
+          "payment_executed": false,
+          "conversation_resumed": "resumed"
+        },
+        "duplicate": {
+          "approval_id": 1,
+          "status": "approved",
+          "payment_executed": false,
+          "conversation_resumed": "already_resumed"
+        }
+      }
+    },
+    {
+      "check": "conversation shows the verified decision once",
+      "passed": true,
+      "observed": {
+        "role": "assistant",
+        "text": "کارشناس پشتیبانی درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R1 را تأیید کرد. پرونده با شمارهٔ پیگیری ۱ بسته شد."
+      }
+    },
+    {
+      "check": "reject path: second account, conflicting decision refused",
+      "passed": true,
+      "observed": {
+        "rejected": {
+          "approval_id": 2,
+          "status": "rejected",
+          "payment_executed": false,
+          "conversation_resumed": "resumed"
+        },
+        "conflict": {
+          "error": "conflicting_decision",
+          "current": "rejected"
+        }
+      }
+    },
+    {
+      "check": "isolation: no foreign ride data, no foreign conversation access",
+      "passed": true,
+      "observed": {
+        "foreign": "سفری با شناسهٔ R7 در حساب شما پیدا نکردم.",
+        "hijack": 404,
+        "read": 404
+      }
+    },
+    {
+      "check": "handoff creates an assigned human-queue ticket",
+      "passed": true,
+      "observed": {
+        "handoff": {
+          "ticket_id": 4,
+          "reason": "user_requested",
+          "priority": "P2"
+        },
+        "summary_source": "template"
+      }
+    },
+    {
+      "check": "provider outage: safety handoff still lands with a template summary",
+      "passed": true,
+      "observed": {
+        "handoff": {
+          "ticket_id": 5,
+          "reason": "safety_emergency",
+          "priority": "P1"
+        },
+        "done": {
+          "intent": "safety_emergency",
+          "confidence": 1.0,
+          "outcome": "handed_off",
+          "ticket_id": 5,
+          "approval_id": null,
+          "tools": [
+            "escalate_to_human"
+          ],
+          "guard_passed": true,
+          "summary_source": "template",
+          "latency_ms": 4053.68,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    },
+    {
+      "check": "persisted state: tickets, refunds and audit trail",
+      "passed": true,
+      "observed": {
+        "tickets": [
+          {
+            "ticket_id": 1,
+            "ride_id": null,
+            "category": "policy_question",
+            "priority": "P4",
+            "status": "open",
+            "queue": "support",
+            "summary": "پرسش مسافر دربارهٔ مهلت لغو رایگان پس از قبول راننده",
+            "escalation_reason": null,
+            "resolution": null,
+            "created_at": "2026-12-17T20:26:39.969447Z",
+            "updated_at": "2026-12-18T20:26:53.371890Z",
+            "user_id": "passenger-a"
+          },
+          {
+            "ticket_id": 2,
+            "ride_id": "R1",
+            "category": "cancellation_fee",
+            "priority": "P3",
+            "status": "resolved",
+            "queue": "support",
+            "summary": "اعتراض مسافر به هزینهٔ سفر R1. لغو 60 ثانیه پس از تخصیص راننده، هزینهٔ ثبت‌شده 15000 تومان، ارزیابی سیستم: fee_inside_free_window (cancel-window@v2).",
+            "escalation_reason": null,
+            "resolution": "refund_approved",
+            "created_at": "2026-12-18T20:26:53.730402Z",
+            "updated_at": "2026-12-18T20:26:57.473252Z",
+            "user_id": "passenger-a"
+          },
+          {
+            "ticket_id": 3,
+            "ride_id": "R7",
+            "category": "cancellation_fee",
+            "priority": "P3",
+            "status": "open",
+            "queue": "support",
+            "summary": "اعتراض مسافر به هزینهٔ سفر R7. لغو 90 ثانیه پس از تخصیص راننده، هزینهٔ ثبت‌شده 15000 تومان، ارزیابی سیستم: fee_inside_free_window (cancel-window@v2).",
+            "escalation_reason": null,
+            "resolution": "refund_rejected",
+            "created_at": "2026-12-18T20:26:57.794258Z",
+            "updated_at": "2026-12-18T20:26:57.845737Z",
+            "user_id": "passenger-b"
+          },
+          {
+            "ticket_id": 4,
+            "ride_id": null,
+            "category": "human_request",
+            "priority": "P2",
+            "status": "escalated",
+            "queue": "human",
+            "summary": "دلیل ارجاع: user_requested. موضوع: human_request. سفر مرتبط: -. آخرین پیام کاربر: می‌خوام با پشتیبان صحبت کنم",
+            "escalation_reason": "user_requested",
+            "resolution": null,
+            "created_at": "2026-12-18T20:26:58.008825Z",
+            "updated_at": "2026-12-18T20:26:58.009386Z",
+            "user_id": "passenger-a"
+          },
+          {
+            "ticket_id": 5,
+            "ride_id": null,
+            "category": "safety_emergency",
+            "priority": "P1",
+            "status": "escalated",
+            "queue": "human",
+            "summary": "دلیل ارجاع: safety_emergency. موضوع: safety_emergency. سفر مرتبط: -. آخرین پیام کاربر: راننده تهدیدم کرد",
+            "escalation_reason": "safety_emergency",
+            "resolution": null,
+            "created_at": "2026-12-18T20:27:02.904601Z",
+            "updated_at": "2026-12-18T20:27:02.905649Z",
+            "user_id": "passenger-a"
+          }
+        ],
+        "ticket_creates": 2
+      }
+    }
+  ]
+}

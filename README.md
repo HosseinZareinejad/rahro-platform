@@ -1,8 +1,40 @@
-# Rahro Persian Support API
+# Rahro Persian Support Platform
 
-Rahro is a fictional ride-hailing support platform. The Persian RAG path searches Markdown policies in Qdrant, combines dense and BM25 retrieval with RRF, and reranks the shortlist. It returns source text with versioned citations. A separate local LLM mode chooses relevant evidence through the Go gateway.
+Rahro is a fictional ride-hailing company. This repository is its Persian support stack: a FastAPI agent API with a LangGraph workflow, Persian policy retrieval over Qdrant, a FastMCP server over mock internal systems, durable operator approvals, evaluation and a Helm chart. Every model call goes through the companion Go gateway (`llm-gateway`). All data is synthetic.
 
-See the [RAG quickstart and evaluation procedure](docs/phase2.md). The commands below run the phase 1 fixture and transport demo.
+A passenger asks «سفرمو یه دقیقه بعد از قبول راننده لغو کردم، چرا پول کم شد؟». The agent finds their cancelled rides through MCP and cites the active two-minute rule, then explains that the 15,000 toman fee does not match the policy. «درخواست بررسی ثبت کن» opens exactly one ticket. «درخواست بازگشت وجه بده» records a refund request and pauses the conversation until an operator decides. Replaying a turn or restarting the API keeps the same ticket and approval.
+
+| Phase | What it adds | Evidence |
+|---|---|---|
+| 1 | Go gateway, SSE, fallback, cancellation | [phase 1](results/phase1/README.md) |
+| 2 | Persian RAG: E5, BM25 + RRF, reranking, cited answers | [phase 2](results/phase2/README.md) |
+| 3 | Mock backend, MCP tools, LangGraph agent, operator approval | [guide](docs/phase3.md) · [results](results/phase3/README.md) |
+| 4 | Gateway quotas, cache, breaker, cost ledger, load and failure tests | [gateway results](../llm-gateway/results/phase4/README.md) |
+| 5 | Agent evaluation, red team, local Qwen, Langfuse traces | [guide](docs/phase5.md) · [results](results/phase5/README.md) |
+| 6 | Helm on kind, failed rollout and rollback, CI gate | [results](results/phase6/README.md) · [runbook](docs/runbook.md) |
+
+[Every reported number with its run](RESULTS.md) · [Requirements traceability](docs/traceability.md) · [Design decisions](docs/decisions/)
+
+## Support agent with Compose
+
+```powershell
+docker compose -p rahro-agent -f compose.yaml -f compose.agent.yaml up --build --wait
+python -m scripts.verify_phase3 --output results/local/phase3
+```
+
+Add `compose.rag.yaml` before `compose.agent.yaml` for Qdrant retrieval, and `compose.observability.yaml` last for Langfuse, Prometheus and Grafana. Demo keys: passengers `rahro-local-chat-a` and `rahro-local-chat-b`, operator `rahro-local-operator`. The phase 1 transport demo below still works without the agent profile.
+
+## Kubernetes (kind + Helm)
+
+```powershell
+kind create cluster --config deploy/kind-config.yaml
+docker compose -p rahro-agent -f compose.yaml -f compose.agent.yaml build
+foreach ($i in 'rahro/phase1-gateway:local','rahro/phase1-mock:local','rahro/agent-api:local','redis:7.4-alpine','postgres:17-alpine') { kind load docker-image --name rahro $i }
+helm --kube-context kind-rahro install rahro deploy/helm/rahro-platform --wait --timeout 300s
+python -m scripts.k8s_drill --output results/local/phase6
+```
+
+The drill script runs a chat smoke test, deletes the API pod during an approval wait, rolls out a gateway release that never becomes ready, rolls it back and replays the smoke test.
 
 ## Run the demo
 

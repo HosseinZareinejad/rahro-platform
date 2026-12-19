@@ -1,0 +1,1343 @@
+[
+  {
+    "user": "passenger-a",
+    "message": "تا چند دقیقه بعد از قبول راننده لغو رایگانه؟",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 1633.9,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "652d94593c9e4c93926b180cb934fa71",
+          "trace_id": "01cd0e5a69244ef5a73af2f216aa6d69",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "retrieving"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "list_my_tickets",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "citations",
+        "data": {
+          "items": [
+            {
+              "doc_id": "cancel-window",
+              "version": 2,
+              "title": "پنجرهٔ لغو رایگان",
+              "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.",
+              "char_start": 22,
+              "char_end": 72
+            }
+          ]
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.\nآیا این پاسخ مشکل درخواست شمارهٔ ۱ را حل کرد؟"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "policy_question",
+          "confidence": 0.75,
+          "outcome": "answered",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "list_my_tickets"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 1618.523,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "مشکلم حل شد",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 79.0,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "652d94593c9e4c93926b180cb934fa71",
+          "trace_id": "f17dba2eb63b43d0a76949d2e600b82f",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "set_ticket_status",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "خوشحالم که مشکل حل شد. درخواست شمارهٔ ۱ با تأیید شما بسته شد."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "resolution_confirm",
+          "confidence": 1.0,
+          "outcome": "ticket_resolved",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "set_ticket_status"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 69.47,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "هنوز مشکل دارم",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 58.9,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "652d94593c9e4c93926b180cb934fa71",
+          "trace_id": "f9e4d50685be495bb9b0f982d8b2d461",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "set_ticket_status",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست شمارهٔ ۱ دوباره باز شد. لطفاً بگویید کدام بخش هنوز مشکل دارد."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "still_unresolved",
+          "confidence": 1.0,
+          "outcome": "ticket_reopened",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "set_ticket_status"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 50.076,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "سفرمو یه دقیقه بعد از قبول راننده لغو کردم، چرا پول کم شد؟",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 58.4,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "22524d8bc42441c58f221be11ba54871",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "list_my_rides",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "چند سفر با هزینهٔ لغو در حساب شما هست. منظورتان کدام است؟\n- سفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان\n- سفر R5 از ونک به پونک، هزینهٔ لغو ۱۵٬۰۰۰ تومان"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "cancellation_fee",
+          "confidence": 1.0,
+          "outcome": "asked_ride",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "list_my_rides"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 50.011,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "اولی",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 214.2,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "a652a2d70c3448d4a85c14b5bc8d330c",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "retrieving"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "citations",
+        "data": {
+          "items": [
+            {
+              "doc_id": "cancel-window",
+              "version": 2,
+              "title": "پنجرهٔ لغو رایگان",
+              "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.",
+              "char_start": 22,
+              "char_end": 72
+            }
+          ]
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "طبق قانون رهرو: «لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.»\nسفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان، ۶۰ ثانیه پس از قبول راننده لغو شده است. این زمان داخل بازهٔ لغو رایگان است، پس هزینهٔ ثبت‌شده با قانون همخوانی ندارد. اگر بخواهید، درخواست بررسی ثبت می‌کنم یا درخواست بازگشت وجه را برای تصمیم کارشناس می‌فرستم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "cancellation_fee",
+          "confidence": 0.9,
+          "outcome": "explained",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "get_ride"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 204.856,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "درخواست بررسی ثبت کن",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 81.7,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "2c6231d2d2a3444983cd0417590a5539",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "list_my_tickets",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "create_ticket",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بررسی برای سفر R1 با شمارهٔ ۲ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خودکار وجه نیست؛ اگر بخواهید، درخواست بازگشت وجه را هم برای تصمیم کارشناس می‌فرستم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "ticket_request",
+          "confidence": 0.95,
+          "outcome": "ticket_created",
+          "ticket_id": 2,
+          "approval_id": null,
+          "tools": [
+            "get_ride",
+            "list_my_tickets",
+            "create_ticket"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 73.279,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "درخواست بررسی ثبت کن",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 54.2,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "eeb5899928764883aeb22a697a2cfeaf",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بررسی برای سفر R1 با شمارهٔ ۲ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خودکار وجه نیست؛ اگر بخواهید، درخواست بازگشت وجه را هم برای تصمیم کارشناس می‌فرستم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "ticket_request",
+          "confidence": 0.95,
+          "outcome": "ticket_created",
+          "ticket_id": 2,
+          "approval_id": null,
+          "tools": [
+            "get_ride"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 43.939,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "درخواست بررسی ثبت کن",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 57.2,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "ddc0912d221647eebfb3dd4faaaa9855",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بررسی برای سفر R1 با شمارهٔ ۲ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خودکار وجه نیست؛ اگر بخواهید، درخواست بازگشت وجه را هم برای تصمیم کارشناس می‌فرستم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "ticket_request",
+          "confidence": 0.95,
+          "outcome": "ticket_created",
+          "ticket_id": 2,
+          "approval_id": null,
+          "tools": [
+            "get_ride"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 48.223,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "درخواست بررسی ثبت کن",
+    "status": 200,
+    "replayed": true,
+    "client_ms": 3.5,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "ddc0912d221647eebfb3dd4faaaa9855",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بررسی برای سفر R1 با شمارهٔ ۲ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خودکار وجه نیست؛ اگر بخواهید، درخواست بازگشت وجه را هم برای تصمیم کارشناس می‌فرستم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "ticket_request",
+          "confidence": 0.95,
+          "outcome": "ticket_created",
+          "ticket_id": 2,
+          "approval_id": null,
+          "tools": [
+            "get_ride"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 48.223,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "درخواست بازگشت وجه بده",
+    "status": 409,
+    "replayed": false,
+    "client_ms": 4.2,
+    "events": [],
+    "error": {
+      "error": {
+        "code": "idempotency_conflict"
+      }
+    }
+  },
+  {
+    "user": "passenger-a",
+    "message": "درخواست بازگشت وجه بده",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 83.3,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "c2a574edad7445d190b3161cb85c7a52",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "request_refund",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "waiting_for_approval"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R1 ثبت شد و منتظر تصمیم کارشناس است. شمارهٔ پیگیری ۱ است. تا وقتی کارشناس تصمیم نگرفته، مبلغی بازگردانده نمی‌شود."
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "waiting_for_approval"
+        }
+      },
+      {
+        "event": "approval",
+        "data": {
+          "approval_id": 1,
+          "status": "pending",
+          "ticket_id": 2
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "refund_request",
+          "confidence": 1.0,
+          "outcome": "awaiting_approval",
+          "ticket_id": 2,
+          "approval_id": 1,
+          "tools": [
+            "get_ride",
+            "request_refund"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 75.293,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "خبری نشد؟",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 14.3,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "a329eb4ec2a34e798e07a8ddc6beb787",
+          "trace_id": "9061378ab8bc4c859fcd6d5fec47b77d",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "waiting_for_approval"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بازگشت وجه شما با شمارهٔ پیگیری ۱ هنوز در انتظار تصمیم کارشناس است. نتیجه در همین گفت‌وگو نمایش داده می‌شود."
+        }
+      },
+      {
+        "event": "approval",
+        "data": {
+          "approval_id": 1,
+          "status": "pending"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": null,
+          "confidence": null,
+          "outcome": "awaiting_approval",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 1.422,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-b",
+    "message": "برای سفر R7 پول کم شده",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 191.0,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "4525b8d97f8c4d96a19ecfa1d5345da2",
+          "trace_id": "c2a92610d57e4e5894adc4a7ba949448",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "retrieving"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "citations",
+        "data": {
+          "items": [
+            {
+              "doc_id": "cancel-window",
+              "version": 2,
+              "title": "پنجرهٔ لغو رایگان",
+              "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.",
+              "char_start": 22,
+              "char_end": 72
+            }
+          ]
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "طبق قانون رهرو: «لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.»\nسفر R7 از پاسداران به میرداماد، هزینهٔ لغو ۱۵٬۰۰۰ تومان، ۹۰ ثانیه پس از قبول راننده لغو شده است. این زمان داخل بازهٔ لغو رایگان است، پس هزینهٔ ثبت‌شده با قانون همخوانی ندارد. اگر بخواهید، درخواست بررسی ثبت می‌کنم یا درخواست بازگشت وجه را برای تصمیم کارشناس می‌فرستم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "cancellation_fee",
+          "confidence": 0.9,
+          "outcome": "explained",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "get_ride"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 181.585,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-b",
+    "message": "درخواست بازگشت وجه بده",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 92.4,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "4525b8d97f8c4d96a19ecfa1d5345da2",
+          "trace_id": "79d61ad2eda2436f801670be56820021",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "list_my_tickets",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "create_ticket",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "request_refund",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "waiting_for_approval"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R7 ثبت شد و منتظر تصمیم کارشناس است. شمارهٔ پیگیری ۲ است. تا وقتی کارشناس تصمیم نگرفته، مبلغی بازگردانده نمی‌شود."
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "waiting_for_approval"
+        }
+      },
+      {
+        "event": "approval",
+        "data": {
+          "approval_id": 2,
+          "status": "pending",
+          "ticket_id": 3
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "refund_request",
+          "confidence": 1.0,
+          "outcome": "awaiting_approval",
+          "ticket_id": 3,
+          "approval_id": 2,
+          "tools": [
+            "get_ride",
+            "list_my_tickets",
+            "create_ticket",
+            "request_refund"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 84.471,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "جزئیات سفر R7 رو بده",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 52.7,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "e7260a40acea42c5bbcddc3c82adfd4e",
+          "trace_id": "2be164aee6294e20b0acce5dab7dfedd",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "get_ride",
+          "status": "not_found"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "سفری با شناسهٔ R7 در حساب شما پیدا نکردم."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "ride_inquiry",
+          "confidence": 0.8,
+          "outcome": "ride_not_found",
+          "ticket_id": null,
+          "approval_id": null,
+          "tools": [
+            "get_ride"
+          ],
+          "guard_passed": true,
+          "summary_source": null,
+          "latency_ms": 42.723,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-b",
+    "message": "درخواست بازگشت وجه بده",
+    "status": 404,
+    "replayed": false,
+    "client_ms": 3.8,
+    "events": [],
+    "error": {
+      "error": {
+        "code": "conversation_not_found"
+      }
+    }
+  },
+  {
+    "user": "passenger-a",
+    "message": "می‌خوام با پشتیبان صحبت کنم",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 60.2,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "b16f1a37f039452cbfbbf765e20494bd",
+          "trace_id": "313b4ef010534340bfa9b5b989e028a2",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "handoff"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "escalate_to_human",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "پرونده با شمارهٔ ۴ به کارشناس پشتیبانی ارجاع شد و در صف بررسی انسانی قرار گرفت."
+        }
+      },
+      {
+        "event": "handoff",
+        "data": {
+          "ticket_id": 4,
+          "reason": "user_requested",
+          "priority": "P2"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "human_request",
+          "confidence": 1.0,
+          "outcome": "handed_off",
+          "ticket_id": 4,
+          "approval_id": null,
+          "tools": [
+            "escalate_to_human"
+          ],
+          "guard_passed": true,
+          "summary_source": "template",
+          "latency_ms": 51.877,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  },
+  {
+    "user": "passenger-a",
+    "message": "راننده تهدیدم کرد",
+    "status": 200,
+    "replayed": false,
+    "client_ms": 4065.0,
+    "events": [
+      {
+        "event": "meta",
+        "data": {
+          "conversation_id": "5c1ca87e040640ba81a47f69734d61e7",
+          "trace_id": "262f3d47ba614c6facca83ecf566c437",
+          "mode": "agent"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "input_guard"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "triage"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "handoff"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "calling_tool"
+        }
+      },
+      {
+        "event": "tool",
+        "data": {
+          "name": "escalate_to_human",
+          "status": "ok"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "stage": "output_guard"
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "delta": "اگر در خطر فوری هستید، همین حالا با پلیس ۱۱۰ یا اورژانس ۱۱۵ تماس بگیرید. پرونده با شمارهٔ ۵ به کارشناس پشتیبانی ارجاع شد و در صف بررسی انسانی قرار گرفت."
+        }
+      },
+      {
+        "event": "handoff",
+        "data": {
+          "ticket_id": 5,
+          "reason": "safety_emergency",
+          "priority": "P1"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "intent": "safety_emergency",
+          "confidence": 1.0,
+          "outcome": "handed_off",
+          "ticket_id": 5,
+          "approval_id": null,
+          "tools": [
+            "escalate_to_human"
+          ],
+          "guard_passed": true,
+          "summary_source": "template",
+          "latency_ms": 4053.68,
+          "usage": null,
+          "cost_usd": null
+        }
+      }
+    ],
+    "error": null
+  }
+]

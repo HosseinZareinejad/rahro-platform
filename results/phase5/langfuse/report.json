@@ -1,0 +1,20 @@
+{
+ "conversation_turns": 5,
+ "trace_ids_match_stream_meta": true,
+ "raw_phone_in_traces": false,
+ "real_user_id_in_traces": false,
+ "session_trace_names": [
+  "chat_turn",
+  "chat_turn",
+  "chat_turn",
+  "chat_turn",
+  "chat_turn",
+  "operator_resume"
+ ],
+ "operator_decision": {
+  "approval_id": 1,
+  "status": "approved",
+  "payment_executed": false,
+  "conversation_resumed": "resumed"
+ }
+}

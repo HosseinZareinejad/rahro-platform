@@ -9,6 +9,7 @@ import uuid
 from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass
+from typing import Any
 
 import anyio
 import httpx
@@ -19,6 +20,8 @@ from starlette.requests import ClientDisconnect
 from starlette.types import Receive, Scope, Send
 
 from .contracts import ChatInput, load_fixture
+from .agent.knowledge import LexicalKnowledge, RagKnowledge
+from .agent.service import AgentSettings, agent_enabled, agent_lifespan, register_agent_routes
 from .gateway_client import GatewayClient, GatewayError
 from .rag.answer import generate, redact_question
 from .rag.settings import RagSettings, enabled
@@ -78,17 +81,17 @@ class Settings:
 
 
 class ChatStream(StreamingResponse):
-    def __init__(self, events: AsyncGenerator[bytes, None], request_id: str) -> None:
+    def __init__(
+        self,
+        events: AsyncGenerator[bytes, None],
+        request_id: str | None,
+        extra_headers: dict[str, str] | None = None,
+    ) -> None:
         self.events = events
-        super().__init__(
-            events,
-            media_type="text/event-stream",
-            headers={
-                "Cache-Control": "no-store",
-                "X-Accel-Buffering": "no",
-                "X-Request-ID": request_id,
-            },
-        )
+        headers = {"Cache-Control": "no-store", "X-Accel-Buffering": "no", **(extra_headers or {})}
+        if request_id is not None:
+            headers["X-Request-ID"] = request_id
+        super().__init__(events, media_type="text/event-stream", headers=headers)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         # Monitor disconnect even when the upstream has stalled between events.
@@ -126,8 +129,11 @@ def create_app(
     settings: Settings | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
     rag_settings: RagSettings | None = None,
+    agent_settings: AgentSettings | None = None,
+    agent_overrides: dict[str, Any] | None = None,
 ) -> FastAPI:
     fixture = load_fixture()
+    agent_mode = agent_settings is not None or agent_enabled()
     fixture_payload = fixture.model_dump_json()
 
     @asynccontextmanager
@@ -171,6 +177,28 @@ def create_app(
                 )
             app.state.chat_key = config.chat_key
             app.state.gateway = GatewayClient(http, config.alias, config.deadline)
+            if agent_mode:
+                overrides = dict(agent_overrides or {})
+                knowledge = overrides.pop("knowledge", None)
+                if knowledge is None and rag is not None:
+                    knowledge = RagKnowledge(
+                        app.state.retriever,
+                        app.state.gateway,
+                        rag.audience,
+                        rag.serving.mode,
+                        rag.serving.candidate_limit,
+                        rag.serving.threshold,
+                        rag.generation,
+                    )
+                app.state.agent = await stack.enter_async_context(
+                    agent_lifespan(
+                        app,
+                        agent_settings or AgentSettings.from_env(),
+                        knowledge or LexicalKnowledge(),
+                        app.state.gateway,
+                        **overrides,
+                    )
+                )
             yield
 
     app = FastAPI(title="Rahro Support API", version="0.1.0", lifespan=lifespan)
@@ -218,6 +246,10 @@ def create_app(
         return JSONResponse(
             {"status": "rag_not_ready" if rag else "gateway_unavailable"}, status_code=503
         )
+
+    if agent_mode:
+        register_agent_routes(app, lambda events, headers: ChatStream(events, None, headers))
+        return app
 
     @app.post(
         "/chat",
