@@ -1,0 +1,110 @@
+{
+  "source_revision": "e405219aca485c33306563b4591771766ffc6555",
+  "dataset_sha256": {
+    "corpus": "2f5afad96aaa192ba341bfce9f152808f211a1ac06ec8ff23b8ddbdc83c91a51",
+    "dev": "a3ec3dba62d5d0b1a5cce837e29211280e1c7f67c629188662cf9d8952b28524",
+    "test": "429c0713cae1fcd48db05fc1677666e12c9ff9f7fc0f5c489d571ceb67eb99c3"
+  },
+  "model_lock": {
+    "e5": {
+      "repo": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "name": "model.onnx",
+          "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+          "bytes": 118308185
+        },
+        {
+          "path": "tokenizer.json",
+          "name": "tokenizer.json",
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+          "bytes": 17082730
+        }
+      ]
+    },
+    "minilm": {
+      "repo": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+      "files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "name": "model.onnx",
+          "sha256": "66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+          "bytes": 118308126
+        },
+        {
+          "path": "tokenizer.json",
+          "name": "tokenizer.json",
+          "sha256": "b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441",
+          "bytes": 17082913
+        }
+      ]
+    },
+    "bge": {
+      "repo": "onnx-community/bge-reranker-v2-m3-ONNX",
+      "revision": "6f5ff65298512715a1e669753bc754d2bc8f367b",
+      "files": [
+        {
+          "path": "onnx/model_quantized.onnx",
+          "name": "model.onnx",
+          "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+          "bytes": 570727094
+        },
+        {
+          "path": "tokenizer.json",
+          "name": "tokenizer.json",
+          "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+          "bytes": 17082900
+        }
+      ]
+    },
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "files": [
+        {
+          "path": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "name": "model.gguf",
+          "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+          "bytes": 1117320736
+        }
+      ]
+    }
+  },
+  "host": "Windows-10-10.0.26300-SP0",
+  "qdrant": "1.16.3",
+  "selection_rule": "Choose best dense setup by dev Recall@5 then lower p95. D adds Qdrant BM25+RRF. E reranks the identical D shortlist. Compare pure reranking with three positive rank blends on dev. Select by Recall@5, then MRR@10, then the smaller reranker weight. Set evidence threshold on dev, balancing correct first evidence and rejection of unanswerable cases.",
+  "inference_profile": "Windows local inference CPU, ONNX Runtime 1.31.1, four intra-op threads, Qdrant in Docker, warm sequential requests",
+  "serving": {
+    "encoder": "e5",
+    "strategy": "fixed",
+    "mode": "rerank",
+    "reranker": "e5_interaction",
+    "rerank_weight": 0.2,
+    "candidate_limit": 16,
+    "threshold": 0.8023266196250916,
+    "alias": "kb_live"
+  },
+  "method": "extractive",
+  "n": 50,
+  "answerable": 42,
+  "unanswerable": 8,
+  "graded": {
+    "correct": 30,
+    "partial": 5,
+    "incorrect": 15
+  },
+  "citations": 34,
+  "citations_matching_gold": 30,
+  "supported_exact_quotes": 34,
+  "false_abstain": 11,
+  "correct_abstain": 5,
+  "answered_with_usage": 0,
+  "answer_latency_ms": {
+    "p50": 116.371,
+    "p95": 125.998
+  },
+  "gateway_first_event_ms": null
+}

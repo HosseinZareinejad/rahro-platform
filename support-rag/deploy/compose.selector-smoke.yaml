@@ -1,0 +1,4 @@
+services:
+  gateway:
+    ports:
+      - "${RAG_GATEWAY_PUBLISH:-127.0.0.1:8080}:8080"

@@ -1,0 +1,15 @@
+{
+  "request_timeout": "20s",
+  "providers": [
+    {"name": "mock-a", "base_url": "http://mock-a:8081/v1", "timeout": "5s"},
+    {"name": "mock-b", "base_url": "http://mock-b:8081/v1", "timeout": "5s"}
+  ],
+  "models": {
+    "support-default": {"chain": [{"provider": "mock-a", "model": "fixture-a"}, {"provider": "mock-b", "model": "fixture-b"}]}
+  },
+  "keys": [
+    {"key_env": "GATEWAY_KEY", "tenant": "support-rag", "rpm": 600, "tpm": 400000, "allowed_models": ["support-default"]}
+  ],
+  "breaker": {"failures": 3, "open_for": "15s"},
+  "redis": {"addr_env": "REDIS_ADDR", "on_error": "deny"}
+}

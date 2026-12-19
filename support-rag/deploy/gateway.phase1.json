@@ -1,0 +1,9 @@
+{
+  "alias": "support-default",
+  "request_timeout": "6s",
+  "key_env": "GATEWAY_KEY",
+  "providers": [
+    {"name":"mock-a","base_url":"http://mock-a:8081/v1","model":"fixture-a","timeout":"2s"},
+    {"name":"mock-b","base_url":"http://mock-b:8081/v1","model":"fixture-b","timeout":"2s"}
+  ]
+}

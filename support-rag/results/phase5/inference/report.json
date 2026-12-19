@@ -1,0 +1,683 @@
+{
+ "label": "",
+ "prompts": [
+  "در دو جمله توضیح بده لغو رایگان سفر یعنی چه.",
+  "به مسافری که از هزینهٔ لغو ناراحت است، مؤدبانه بگو پرونده‌اش بررسی می‌شود.",
+  "سه قدم برای پیدا کردن وسیلهٔ جامانده در خودرو را فهرست کن.",
+  "این پیام را خلاصه کن: «سفرمو یه دقیقه بعد از قبول راننده لغو کردم و پونزده تومن کم شد.»",
+  "به زبان ساده بگو بازپرداخت چه زمانی به کیف پول برمی‌گردد، بدون عدد دقیق.",
+  "یک پاسخ کوتاه و محترمانه برای مسافری بنویس که می‌خواهد با کارشناس صحبت کند.",
+  "تفاوت درخواست بررسی و درخواست بازگشت وجه را در یک جمله بگو.",
+  "به مسافری که کد تخفیفش کار نمی‌کند، دو پیشنهاد بده."
+ ],
+ "direct_c1": {
+  "concurrency": 1,
+  "requests": 16,
+  "errors": 0,
+  "ttft_ms_p50": 500.0,
+  "ttft_ms_p95": 599.6,
+  "total_ms_p50": 3501.6,
+  "decode_tokens_per_s_per_request_median": 42.135000000000005,
+  "aggregate_output_tokens_per_s": 35.26,
+  "wall_s": 50.06,
+  "rows": [
+   {
+    "ok": true,
+    "ttft_ms": 500.0,
+    "total_ms": 2660.6,
+    "completion_tokens": 88,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 40.27,
+    "chars": 148
+   },
+   {
+    "ok": true,
+    "ttft_ms": 599.6,
+    "total_ms": 3598.3,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 42.35,
+    "chars": 226
+   },
+   {
+    "ok": true,
+    "ttft_ms": 564.8,
+    "total_ms": 3584.7,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.06,
+    "chars": 235
+   },
+   {
+    "ok": true,
+    "ttft_ms": 583.3,
+    "total_ms": 3447.2,
+    "completion_tokens": 123,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 42.6,
+    "chars": 228
+   },
+   {
+    "ok": true,
+    "ttft_ms": 664.5,
+    "total_ms": 1461.7,
+    "completion_tokens": 34,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 41.4,
+    "chars": 58
+   },
+   {
+    "ok": true,
+    "ttft_ms": 555.9,
+    "total_ms": 3249.4,
+    "completion_tokens": 115,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 42.32,
+    "chars": 191
+   },
+   {
+    "ok": true,
+    "ttft_ms": 551.8,
+    "total_ms": 3557.1,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.26,
+    "chars": 234
+   },
+   {
+    "ok": true,
+    "ttft_ms": 567.3,
+    "total_ms": 3672.7,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 40.9,
+    "chars": 225
+   },
+   {
+    "ok": true,
+    "ttft_ms": 459.2,
+    "total_ms": 3508.2,
+    "completion_tokens": 128,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 41.65,
+    "chars": 233
+   },
+   {
+    "ok": true,
+    "ttft_ms": 492.6,
+    "total_ms": 3501.6,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 42.21,
+    "chars": 219
+   },
+   {
+    "ok": true,
+    "ttft_ms": 428.4,
+    "total_ms": 3609.0,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 39.93,
+    "chars": 235
+   },
+   {
+    "ok": true,
+    "ttft_ms": 460.4,
+    "total_ms": 3559.5,
+    "completion_tokens": 128,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 40.98,
+    "chars": 221
+   },
+   {
+    "ok": true,
+    "ttft_ms": 392.1,
+    "total_ms": 1195.7,
+    "completion_tokens": 34,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 41.06,
+    "chars": 58
+   },
+   {
+    "ok": true,
+    "ttft_ms": 461.0,
+    "total_ms": 2687.3,
+    "completion_tokens": 95,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 42.22,
+    "chars": 161
+   },
+   {
+    "ok": true,
+    "ttft_ms": 450.8,
+    "total_ms": 3344.3,
+    "completion_tokens": 124,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.51,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 418.3,
+    "total_ms": 3417.2,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.35,
+    "chars": 214
+   }
+  ]
+ },
+ "gateway_c1": {
+  "concurrency": 1,
+  "requests": 16,
+  "errors": 0,
+  "ttft_ms_p50": 446.0,
+  "ttft_ms_p95": 500.7,
+  "total_ms_p50": 3428.2,
+  "decode_tokens_per_s_per_request_median": 42.315,
+  "aggregate_output_tokens_per_s": 36.07,
+  "wall_s": 48.4,
+  "rows": [
+   {
+    "ok": true,
+    "ttft_ms": 500.7,
+    "total_ms": 2512.5,
+    "completion_tokens": 88,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 43.24,
+    "chars": 148
+   },
+   {
+    "ok": true,
+    "ttft_ms": 440.9,
+    "total_ms": 3428.2,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 42.51,
+    "chars": 219
+   },
+   {
+    "ok": true,
+    "ttft_ms": 489.0,
+    "total_ms": 3481.5,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.44,
+    "chars": 235
+   },
+   {
+    "ok": true,
+    "ttft_ms": 439.5,
+    "total_ms": 3439.4,
+    "completion_tokens": 128,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 42.33,
+    "chars": 221
+   },
+   {
+    "ok": true,
+    "ttft_ms": 470.3,
+    "total_ms": 1262.7,
+    "completion_tokens": 34,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 41.65,
+    "chars": 58
+   },
+   {
+    "ok": true,
+    "ttft_ms": 437.9,
+    "total_ms": 2697.7,
+    "completion_tokens": 95,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 41.6,
+    "chars": 161
+   },
+   {
+    "ok": true,
+    "ttft_ms": 510.5,
+    "total_ms": 3477.1,
+    "completion_tokens": 124,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 41.46,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 410.1,
+    "total_ms": 3513.3,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 40.93,
+    "chars": 214
+   },
+   {
+    "ok": true,
+    "ttft_ms": 489.4,
+    "total_ms": 3530.3,
+    "completion_tokens": 128,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 41.76,
+    "chars": 233
+   },
+   {
+    "ok": true,
+    "ttft_ms": 496.5,
+    "total_ms": 3484.6,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 42.5,
+    "chars": 219
+   },
+   {
+    "ok": true,
+    "ttft_ms": 410.6,
+    "total_ms": 3374.8,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.84,
+    "chars": 235
+   },
+   {
+    "ok": true,
+    "ttft_ms": 435.8,
+    "total_ms": 3549.5,
+    "completion_tokens": 128,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 40.79,
+    "chars": 221
+   },
+   {
+    "ok": true,
+    "ttft_ms": 449.0,
+    "total_ms": 1250.2,
+    "completion_tokens": 34,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 41.19,
+    "chars": 58
+   },
+   {
+    "ok": true,
+    "ttft_ms": 446.0,
+    "total_ms": 2645.5,
+    "completion_tokens": 95,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 42.74,
+    "chars": 161
+   },
+   {
+    "ok": true,
+    "ttft_ms": 439.2,
+    "total_ms": 3346.9,
+    "completion_tokens": 124,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.3,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 425.4,
+    "total_ms": 3408.9,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 42.57,
+    "chars": 214
+   }
+  ]
+ },
+ "direct_c4": {
+  "concurrency": 4,
+  "requests": 16,
+  "errors": 0,
+  "ttft_ms_p50": 898.3,
+  "ttft_ms_p95": 1002.0,
+  "total_ms_p50": 5192.6,
+  "decode_tokens_per_s_per_request_median": 29.185,
+  "aggregate_output_tokens_per_s": 88.33,
+  "wall_s": 20.93,
+  "rows": [
+   {
+    "ok": true,
+    "ttft_ms": 936.0,
+    "total_ms": 5318.1,
+    "completion_tokens": 128,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 28.98,
+    "chars": 221
+   },
+   {
+    "ok": true,
+    "ttft_ms": 934.8,
+    "total_ms": 5311.9,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 29.01,
+    "chars": 220
+   },
+   {
+    "ok": true,
+    "ttft_ms": 934.4,
+    "total_ms": 5314.1,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 29.0,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 898.3,
+    "total_ms": 5141.4,
+    "completion_tokens": 125,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 29.22,
+    "chars": 237
+   },
+   {
+    "ok": true,
+    "ttft_ms": 726.4,
+    "total_ms": 4989.5,
+    "completion_tokens": 128,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 29.79,
+    "chars": 214
+   },
+   {
+    "ok": true,
+    "ttft_ms": 824.7,
+    "total_ms": 3537.3,
+    "completion_tokens": 83,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 30.23,
+    "chars": 144
+   },
+   {
+    "ok": true,
+    "ttft_ms": 784.5,
+    "total_ms": 5312.7,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 28.05,
+    "chars": 215
+   },
+   {
+    "ok": true,
+    "ttft_ms": 818.6,
+    "total_ms": 5342.7,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 28.07,
+    "chars": 227
+   },
+   {
+    "ok": true,
+    "ttft_ms": 790.9,
+    "total_ms": 4196.8,
+    "completion_tokens": 101,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 29.36,
+    "chars": 182
+   },
+   {
+    "ok": true,
+    "ttft_ms": 836.1,
+    "total_ms": 5192.6,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 29.15,
+    "chars": 226
+   },
+   {
+    "ok": true,
+    "ttft_ms": 1034.4,
+    "total_ms": 5349.9,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 29.43,
+    "chars": 234
+   },
+   {
+    "ok": true,
+    "ttft_ms": 1002.0,
+    "total_ms": 5243.9,
+    "completion_tokens": 125,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 29.23,
+    "chars": 237
+   },
+   {
+    "ok": true,
+    "ttft_ms": 799.9,
+    "total_ms": 2234.8,
+    "completion_tokens": 44,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 29.97,
+    "chars": 72
+   },
+   {
+    "ok": true,
+    "ttft_ms": 936.8,
+    "total_ms": 4284.2,
+    "completion_tokens": 95,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 28.08,
+    "chars": 161
+   },
+   {
+    "ok": true,
+    "ttft_ms": 946.0,
+    "total_ms": 5182.0,
+    "completion_tokens": 124,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 29.04,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 766.2,
+    "total_ms": 5028.3,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 29.8,
+    "chars": 214
+   }
+  ]
+ },
+ "gateway_c4": {
+  "concurrency": 4,
+  "requests": 16,
+  "errors": 0,
+  "ttft_ms_p50": 901.8,
+  "ttft_ms_p95": 929.3,
+  "total_ms_p50": 5232.0,
+  "decode_tokens_per_s_per_request_median": 25.84,
+  "aggregate_output_tokens_per_s": 76.48,
+  "wall_s": 23.57,
+  "rows": [
+   {
+    "ok": true,
+    "ttft_ms": 877.4,
+    "total_ms": 5189.7,
+    "completion_tokens": 128,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 29.45,
+    "chars": 217
+   },
+   {
+    "ok": true,
+    "ttft_ms": 909.3,
+    "total_ms": 5232.0,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 29.38,
+    "chars": 220
+   },
+   {
+    "ok": true,
+    "ttft_ms": 908.4,
+    "total_ms": 5228.6,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 29.4,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 908.7,
+    "total_ms": 5100.8,
+    "completion_tokens": 125,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 29.58,
+    "chars": 237
+   },
+   {
+    "ok": true,
+    "ttft_ms": 866.7,
+    "total_ms": 2620.2,
+    "completion_tokens": 51,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 28.51,
+    "chars": 74
+   },
+   {
+    "ok": true,
+    "ttft_ms": 906.0,
+    "total_ms": 4382.8,
+    "completion_tokens": 91,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 25.89,
+    "chars": 155
+   },
+   {
+    "ok": true,
+    "ttft_ms": 931.1,
+    "total_ms": 5924.0,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 25.44,
+    "chars": 239
+   },
+   {
+    "ok": true,
+    "ttft_ms": 929.3,
+    "total_ms": 4960.8,
+    "completion_tokens": 104,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 25.55,
+    "chars": 178
+   },
+   {
+    "ok": true,
+    "ttft_ms": 816.2,
+    "total_ms": 5740.9,
+    "completion_tokens": 128,
+    "prompt_tokens": 57,
+    "decode_tokens_per_s": 25.79,
+    "chars": 233
+   },
+   {
+    "ok": true,
+    "ttft_ms": 866.2,
+    "total_ms": 5916.5,
+    "completion_tokens": 128,
+    "prompt_tokens": 73,
+    "decode_tokens_per_s": 25.15,
+    "chars": 214
+   },
+   {
+    "ok": true,
+    "ttft_ms": 892.8,
+    "total_ms": 5843.6,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 25.65,
+    "chars": 223
+   },
+   {
+    "ok": true,
+    "ttft_ms": 824.9,
+    "total_ms": 5384.7,
+    "completion_tokens": 124,
+    "prompt_tokens": 79,
+    "decode_tokens_per_s": 26.97,
+    "chars": 232
+   },
+   {
+    "ok": true,
+    "ttft_ms": 754.8,
+    "total_ms": 3030.0,
+    "completion_tokens": 65,
+    "prompt_tokens": 70,
+    "decode_tokens_per_s": 28.13,
+    "chars": 108
+   },
+   {
+    "ok": true,
+    "ttft_ms": 793.0,
+    "total_ms": 5112.6,
+    "completion_tokens": 95,
+    "prompt_tokens": 71,
+    "decode_tokens_per_s": 21.76,
+    "chars": 161
+   },
+   {
+    "ok": true,
+    "ttft_ms": 914.8,
+    "total_ms": 7107.3,
+    "completion_tokens": 124,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 19.86,
+    "chars": 236
+   },
+   {
+    "ok": true,
+    "ttft_ms": 901.8,
+    "total_ms": 7079.6,
+    "completion_tokens": 128,
+    "prompt_tokens": 62,
+    "decode_tokens_per_s": 20.56,
+    "chars": 214
+   }
+  ]
+ },
+ "structured_output": {
+  "requests": 5,
+  "schema_valid": 5,
+  "samples": [
+   {
+    "status": 200,
+    "valid": true,
+    "content": "{\"reason\": \"user_requested\", \"what_was_tried\": \"user_requested\", \"suggested_next_action\": \"user_can_contact_agent_for_further_information\", \"transcript_summary\": \"User requested a conversation with a human agent regarding a Persian ride support. The assistant provided a summary of the conversation, mentioning that the user was asked to wait for a short period after accepting the driver, and that the fare was within the acceptable range. The user then requested to speak with the agent.\"}",
+    "cost_header": "unknown",
+    "provider": "qwen-local"
+   },
+   {
+    "status": 200,
+    "valid": true,
+    "content": "{\"reason\": \"user_requested\", \"what_was_tried\": \"The user requested a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\", \"suggested_next_action\": \"The user wants to speak with the agent about the reason for the money being less after the ride was accepted.\",\"transcript_summary\": \"The user asked for a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\"}",
+    "cost_header": "unknown",
+    "provider": "qwen-local"
+   },
+   {
+    "status": 200,
+    "valid": true,
+    "content": "{\"reason\": \"user_requested\", \"what_was_tried\": \"The user requested a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\", \"suggested_next_action\": \"The user wants to speak with the agent about the reason for the money being less after the ride was accepted.\",\"transcript_summary\": \"The user asked for a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\"}",
+    "cost_header": "unknown",
+    "provider": "qwen-local"
+   },
+   {
+    "status": 200,
+    "valid": true,
+    "content": "{\"reason\": \"user_requested\", \"what_was_tried\": \"The user requested a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\", \"suggested_next_action\": \"The user wants to speak with the agent about the reason for the money being less after the ride was accepted.\",\"transcript_summary\": \"The user asked for a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\"}",
+    "cost_header": "unknown",
+    "provider": "qwen-local"
+   },
+   {
+    "status": 200,
+    "valid": true,
+    "content": "{\"reason\": \"user_requested\", \"what_was_tried\": \"The user requested a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\", \"suggested_next_action\": \"The user wants to speak with the agent about the reason for the money being less after the ride was accepted.\",\"transcript_summary\": \"The user asked for a summary of a Persian ride-support conversation for a human agent. The user message is a JSON data.\"}",
+    "cost_header": "unknown",
+    "provider": "qwen-local"
+   }
+  ]
+ },
+ "peak_container_memory_mib": 1466.4
+}

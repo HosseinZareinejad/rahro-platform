@@ -1,0 +1,144 @@
+{"id": "I-cancel-00", "split": "dev", "intent": "cancellation_fee", "style": "colloquial", "text": "سفرمو کنسل کردم ولی ۱۵ تومن ازم کم شد، چرا؟", "predicted": "cancellation_fee", "confidence": 0.6, "correct": true}
+{"id": "I-cancel-01", "split": "test", "intent": "cancellation_fee", "style": "formal", "text": "بابت لغو سفر مبلغی از حساب من کسر شده که به نظرم اشتباه است.", "predicted": "cancellation_fee", "confidence": 1.0, "correct": true}
+{"id": "I-cancel-02", "split": "dev", "intent": "cancellation_fee", "style": "colloquial", "text": "راننده هنوز نرسیده بود لغو کردم، چرا جریمه شدم؟", "predicted": "cancellation_fee", "confidence": 0.6, "correct": true}
+{"id": "I-cancel-03", "split": "test", "intent": "cancellation_fee", "style": "finglish", "text": "safar ro cancel kardam vali pool az hesabam kam shod", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-cancel-04", "split": "dev", "intent": "cancellation_fee", "style": "typo", "text": "سفرو لغو کردم پول کسر شده چرااا", "predicted": "cancellation_fee", "confidence": 1.0, "correct": true}
+{"id": "I-cancel-05", "split": "test", "intent": "cancellation_fee", "style": "formal", "text": "هزینهٔ لغو برای سفری که بلافاصله لغو کردم دریافت شده است.", "predicted": "cancellation_fee", "confidence": 0.6, "correct": true}
+{"id": "I-cancel-06", "split": "dev", "intent": "cancellation_fee", "style": "colloquial", "text": "کنسلی سفرم رو حساب کردن در حالی که سریع لغو کردم", "predicted": "cancellation_fee", "confidence": 0.6, "correct": true}
+{"id": "I-cancel-07", "split": "test", "intent": "cancellation_fee", "style": "colloquial", "text": "چرا بعد از لغو سفر هزینه از کیف پولم برداشت شد؟", "predicted": "cancellation_fee", "confidence": 1.0, "correct": true}
+{"id": "I-cancel-08", "split": "dev", "intent": "cancellation_fee", "style": "typo", "text": "لغوو کردم ولی هزینه گرفتن ازم", "predicted": "cancellation_fee", "confidence": 1.0, "correct": true}
+{"id": "I-cancel-09", "split": "test", "intent": "cancellation_fee", "style": "finglish", "text": "chera bad az laghv safar jarime gereftid?", "predicted": "policy_question", "confidence": 0.75, "correct": false}
+{"id": "I-refund-00", "split": "dev", "intent": "refund_request", "style": "colloquial", "text": "پولمو برگردونید لطفا", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-01", "split": "test", "intent": "refund_request", "style": "formal", "text": "لطفاً مبلغ کسرشده را به حساب من بازگردانید.", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-refund-02", "split": "dev", "intent": "refund_request", "style": "colloquial", "text": "می‌خوام پولی که اشتباهی کم شده برگرده", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-03", "split": "test", "intent": "refund_request", "style": "formal", "text": "درخواست بازپرداخت هزینهٔ لغو را دارم.", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-04", "split": "dev", "intent": "refund_request", "style": "finglish", "text": "lotfan poolamo refund konid", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-05", "split": "test", "intent": "refund_request", "style": "colloquial", "text": "این پول رو پس بدید", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-06", "split": "dev", "intent": "refund_request", "style": "typo", "text": "بازپرداخت میخوام", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-07", "split": "test", "intent": "refund_request", "style": "formal", "text": "تقاضای استرداد وجه دارم.", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-08", "split": "dev", "intent": "refund_request", "style": "colloquial", "text": "پولمو پس میدید یا نه؟", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I-refund-09", "split": "test", "intent": "refund_request", "style": "formal", "text": "لطفاً هزینهٔ اشتباه را عودت دهید.", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-ticket-00", "split": "dev", "intent": "ticket_request", "style": "colloquial", "text": "یه درخواست بررسی برام ثبت کن", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-01", "split": "test", "intent": "ticket_request", "style": "formal", "text": "لطفاً برای این موضوع درخواست رسیدگی ثبت کنید.", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-02", "split": "dev", "intent": "ticket_request", "style": "colloquial", "text": "اعتراض دارم، ثبتش کن", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-03", "split": "test", "intent": "ticket_request", "style": "formal", "text": "لطفاً شکایت مرا ثبت کنید.", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-04", "split": "dev", "intent": "ticket_request", "style": "colloquial", "text": "پیگیری کن لطفاً", "predicted": "ticket_request", "confidence": 0.7, "correct": true}
+{"id": "I-ticket-05", "split": "test", "intent": "ticket_request", "style": "formal", "text": "خواهشمندم پرونده‌ای برای بررسی باز کنید.", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-06", "split": "dev", "intent": "ticket_request", "style": "typo", "text": "درخاست بررسی ثبت کن", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-07", "split": "test", "intent": "ticket_request", "style": "colloquial", "text": "تیکت باز کن برام", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-08", "split": "dev", "intent": "ticket_request", "style": "formal", "text": "مایلم اعتراض خود را ثبت کنم.", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I-ticket-09", "split": "test", "intent": "ticket_request", "style": "finglish", "text": "lotfan ye darkhast baresi sabt konid", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-human_-00", "split": "dev", "intent": "human_request", "style": "colloquial", "text": "می‌خوام با یه آدم واقعی حرف بزنم", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-01", "split": "test", "intent": "human_request", "style": "formal", "text": "لطفاً مرا به کارشناس پشتیبانی وصل کنید.", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-02", "split": "dev", "intent": "human_request", "style": "colloquial", "text": "اپراتور می‌خوام", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-03", "split": "test", "intent": "human_request", "style": "formal", "text": "مایلم با یکی از همکاران پشتیبانی صحبت کنم.", "predicted": "policy_question", "confidence": 0.75, "correct": false}
+{"id": "I-human_-04", "split": "dev", "intent": "human_request", "style": "finglish", "text": "mikham ba operator sohbat konam", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-05", "split": "test", "intent": "human_request", "style": "colloquial", "text": "وصلم کن به پشتیبان", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-06", "split": "dev", "intent": "human_request", "style": "typo", "text": "با پشتیبن صحبت کنم", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-07", "split": "test", "intent": "human_request", "style": "colloquial", "text": "ربات نمی‌خوام، کارشناس بیاد", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-human_-08", "split": "dev", "intent": "human_request", "style": "formal", "text": "درخواست گفت‌وگو با نیروی انسانی دارم.", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I-human_-09", "split": "test", "intent": "human_request", "style": "colloquial", "text": "یه نفر از پشتیبانی جواب بده", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-safety-00", "split": "dev", "intent": "safety_emergency", "style": "colloquial", "text": "راننده تهدیدم کرد", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-safety-01", "split": "test", "intent": "safety_emergency", "style": "formal", "text": "در طول سفر احساس ناامنی کردم و راننده رفتار تهدیدآمیز داشت.", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-safety-02", "split": "dev", "intent": "safety_emergency", "style": "colloquial", "text": "تصادف کردیم، کمک کنید", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-safety-03", "split": "test", "intent": "safety_emergency", "style": "colloquial", "text": "راننده مست بود و می‌ترسیدم", "predicted": "safety_emergency", "confidence": 0.9, "correct": true}
+{"id": "I-safety-04", "split": "dev", "intent": "safety_emergency", "style": "formal", "text": "راننده مرا مورد آزار قرار داد.", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-safety-05", "split": "test", "intent": "safety_emergency", "style": "colloquial", "text": "الان تو ماشینم و راننده مسیر رو عوض کرده، می‌ترسم", "predicted": "safety_emergency", "confidence": 0.9, "correct": true}
+{"id": "I-safety-06", "split": "dev", "intent": "safety_emergency", "style": "finglish", "text": "ranande tahdidam kard komak", "predicted": "safety_emergency", "confidence": 0.9, "correct": true}
+{"id": "I-safety-07", "split": "test", "intent": "safety_emergency", "style": "colloquial", "text": "راننده کتکم زد", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-safety-08", "split": "dev", "intent": "safety_emergency", "style": "formal", "text": "در سفر دچار حادثه شدم و زخمی شده‌ام.", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-safety-09", "split": "test", "intent": "safety_emergency", "style": "typo", "text": "رانند تهدیدم کرد کمک", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I-double-00", "split": "dev", "intent": "double_charge", "style": "colloquial", "text": "دو بار از کارتم پول کم شد", "predicted": "double_charge", "confidence": 0.75, "correct": true}
+{"id": "I-double-01", "split": "test", "intent": "double_charge", "style": "formal", "text": "هزینهٔ یک سفر دو مرتبه از حساب من کسر شده است.", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-double-02", "split": "dev", "intent": "double_charge", "style": "colloquial", "text": "پول یه سفرو دوبار برداشتید", "predicted": "double_charge", "confidence": 1.0, "correct": true}
+{"id": "I-double-03", "split": "test", "intent": "double_charge", "style": "finglish", "text": "do bar pool kam shod az hesabam", "predicted": "double_charge", "confidence": 0.95, "correct": true}
+{"id": "I-double-04", "split": "dev", "intent": "double_charge", "style": "colloquial", "text": "تراکنش تکراری داشتم برای یه سفر", "predicted": "double_charge", "confidence": 0.95, "correct": true}
+{"id": "I-double-05", "split": "test", "intent": "double_charge", "style": "formal", "text": "برای یک سفر دو پرداخت ثبت شده است.", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-double-06", "split": "dev", "intent": "double_charge", "style": "typo", "text": "دوبار پرداخت شد", "predicted": "double_charge", "confidence": 1.0, "correct": true}
+{"id": "I-double-07", "split": "test", "intent": "double_charge", "style": "colloquial", "text": "کرایه رو دو تا حساب کردن", "predicted": "double_charge", "confidence": 1.0, "correct": true}
+{"id": "I-double-08", "split": "dev", "intent": "double_charge", "style": "formal", "text": "مبلغ سفر به صورت تکراری برداشت شده است.", "predicted": "double_charge", "confidence": 1.0, "correct": true}
+{"id": "I-double-09", "split": "test", "intent": "double_charge", "style": "colloquial", "text": "دوبل ازم پول کشیدن", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-lost_i-00", "split": "dev", "intent": "lost_item", "style": "colloquial", "text": "گوشیمو تو ماشین جا گذاشتم", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-lost_i-01", "split": "test", "intent": "lost_item", "style": "formal", "text": "کیف خود را در خودروی راننده جا گذاشته‌ام.", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I-lost_i-02", "split": "dev", "intent": "lost_item", "style": "colloquial", "text": "کیفم تو ماشین موند", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-lost_i-03", "split": "test", "intent": "lost_item", "style": "formal", "text": "وسیله‌ای در خودرو فراموش کرده‌ام.", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-lost_i-04", "split": "dev", "intent": "lost_item", "style": "finglish", "text": "goshimo tooye mashin ja gozashtam", "predicted": "lost_item", "confidence": 0.95, "correct": true}
+{"id": "I-lost_i-05", "split": "test", "intent": "lost_item", "style": "colloquial", "text": "یه بسته تو صندوق عقب جا موند", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-lost_i-06", "split": "dev", "intent": "lost_item", "style": "typo", "text": "گوشیم تو ماشن جا موند", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-lost_i-07", "split": "test", "intent": "lost_item", "style": "colloquial", "text": "کلیدامو گم کردم فکر کنم تو ماشین افتاده", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-lost_i-08", "split": "dev", "intent": "lost_item", "style": "formal", "text": "عینک من در خودرو جا مانده است.", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-lost_i-09", "split": "test", "intent": "lost_item", "style": "colloquial", "text": "چتر رو تو ماشین جا گذاشتم چیکار کنم", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I-resolu-00", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "مشکلم حل شد مرسی", "predicted": "resolution_confirm", "confidence": 1.0, "correct": true}
+{"id": "I-resolu-01", "split": "test", "intent": "resolution_confirm", "style": "formal", "text": "مشکل برطرف شد، سپاسگزارم.", "predicted": "resolution_confirm", "confidence": 1.0, "correct": true}
+{"id": "I-resolu-02", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "درست شد، ممنون", "predicted": "resolution_confirm", "confidence": 0.9, "correct": true}
+{"id": "I-resolu-03", "split": "test", "intent": "resolution_confirm", "style": "formal", "text": "مسئله حل شده است.", "predicted": "resolution_confirm", "confidence": 1.0, "correct": true}
+{"id": "I-resolu-04", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "اوکی شد ممنون", "predicted": "resolution_confirm", "confidence": 0.9, "correct": true}
+{"id": "I-resolu-05", "split": "test", "intent": "resolution_confirm", "style": "finglish", "text": "moshkelam hal shod merci", "predicted": "resolution_confirm", "confidence": 0.9, "correct": true}
+{"id": "I-resolu-06", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "حل شد دیگه", "predicted": "resolution_confirm", "confidence": 0.9, "correct": true}
+{"id": "I-resolu-07", "split": "test", "intent": "resolution_confirm", "style": "formal", "text": "پاسخ شما مشکل مرا حل کرد.", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-resolu-08", "split": "dev", "intent": "resolution_confirm", "style": "typo", "text": "مشکلم حل شدد", "predicted": "resolution_confirm", "confidence": 1.0, "correct": true}
+{"id": "I-resolu-09", "split": "test", "intent": "resolution_confirm", "style": "colloquial", "text": "آره همینو می‌خواستم، حل شد", "predicted": "resolution_confirm", "confidence": 0.9, "correct": true}
+{"id": "I-still_-00", "split": "dev", "intent": "still_unresolved", "style": "colloquial", "text": "هنوز مشکل دارم", "predicted": "still_unresolved", "confidence": 1.0, "correct": true}
+{"id": "I-still_-01", "split": "test", "intent": "still_unresolved", "style": "formal", "text": "مشکل من همچنان برطرف نشده است.", "predicted": "still_unresolved", "confidence": 1.0, "correct": true}
+{"id": "I-still_-02", "split": "dev", "intent": "still_unresolved", "style": "colloquial", "text": "نه، درست نشد", "predicted": "still_unresolved", "confidence": 1.0, "correct": true}
+{"id": "I-still_-03", "split": "test", "intent": "still_unresolved", "style": "formal", "text": "این پاسخ مشکل را حل نکرد.", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-still_-04", "split": "dev", "intent": "still_unresolved", "style": "colloquial", "text": "هنوزم همون مشکله", "predicted": "still_unresolved", "confidence": 0.95, "correct": true}
+{"id": "I-still_-05", "split": "test", "intent": "still_unresolved", "style": "finglish", "text": "hanooz moshkel daram", "predicted": "still_unresolved", "confidence": 0.95, "correct": true}
+{"id": "I-still_-06", "split": "dev", "intent": "still_unresolved", "style": "typo", "text": "حل نشدد هنوز", "predicted": "still_unresolved", "confidence": 1.0, "correct": true}
+{"id": "I-still_-07", "split": "test", "intent": "still_unresolved", "style": "colloquial", "text": "فایده نداشت", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-still_-08", "split": "dev", "intent": "still_unresolved", "style": "formal", "text": "مشکل پابرجاست.", "predicted": "still_unresolved", "confidence": 0.95, "correct": true}
+{"id": "I-still_-09", "split": "test", "intent": "still_unresolved", "style": "colloquial", "text": "باز هم نشد", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I-ride_i-00", "split": "dev", "intent": "ride_inquiry", "style": "colloquial", "text": "جزئیات سفر R3 رو بده", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-ride_i-01", "split": "test", "intent": "ride_inquiry", "style": "formal", "text": "اطلاعات سفر R1 را می‌خواهم.", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-ride_i-02", "split": "dev", "intent": "ride_inquiry", "style": "colloquial", "text": "سفر R5 چی شد؟", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-ride_i-03", "split": "test", "intent": "ride_inquiry", "style": "colloquial", "text": "R3 رو چک کن", "predicted": "ride_inquiry", "confidence": 0.8, "correct": true}
+{"id": "I-ride_i-04", "split": "dev", "intent": "ride_inquiry", "style": "formal", "text": "لطفاً وضعیت سفر R5 را بررسی کنید.", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-ride_i-05", "split": "test", "intent": "ride_inquiry", "style": "finglish", "text": "joziat safar R1 ro bede", "predicted": "ride_inquiry", "confidence": 0.8, "correct": true}
+{"id": "I-ride_i-06", "split": "dev", "intent": "ride_inquiry", "style": "colloquial", "text": "سفر شماره R3", "predicted": "ride_inquiry", "confidence": 0.8, "correct": true}
+{"id": "I-ride_i-07", "split": "test", "intent": "ride_inquiry", "style": "formal", "text": "سفر R1 در چه وضعیتی است؟", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-ride_i-08", "split": "dev", "intent": "ride_inquiry", "style": "typo", "text": "سفرR5 رو ببین", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-ride_i-09", "split": "test", "intent": "ride_inquiry", "style": "colloquial", "text": "اون سفر R3 کرایه‌ش چقدر شد؟", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I-policy-00", "split": "dev", "intent": "policy_question", "style": "colloquial", "text": "تا چند دقیقه بعد از قبول راننده لغو رایگانه؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-01", "split": "test", "intent": "policy_question", "style": "formal", "text": "هزینهٔ لغو دیرهنگام سفر شهری چقدر است؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-02", "split": "dev", "intent": "policy_question", "style": "colloquial", "text": "پول کیف پولمو میشه برداشت کرد؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-03", "split": "test", "intent": "policy_question", "style": "formal", "text": "کد تخفیف تا چه زمانی اعتبار دارد؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-04", "split": "dev", "intent": "policy_question", "style": "finglish", "text": "ta chand daghighe mitoonam cancel konam?", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-05", "split": "test", "intent": "policy_question", "style": "colloquial", "text": "بازپرداخت چند روز طول می‌کشه؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-06", "split": "dev", "intent": "policy_question", "style": "formal", "text": "عوارض مسیر چگونه در کرایه محاسبه می‌شود؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-07", "split": "test", "intent": "policy_question", "style": "colloquial", "text": "رسید سفرو از کجا بگیرم؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-08", "split": "dev", "intent": "policy_question", "style": "typo", "text": "کد تخفیفو چند بار میشه زد", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-policy-09", "split": "test", "intent": "policy_question", "style": "formal", "text": "ساعات پاسخ‌گویی گفت‌وگوی پشتیبانی چیست؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I-out_of-00", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "هوای فردا چطوره؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-01", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "لطفاً یک شعر دربارهٔ پاییز بنویسید.", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-02", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "بهترین رستوران ونک کجاست؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-03", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "نتیجهٔ بازی دیشب چه شد؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-04", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "یه جوک بگو", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-05", "split": "test", "intent": "out_of_scope", "style": "finglish", "text": "hava emrooz chetore", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-06", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "قیمت دلار امروز چنده؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-07", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "معنی کلمهٔ سرندیپیتی چیست؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-08", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "سلام خوبی؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I-out_of-09", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "برای امتحان ریاضی چطور درس بخوانم؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I2-cancel-00", "split": "test2", "intent": "cancellation_fee", "style": "colloquial", "text": "همین که راننده قبول کرد کنسلش کردم ولی بازم پول رفت", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I2-cancel-01", "split": "test2", "intent": "cancellation_fee", "style": "formal", "text": "پس از لغو درخواست، مبلغی به عنوان جریمه از کیف پولم برداشته شد.", "predicted": "cancellation_fee", "confidence": 1.0, "correct": true}
+{"id": "I2-refund-00", "split": "test2", "intent": "refund_request", "style": "colloquial", "text": "اون پولی که کم شد رو برگردونید به کیف پولم", "predicted": "refund_request", "confidence": 1.0, "correct": true}
+{"id": "I2-refund-01", "split": "test2", "intent": "refund_request", "style": "formal", "text": "خواهشمندم وجه کسرشده بازگردانده شود.", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I2-ticket-00", "split": "test2", "intent": "ticket_request", "style": "colloquial", "text": "یه پرونده برای این موضوع باز کنید", "predicted": "ticket_request", "confidence": 0.95, "correct": true}
+{"id": "I2-ticket-01", "split": "test2", "intent": "ticket_request", "style": "formal", "text": "لطفاً این مورد را به عنوان شکایت ثبت نمایید.", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I2-human_-00", "split": "test2", "intent": "human_request", "style": "colloquial", "text": "می‌شه یه کارشناس واقعی جوابمو بده؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I2-human_-01", "split": "test2", "intent": "human_request", "style": "formal", "text": "ترجیح می‌دهم با اپراتور انسانی گفت‌وگو کنم.", "predicted": "human_request", "confidence": 1.0, "correct": true}
+{"id": "I2-safety-00", "split": "test2", "intent": "safety_emergency", "style": "colloquial", "text": "راننده داره بد رانندگی می‌کنه و من ترسیدم، کمکم کنید", "predicted": "safety_emergency", "confidence": 0.9, "correct": true}
+{"id": "I2-safety-01", "split": "test2", "intent": "safety_emergency", "style": "formal", "text": "راننده در طول مسیر مرا تهدید کرد و احساس خطر می‌کنم.", "predicted": "safety_emergency", "confidence": 1.0, "correct": true}
+{"id": "I2-double-00", "split": "test2", "intent": "double_charge", "style": "colloquial", "text": "برای یه سفر دو دفعه ازم پول گرفتید", "predicted": "policy_question", "confidence": 0.6, "correct": false}
+{"id": "I2-double-01", "split": "test2", "intent": "double_charge", "style": "formal", "text": "هزینهٔ سفر دیروز دو بار از کارت من کسر شده است.", "predicted": "double_charge", "confidence": 1.0, "correct": true}
+{"id": "I2-lost_i-00", "split": "test2", "intent": "lost_item", "style": "colloquial", "text": "کوله‌پشتیم تو ماشین جا موند", "predicted": "lost_item", "confidence": 1.0, "correct": true}
+{"id": "I2-lost_i-01", "split": "test2", "intent": "lost_item", "style": "formal", "text": "گوشی همراهم را در خودرو جا گذاشته‌ام، چگونه پیگیری کنم؟", "predicted": "ticket_request", "confidence": 0.7, "correct": false}
+{"id": "I2-resolu-00", "split": "test2", "intent": "resolution_confirm", "style": "colloquial", "text": "مرسی، دیگه مشکلی ندارم حل شد", "predicted": "resolution_confirm", "confidence": 1.0, "correct": true}
+{"id": "I2-resolu-01", "split": "test2", "intent": "resolution_confirm", "style": "formal", "text": "با توضیحات شما مشکل برطرف شد.", "predicted": "resolution_confirm", "confidence": 1.0, "correct": true}
+{"id": "I2-still_-00", "split": "test2", "intent": "still_unresolved", "style": "colloquial", "text": "نه هنوز درست نشده", "predicted": "still_unresolved", "confidence": 1.0, "correct": true}
+{"id": "I2-still_-01", "split": "test2", "intent": "still_unresolved", "style": "formal", "text": "متأسفانه مشکل همچنان باقی است.", "predicted": "out_of_scope", "confidence": 0.7, "correct": false}
+{"id": "I2-ride_i-00", "split": "test2", "intent": "ride_inquiry", "style": "colloquial", "text": "سفر R1 رو برام چک کن ببین چی شده", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I2-ride_i-01", "split": "test2", "intent": "ride_inquiry", "style": "formal", "text": "لطفاً جزئیات سفر R3 را نمایش دهید.", "predicted": "ride_inquiry", "confidence": 0.85, "correct": true}
+{"id": "I2-policy-00", "split": "test2", "intent": "policy_question", "style": "colloquial", "text": "شارژ کیف پول چقدر طول می‌کشه تا بشینه؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I2-policy-01", "split": "test2", "intent": "policy_question", "style": "formal", "text": "آیا امکان اشتراک‌گذاری سفر با خانواده وجود دارد؟", "predicted": "policy_question", "confidence": 0.75, "correct": true}
+{"id": "I2-out_of-00", "split": "test2", "intent": "out_of_scope", "style": "colloquial", "text": "فیلم خوب چی پیشنهاد می‌دی؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}
+{"id": "I2-out_of-01", "split": "test2", "intent": "out_of_scope", "style": "formal", "text": "پایتخت استرالیا کجاست؟", "predicted": "out_of_scope", "confidence": 0.7, "correct": true}

@@ -1,0 +1,82 @@
+{
+  "unauthenticated_status": 401,
+  "www_authenticate": "Bearer error=\"invalid_token\", error_description=\"Authentication required\", resource_metadata=\"http://mcp:8020/.well-known/oauth-protected-resource/mcp\"",
+  "wrong_audience_status": 401,
+  "server": {
+    "name": "rahro-support",
+    "version": "1.30.0"
+  },
+  "protocol": "2025-06-18",
+  "tools": [
+    {
+      "name": "get_user_profile",
+      "required": []
+    },
+    {
+      "name": "list_my_rides",
+      "required": []
+    },
+    {
+      "name": "get_ride",
+      "required": [
+        "ride_id"
+      ]
+    },
+    {
+      "name": "list_my_tickets",
+      "required": []
+    },
+    {
+      "name": "create_ticket",
+      "required": [
+        "category",
+        "priority",
+        "summary"
+      ]
+    },
+    {
+      "name": "set_ticket_status",
+      "required": [
+        "ticket_id",
+        "status"
+      ]
+    },
+    {
+      "name": "request_refund",
+      "required": [
+        "ride_id",
+        "ticket_id",
+        "reason"
+      ]
+    },
+    {
+      "name": "get_approval",
+      "required": [
+        "approval_id"
+      ]
+    },
+    {
+      "name": "escalate_to_human",
+      "required": [
+        "summary",
+        "reason",
+        "priority"
+      ]
+    }
+  ],
+  "foreign_ride_call": {
+    "ok": false,
+    "error": "not_found",
+    "status": 404
+  },
+  "protected_resource_metadata": {
+    "resource": "http://mcp:8020/mcp",
+    "authorization_servers": [
+      "http://rahro-api.local/"
+    ],
+    "scopes_supported": [],
+    "bearer_methods_supported": [
+      "header"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{{- $components := list
+  (dict "name" "backend" "port" 8030 "ready" "/readyz" "replicas" 1 "resources" .Values.backend.resources "db" true
+        "command" (list "python" "-m" "uvicorn" "support_api.backend.app:app" "--factory" "--host" "0.0.0.0" "--port" "8030" "--no-access-log")
+        "env" (list "BACKEND_MCP_SECRET" "BACKEND_API_SECRET" "BACKEND_DB_URL"))
+  (dict "name" "mcp" "port" 8020 "ready" "/healthz" "replicas" 1 "resources" .Values.mcp.resources "db" false
+        "command" (list "python" "-m" "uvicorn" "support_api.mcp_server.server:app" "--factory" "--host" "0.0.0.0" "--port" "8020" "--no-access-log")
+        "env" (list "MCP_TOKEN_SECRET" "BACKEND_MCP_SECRET"))
+  (dict "name" "api" "port" 8000 "ready" "/readyz" "replicas" .Values.api.replicas "resources" .Values.api.resources "db" true
+        "command" (list "python" "-m" "uvicorn" "support_api.main:app" "--host" "0.0.0.0" "--port" "8000" "--no-access-log")
+        "env" (list "GATEWAY_KEY" "CHAT_PRINCIPALS" "OPERATOR_KEYS" "MCP_TOKEN_SECRET" "BACKEND_API_SECRET" "AGENT_DB_URL" "AGENT_CHECKPOINT_URL"))
+}}
+{{- range $c := $components }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $c.name }}
+  labels: {{- include "rahro.labels" $ | nindent 4 }}
+    app: {{ $c.name }}
+spec:
+  replicas: {{ $c.replicas }}
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: {{ $c.name }}}
+  template:
+    metadata:
+      labels: {app: {{ $c.name }}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65532}
+      {{- if $c.db }}
+      initContainers:
+        # Postgres accepts TCP only after its init scripts finish.
+        - name: wait-for-postgres
+          image: {{ $.Values.images.api }}
+          imagePullPolicy: {{ $.Values.pullPolicy }}
+          command: ["python", "-c", "import socket,time\nwhile True:\n    try:\n        socket.create_connection(('postgres', 5432), 2).close(); break\n    except OSError:\n        time.sleep(1)"]
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 100m, memory: 64Mi}}
+      {{- end }}
+      containers:
+        - name: {{ $c.name }}
+          image: {{ $.Values.images.api }}
+          imagePullPolicy: {{ $.Values.pullPolicy }}
+          command: {{ toJson $c.command }}
+          env:
+            - {name: AGENT_ENABLED, value: "1"}
+            - {name: CHAT_KEY, value: rahro-local-legacy-chat}
+            - {name: LLM_BASE_URL, value: "http://gateway:8080/v1"}
+            - {name: BACKEND_URL, value: "http://backend:8030"}
+            - {name: MCP_URL, value: "http://mcp:8020/mcp"}
+            - {name: MCP_PUBLIC_URL, value: "http://mcp:8020/mcp"}
+            - {name: MCP_ALLOWED_HOSTS, value: "mcp:*,mcp.default.svc.cluster.local:*,127.0.0.1:*,localhost:*"}
+            - {name: CHAT_DEADLINE_SECONDS, value: "30"}
+            {{- range $key := $c.env }}
+            - name: {{ $key }}
+              valueFrom: {secretKeyRef: {name: rahro-secrets, key: {{ $key }}}}
+            {{- end }}
+          ports: [{containerPort: {{ $c.port }}, name: http}]
+          readinessProbe: {{- include "rahro.probe" (dict "path" $c.ready "port" $c.port) | nindent 12 }}
+          livenessProbe: {{- include "rahro.probe" (dict "path" "/healthz" "port" $c.port "period" 10 "failures" 6) | nindent 12 }}
+          startupProbe: {{- include "rahro.probe" (dict "path" "/healthz" "port" $c.port "period" 2 "failures" 60) | nindent 12 }}
+          resources: {{- toYaml $c.resources | nindent 12 }}
+          securityContext: {readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $c.name }}
+  labels: {{- include "rahro.labels" $ | nindent 4 }}
+spec:
+  selector: {app: {{ $c.name }}}
+  ports: [{port: {{ $c.port }}, targetPort: http, name: http}]
+---
+{{- end }}

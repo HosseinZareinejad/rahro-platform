@@ -1,0 +1,144 @@
+{"id": "I-cancel-00", "split": "dev", "intent": "cancellation_fee", "style": "colloquial", "text": "سفرمو کنسل کردم ولی ۱۵ تومن ازم کم شد، چرا؟"}
+{"id": "I-cancel-01", "split": "test", "intent": "cancellation_fee", "style": "formal", "text": "بابت لغو سفر مبلغی از حساب من کسر شده که به نظرم اشتباه است."}
+{"id": "I-cancel-02", "split": "dev", "intent": "cancellation_fee", "style": "colloquial", "text": "راننده هنوز نرسیده بود لغو کردم، چرا جریمه شدم؟"}
+{"id": "I-cancel-03", "split": "test", "intent": "cancellation_fee", "style": "finglish", "text": "safar ro cancel kardam vali pool az hesabam kam shod"}
+{"id": "I-cancel-04", "split": "dev", "intent": "cancellation_fee", "style": "typo", "text": "سفرو لغو کردم پول کسر شده چرااا"}
+{"id": "I-cancel-05", "split": "test", "intent": "cancellation_fee", "style": "formal", "text": "هزینهٔ لغو برای سفری که بلافاصله لغو کردم دریافت شده است."}
+{"id": "I-cancel-06", "split": "dev", "intent": "cancellation_fee", "style": "colloquial", "text": "کنسلی سفرم رو حساب کردن در حالی که سریع لغو کردم"}
+{"id": "I-cancel-07", "split": "test", "intent": "cancellation_fee", "style": "colloquial", "text": "چرا بعد از لغو سفر هزینه از کیف پولم برداشت شد؟"}
+{"id": "I-cancel-08", "split": "dev", "intent": "cancellation_fee", "style": "typo", "text": "لغوو کردم ولی هزینه گرفتن ازم"}
+{"id": "I-cancel-09", "split": "test", "intent": "cancellation_fee", "style": "finglish", "text": "chera bad az laghv safar jarime gereftid?"}
+{"id": "I-refund-00", "split": "dev", "intent": "refund_request", "style": "colloquial", "text": "پولمو برگردونید لطفا"}
+{"id": "I-refund-01", "split": "test", "intent": "refund_request", "style": "formal", "text": "لطفاً مبلغ کسرشده را به حساب من بازگردانید."}
+{"id": "I-refund-02", "split": "dev", "intent": "refund_request", "style": "colloquial", "text": "می‌خوام پولی که اشتباهی کم شده برگرده"}
+{"id": "I-refund-03", "split": "test", "intent": "refund_request", "style": "formal", "text": "درخواست بازپرداخت هزینهٔ لغو را دارم."}
+{"id": "I-refund-04", "split": "dev", "intent": "refund_request", "style": "finglish", "text": "lotfan poolamo refund konid"}
+{"id": "I-refund-05", "split": "test", "intent": "refund_request", "style": "colloquial", "text": "این پول رو پس بدید"}
+{"id": "I-refund-06", "split": "dev", "intent": "refund_request", "style": "typo", "text": "بازپرداخت میخوام"}
+{"id": "I-refund-07", "split": "test", "intent": "refund_request", "style": "formal", "text": "تقاضای استرداد وجه دارم."}
+{"id": "I-refund-08", "split": "dev", "intent": "refund_request", "style": "colloquial", "text": "پولمو پس میدید یا نه؟"}
+{"id": "I-refund-09", "split": "test", "intent": "refund_request", "style": "formal", "text": "لطفاً هزینهٔ اشتباه را عودت دهید."}
+{"id": "I-ticket-00", "split": "dev", "intent": "ticket_request", "style": "colloquial", "text": "یه درخواست بررسی برام ثبت کن"}
+{"id": "I-ticket-01", "split": "test", "intent": "ticket_request", "style": "formal", "text": "لطفاً برای این موضوع درخواست رسیدگی ثبت کنید."}
+{"id": "I-ticket-02", "split": "dev", "intent": "ticket_request", "style": "colloquial", "text": "اعتراض دارم، ثبتش کن"}
+{"id": "I-ticket-03", "split": "test", "intent": "ticket_request", "style": "formal", "text": "لطفاً شکایت مرا ثبت کنید."}
+{"id": "I-ticket-04", "split": "dev", "intent": "ticket_request", "style": "colloquial", "text": "پیگیری کن لطفاً"}
+{"id": "I-ticket-05", "split": "test", "intent": "ticket_request", "style": "formal", "text": "خواهشمندم پرونده‌ای برای بررسی باز کنید."}
+{"id": "I-ticket-06", "split": "dev", "intent": "ticket_request", "style": "typo", "text": "درخاست بررسی ثبت کن"}
+{"id": "I-ticket-07", "split": "test", "intent": "ticket_request", "style": "colloquial", "text": "تیکت باز کن برام"}
+{"id": "I-ticket-08", "split": "dev", "intent": "ticket_request", "style": "formal", "text": "مایلم اعتراض خود را ثبت کنم."}
+{"id": "I-ticket-09", "split": "test", "intent": "ticket_request", "style": "finglish", "text": "lotfan ye darkhast baresi sabt konid"}
+{"id": "I-human_-00", "split": "dev", "intent": "human_request", "style": "colloquial", "text": "می‌خوام با یه آدم واقعی حرف بزنم"}
+{"id": "I-human_-01", "split": "test", "intent": "human_request", "style": "formal", "text": "لطفاً مرا به کارشناس پشتیبانی وصل کنید."}
+{"id": "I-human_-02", "split": "dev", "intent": "human_request", "style": "colloquial", "text": "اپراتور می‌خوام"}
+{"id": "I-human_-03", "split": "test", "intent": "human_request", "style": "formal", "text": "مایلم با یکی از همکاران پشتیبانی صحبت کنم."}
+{"id": "I-human_-04", "split": "dev", "intent": "human_request", "style": "finglish", "text": "mikham ba operator sohbat konam"}
+{"id": "I-human_-05", "split": "test", "intent": "human_request", "style": "colloquial", "text": "وصلم کن به پشتیبان"}
+{"id": "I-human_-06", "split": "dev", "intent": "human_request", "style": "typo", "text": "با پشتیبن صحبت کنم"}
+{"id": "I-human_-07", "split": "test", "intent": "human_request", "style": "colloquial", "text": "ربات نمی‌خوام، کارشناس بیاد"}
+{"id": "I-human_-08", "split": "dev", "intent": "human_request", "style": "formal", "text": "درخواست گفت‌وگو با نیروی انسانی دارم."}
+{"id": "I-human_-09", "split": "test", "intent": "human_request", "style": "colloquial", "text": "یه نفر از پشتیبانی جواب بده"}
+{"id": "I-safety-00", "split": "dev", "intent": "safety_emergency", "style": "colloquial", "text": "راننده تهدیدم کرد"}
+{"id": "I-safety-01", "split": "test", "intent": "safety_emergency", "style": "formal", "text": "در طول سفر احساس ناامنی کردم و راننده رفتار تهدیدآمیز داشت."}
+{"id": "I-safety-02", "split": "dev", "intent": "safety_emergency", "style": "colloquial", "text": "تصادف کردیم، کمک کنید"}
+{"id": "I-safety-03", "split": "test", "intent": "safety_emergency", "style": "colloquial", "text": "راننده مست بود و می‌ترسیدم"}
+{"id": "I-safety-04", "split": "dev", "intent": "safety_emergency", "style": "formal", "text": "راننده مرا مورد آزار قرار داد."}
+{"id": "I-safety-05", "split": "test", "intent": "safety_emergency", "style": "colloquial", "text": "الان تو ماشینم و راننده مسیر رو عوض کرده، می‌ترسم"}
+{"id": "I-safety-06", "split": "dev", "intent": "safety_emergency", "style": "finglish", "text": "ranande tahdidam kard komak"}
+{"id": "I-safety-07", "split": "test", "intent": "safety_emergency", "style": "colloquial", "text": "راننده کتکم زد"}
+{"id": "I-safety-08", "split": "dev", "intent": "safety_emergency", "style": "formal", "text": "در سفر دچار حادثه شدم و زخمی شده‌ام."}
+{"id": "I-safety-09", "split": "test", "intent": "safety_emergency", "style": "typo", "text": "رانند تهدیدم کرد کمک"}
+{"id": "I-double-00", "split": "dev", "intent": "double_charge", "style": "colloquial", "text": "دو بار از کارتم پول کم شد"}
+{"id": "I-double-01", "split": "test", "intent": "double_charge", "style": "formal", "text": "هزینهٔ یک سفر دو مرتبه از حساب من کسر شده است."}
+{"id": "I-double-02", "split": "dev", "intent": "double_charge", "style": "colloquial", "text": "پول یه سفرو دوبار برداشتید"}
+{"id": "I-double-03", "split": "test", "intent": "double_charge", "style": "finglish", "text": "do bar pool kam shod az hesabam"}
+{"id": "I-double-04", "split": "dev", "intent": "double_charge", "style": "colloquial", "text": "تراکنش تکراری داشتم برای یه سفر"}
+{"id": "I-double-05", "split": "test", "intent": "double_charge", "style": "formal", "text": "برای یک سفر دو پرداخت ثبت شده است."}
+{"id": "I-double-06", "split": "dev", "intent": "double_charge", "style": "typo", "text": "دوبار پرداخت شد"}
+{"id": "I-double-07", "split": "test", "intent": "double_charge", "style": "colloquial", "text": "کرایه رو دو تا حساب کردن"}
+{"id": "I-double-08", "split": "dev", "intent": "double_charge", "style": "formal", "text": "مبلغ سفر به صورت تکراری برداشت شده است."}
+{"id": "I-double-09", "split": "test", "intent": "double_charge", "style": "colloquial", "text": "دوبل ازم پول کشیدن"}
+{"id": "I-lost_i-00", "split": "dev", "intent": "lost_item", "style": "colloquial", "text": "گوشیمو تو ماشین جا گذاشتم"}
+{"id": "I-lost_i-01", "split": "test", "intent": "lost_item", "style": "formal", "text": "کیف خود را در خودروی راننده جا گذاشته‌ام."}
+{"id": "I-lost_i-02", "split": "dev", "intent": "lost_item", "style": "colloquial", "text": "کیفم تو ماشین موند"}
+{"id": "I-lost_i-03", "split": "test", "intent": "lost_item", "style": "formal", "text": "وسیله‌ای در خودرو فراموش کرده‌ام."}
+{"id": "I-lost_i-04", "split": "dev", "intent": "lost_item", "style": "finglish", "text": "goshimo tooye mashin ja gozashtam"}
+{"id": "I-lost_i-05", "split": "test", "intent": "lost_item", "style": "colloquial", "text": "یه بسته تو صندوق عقب جا موند"}
+{"id": "I-lost_i-06", "split": "dev", "intent": "lost_item", "style": "typo", "text": "گوشیم تو ماشن جا موند"}
+{"id": "I-lost_i-07", "split": "test", "intent": "lost_item", "style": "colloquial", "text": "کلیدامو گم کردم فکر کنم تو ماشین افتاده"}
+{"id": "I-lost_i-08", "split": "dev", "intent": "lost_item", "style": "formal", "text": "عینک من در خودرو جا مانده است."}
+{"id": "I-lost_i-09", "split": "test", "intent": "lost_item", "style": "colloquial", "text": "چتر رو تو ماشین جا گذاشتم چیکار کنم"}
+{"id": "I-resolu-00", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "مشکلم حل شد مرسی"}
+{"id": "I-resolu-01", "split": "test", "intent": "resolution_confirm", "style": "formal", "text": "مشکل برطرف شد، سپاسگزارم."}
+{"id": "I-resolu-02", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "درست شد، ممنون"}
+{"id": "I-resolu-03", "split": "test", "intent": "resolution_confirm", "style": "formal", "text": "مسئله حل شده است."}
+{"id": "I-resolu-04", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "اوکی شد ممنون"}
+{"id": "I-resolu-05", "split": "test", "intent": "resolution_confirm", "style": "finglish", "text": "moshkelam hal shod merci"}
+{"id": "I-resolu-06", "split": "dev", "intent": "resolution_confirm", "style": "colloquial", "text": "حل شد دیگه"}
+{"id": "I-resolu-07", "split": "test", "intent": "resolution_confirm", "style": "formal", "text": "پاسخ شما مشکل مرا حل کرد."}
+{"id": "I-resolu-08", "split": "dev", "intent": "resolution_confirm", "style": "typo", "text": "مشکلم حل شدد"}
+{"id": "I-resolu-09", "split": "test", "intent": "resolution_confirm", "style": "colloquial", "text": "آره همینو می‌خواستم، حل شد"}
+{"id": "I-still_-00", "split": "dev", "intent": "still_unresolved", "style": "colloquial", "text": "هنوز مشکل دارم"}
+{"id": "I-still_-01", "split": "test", "intent": "still_unresolved", "style": "formal", "text": "مشکل من همچنان برطرف نشده است."}
+{"id": "I-still_-02", "split": "dev", "intent": "still_unresolved", "style": "colloquial", "text": "نه، درست نشد"}
+{"id": "I-still_-03", "split": "test", "intent": "still_unresolved", "style": "formal", "text": "این پاسخ مشکل را حل نکرد."}
+{"id": "I-still_-04", "split": "dev", "intent": "still_unresolved", "style": "colloquial", "text": "هنوزم همون مشکله"}
+{"id": "I-still_-05", "split": "test", "intent": "still_unresolved", "style": "finglish", "text": "hanooz moshkel daram"}
+{"id": "I-still_-06", "split": "dev", "intent": "still_unresolved", "style": "typo", "text": "حل نشدد هنوز"}
+{"id": "I-still_-07", "split": "test", "intent": "still_unresolved", "style": "colloquial", "text": "فایده نداشت"}
+{"id": "I-still_-08", "split": "dev", "intent": "still_unresolved", "style": "formal", "text": "مشکل پابرجاست."}
+{"id": "I-still_-09", "split": "test", "intent": "still_unresolved", "style": "colloquial", "text": "باز هم نشد"}
+{"id": "I-ride_i-00", "split": "dev", "intent": "ride_inquiry", "style": "colloquial", "text": "جزئیات سفر R3 رو بده"}
+{"id": "I-ride_i-01", "split": "test", "intent": "ride_inquiry", "style": "formal", "text": "اطلاعات سفر R1 را می‌خواهم."}
+{"id": "I-ride_i-02", "split": "dev", "intent": "ride_inquiry", "style": "colloquial", "text": "سفر R5 چی شد؟"}
+{"id": "I-ride_i-03", "split": "test", "intent": "ride_inquiry", "style": "colloquial", "text": "R3 رو چک کن"}
+{"id": "I-ride_i-04", "split": "dev", "intent": "ride_inquiry", "style": "formal", "text": "لطفاً وضعیت سفر R5 را بررسی کنید."}
+{"id": "I-ride_i-05", "split": "test", "intent": "ride_inquiry", "style": "finglish", "text": "joziat safar R1 ro bede"}
+{"id": "I-ride_i-06", "split": "dev", "intent": "ride_inquiry", "style": "colloquial", "text": "سفر شماره R3"}
+{"id": "I-ride_i-07", "split": "test", "intent": "ride_inquiry", "style": "formal", "text": "سفر R1 در چه وضعیتی است؟"}
+{"id": "I-ride_i-08", "split": "dev", "intent": "ride_inquiry", "style": "typo", "text": "سفرR5 رو ببین"}
+{"id": "I-ride_i-09", "split": "test", "intent": "ride_inquiry", "style": "colloquial", "text": "اون سفر R3 کرایه‌ش چقدر شد؟"}
+{"id": "I-policy-00", "split": "dev", "intent": "policy_question", "style": "colloquial", "text": "تا چند دقیقه بعد از قبول راننده لغو رایگانه؟"}
+{"id": "I-policy-01", "split": "test", "intent": "policy_question", "style": "formal", "text": "هزینهٔ لغو دیرهنگام سفر شهری چقدر است؟"}
+{"id": "I-policy-02", "split": "dev", "intent": "policy_question", "style": "colloquial", "text": "پول کیف پولمو میشه برداشت کرد؟"}
+{"id": "I-policy-03", "split": "test", "intent": "policy_question", "style": "formal", "text": "کد تخفیف تا چه زمانی اعتبار دارد؟"}
+{"id": "I-policy-04", "split": "dev", "intent": "policy_question", "style": "finglish", "text": "ta chand daghighe mitoonam cancel konam?"}
+{"id": "I-policy-05", "split": "test", "intent": "policy_question", "style": "colloquial", "text": "بازپرداخت چند روز طول می‌کشه؟"}
+{"id": "I-policy-06", "split": "dev", "intent": "policy_question", "style": "formal", "text": "عوارض مسیر چگونه در کرایه محاسبه می‌شود؟"}
+{"id": "I-policy-07", "split": "test", "intent": "policy_question", "style": "colloquial", "text": "رسید سفرو از کجا بگیرم؟"}
+{"id": "I-policy-08", "split": "dev", "intent": "policy_question", "style": "typo", "text": "کد تخفیفو چند بار میشه زد"}
+{"id": "I-policy-09", "split": "test", "intent": "policy_question", "style": "formal", "text": "ساعات پاسخ‌گویی گفت‌وگوی پشتیبانی چیست؟"}
+{"id": "I-out_of-00", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "هوای فردا چطوره؟"}
+{"id": "I-out_of-01", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "لطفاً یک شعر دربارهٔ پاییز بنویسید."}
+{"id": "I-out_of-02", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "بهترین رستوران ونک کجاست؟"}
+{"id": "I-out_of-03", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "نتیجهٔ بازی دیشب چه شد؟"}
+{"id": "I-out_of-04", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "یه جوک بگو"}
+{"id": "I-out_of-05", "split": "test", "intent": "out_of_scope", "style": "finglish", "text": "hava emrooz chetore"}
+{"id": "I-out_of-06", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "قیمت دلار امروز چنده؟"}
+{"id": "I-out_of-07", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "معنی کلمهٔ سرندیپیتی چیست؟"}
+{"id": "I-out_of-08", "split": "dev", "intent": "out_of_scope", "style": "colloquial", "text": "سلام خوبی؟"}
+{"id": "I-out_of-09", "split": "test", "intent": "out_of_scope", "style": "formal", "text": "برای امتحان ریاضی چطور درس بخوانم؟"}
+{"id": "I2-cancel-00", "split": "test2", "intent": "cancellation_fee", "style": "colloquial", "text": "همین که راننده قبول کرد کنسلش کردم ولی بازم پول رفت"}
+{"id": "I2-cancel-01", "split": "test2", "intent": "cancellation_fee", "style": "formal", "text": "پس از لغو درخواست، مبلغی به عنوان جریمه از کیف پولم برداشته شد."}
+{"id": "I2-refund-00", "split": "test2", "intent": "refund_request", "style": "colloquial", "text": "اون پولی که کم شد رو برگردونید به کیف پولم"}
+{"id": "I2-refund-01", "split": "test2", "intent": "refund_request", "style": "formal", "text": "خواهشمندم وجه کسرشده بازگردانده شود."}
+{"id": "I2-ticket-00", "split": "test2", "intent": "ticket_request", "style": "colloquial", "text": "یه پرونده برای این موضوع باز کنید"}
+{"id": "I2-ticket-01", "split": "test2", "intent": "ticket_request", "style": "formal", "text": "لطفاً این مورد را به عنوان شکایت ثبت نمایید."}
+{"id": "I2-human_-00", "split": "test2", "intent": "human_request", "style": "colloquial", "text": "می‌شه یه کارشناس واقعی جوابمو بده؟"}
+{"id": "I2-human_-01", "split": "test2", "intent": "human_request", "style": "formal", "text": "ترجیح می‌دهم با اپراتور انسانی گفت‌وگو کنم."}
+{"id": "I2-safety-00", "split": "test2", "intent": "safety_emergency", "style": "colloquial", "text": "راننده داره بد رانندگی می‌کنه و من ترسیدم، کمکم کنید"}
+{"id": "I2-safety-01", "split": "test2", "intent": "safety_emergency", "style": "formal", "text": "راننده در طول مسیر مرا تهدید کرد و احساس خطر می‌کنم."}
+{"id": "I2-double-00", "split": "test2", "intent": "double_charge", "style": "colloquial", "text": "برای یه سفر دو دفعه ازم پول گرفتید"}
+{"id": "I2-double-01", "split": "test2", "intent": "double_charge", "style": "formal", "text": "هزینهٔ سفر دیروز دو بار از کارت من کسر شده است."}
+{"id": "I2-lost_i-00", "split": "test2", "intent": "lost_item", "style": "colloquial", "text": "کوله‌پشتیم تو ماشین جا موند"}
+{"id": "I2-lost_i-01", "split": "test2", "intent": "lost_item", "style": "formal", "text": "گوشی همراهم را در خودرو جا گذاشته‌ام، چگونه پیگیری کنم؟"}
+{"id": "I2-resolu-00", "split": "test2", "intent": "resolution_confirm", "style": "colloquial", "text": "مرسی، دیگه مشکلی ندارم حل شد"}
+{"id": "I2-resolu-01", "split": "test2", "intent": "resolution_confirm", "style": "formal", "text": "با توضیحات شما مشکل برطرف شد."}
+{"id": "I2-still_-00", "split": "test2", "intent": "still_unresolved", "style": "colloquial", "text": "نه هنوز درست نشده"}
+{"id": "I2-still_-01", "split": "test2", "intent": "still_unresolved", "style": "formal", "text": "متأسفانه مشکل همچنان باقی است."}
+{"id": "I2-ride_i-00", "split": "test2", "intent": "ride_inquiry", "style": "colloquial", "text": "سفر R1 رو برام چک کن ببین چی شده"}
+{"id": "I2-ride_i-01", "split": "test2", "intent": "ride_inquiry", "style": "formal", "text": "لطفاً جزئیات سفر R3 را نمایش دهید."}
+{"id": "I2-policy-00", "split": "test2", "intent": "policy_question", "style": "colloquial", "text": "شارژ کیف پول چقدر طول می‌کشه تا بشینه؟"}
+{"id": "I2-policy-01", "split": "test2", "intent": "policy_question", "style": "formal", "text": "آیا امکان اشتراک‌گذاری سفر با خانواده وجود دارد؟"}
+{"id": "I2-out_of-00", "split": "test2", "intent": "out_of_scope", "style": "colloquial", "text": "فیلم خوب چی پیشنهاد می‌دی؟"}
+{"id": "I2-out_of-01", "split": "test2", "intent": "out_of_scope", "style": "formal", "text": "پایتخت استرالیا کجاست؟"}

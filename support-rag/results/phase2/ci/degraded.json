@@ -1,0 +1,14 @@
+{
+  "observed": {
+    "n": 15,
+    "recall_at_5": 0.566667,
+    "mrr_at_10": 0.733333
+  },
+  "baseline": {
+    "mrr_at_10": 0.809524,
+    "n": 15,
+    "recall_at_5": 0.833333
+  },
+  "tolerance": 0.02,
+  "degraded": true
+}

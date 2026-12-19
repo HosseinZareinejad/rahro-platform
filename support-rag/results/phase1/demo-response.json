@@ -1,0 +1,57 @@
+{
+  "case": "normal",
+  "trace_id": "fb60a200d71f432bb656dcae15c488ee",
+  "events": [
+    "meta",
+    "status",
+    "citations",
+    "token",
+    "done"
+  ],
+  "provider": "mock-a",
+  "error": null,
+  "backup_attempted": false,
+  "transcript": [
+    [
+      "meta",
+      {
+        "trace_id": "fb60a200d71f432bb656dcae15c488ee",
+        "mode": "fixture"
+      }
+    ],
+    [
+      "status",
+      {
+        "stage": "generating"
+      }
+    ],
+    [
+      "citations",
+      {
+        "items": [
+          {
+            "chunk_id": "CANCEL_FREE_WINDOW_v2",
+            "quote": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است."
+          }
+        ]
+      }
+    ],
+    [
+      "token",
+      {
+        "delta": "طبق قانون رهرو، لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است. برای بررسی علت کسر هزینه، اطلاعات سفر لازم است."
+      }
+    ],
+    [
+      "done",
+      {
+        "provider": "mock-a",
+        "abstain": false,
+        "abstain_reason": null,
+        "latency_ms": 2.861,
+        "usage": null,
+        "cost_usd": null
+      }
+    ]
+  ]
+}

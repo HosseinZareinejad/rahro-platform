@@ -1,0 +1,73 @@
+# Tracing and metrics for the agent profile. Layer after compose.agent.yaml:
+#   docker compose -p rahro-agent -f compose.yaml -f compose.rag.yaml -f compose.agent.yaml -f compose.observability.yaml up --wait
+# Langfuse v2 needs only Postgres; it runs with its own database container.
+x-langfuse-keys: &langfuse-keys
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-rahro-local}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-rahro-local}
+
+services:
+  langfuse-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-rahro-local-langfuse-db}
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U langfuse -d langfuse"]
+      interval: 2s
+      retries: 30
+  langfuse:
+    image: langfuse/langfuse:2
+    environment:
+      <<: *langfuse-keys
+      DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:-rahro-local-langfuse-db}@langfuse-db:5432/langfuse
+      NEXTAUTH_URL: http://127.0.0.1:3001
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-rahro-local-nextauth-secret-000000}
+      SALT: ${LANGFUSE_SALT:-rahro-local-langfuse-salt}
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_INIT_ORG_ID: rahro
+      LANGFUSE_INIT_ORG_NAME: Rahro (fictional)
+      LANGFUSE_INIT_PROJECT_ID: rahro-support
+      LANGFUSE_INIT_PROJECT_NAME: rahro-support
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-rahro-local}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-rahro-local}
+      LANGFUSE_INIT_USER_EMAIL: admin@rahro.local
+      LANGFUSE_INIT_USER_NAME: rahro-admin
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_ADMIN_PASSWORD:-rahro-local-langfuse}
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+  api:
+    environment:
+      <<: *langfuse-keys
+      LANGFUSE_HOST: http://langfuse:3000
+      TRACE_USER_SALT: ${TRACE_USER_SALT:-rahro-local-trace-salt}
+      TRACE_RELEASE: phase5
+      # Point the agent at another gateway (for example the local Qwen one) for a real summary generation.
+      LLM_BASE_URL: ${AGENT_LLM_BASE_URL:-http://gateway:8080/v1}
+      AGENT_SUMMARY_TIMEOUT: ${AGENT_SUMMARY_TIMEOUT:-3}
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--web.enable-lifecycle"]
+    volumes:
+      - ${GATEWAY_CONTEXT:-../llm-gateway}/deploy/prometheus:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-rahro-local-grafana}
+    volumes:
+      - ${GATEWAY_CONTEXT:-../llm-gateway}/deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ${GATEWAY_CONTEXT:-../llm-gateway}/deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  langfuse-postgres:

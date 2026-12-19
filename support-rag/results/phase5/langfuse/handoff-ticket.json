@@ -1,0 +1,18 @@
+{
+ "tickets": [
+  {
+   "ticket_id": 2,
+   "ride_id": "R1",
+   "category": "cancellation_fee",
+   "priority": "P2",
+   "status": "escalated",
+   "queue": "human",
+   "summary": "دلیل ارجاع: user_requested. موضوع: human_request. سفر مرتبط: R1. آخرین پیام کاربر: می‌خوام با پشتیبان صحبت کنم\nخلاصه: The user asked about the cancellation fee for a ride. The assistant provided information about the cancellation fee and the process. The user was then asked to contact the support team for further assistance.\nاقدام‌های انجام‌شده: The user tried to find the cost of cancellation for a ride, but the assistant provided information about the cancellation fee and the process.\nپیشنهاد: The assistant suggested the user to contact the support team for further assistance.",
+   "escalation_reason": "user_requested",
+   "resolution": "refund_approved",
+   "created_at": "2026-12-18T22:18:47.516432Z",
+   "updated_at": "2026-12-18T22:18:53.073306Z",
+   "user_id": "passenger-a"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  labels: {{- include "rahro.labels" . | nindent 4 }}
+data:
+  gateway.json: |
+    {
+      "request_timeout": "20s",
+      "providers": [
+        {"name": "mock-a", "base_url": "http://mock-a:8081/v1", "timeout": "5s"},
+        {"name": "mock-b", "base_url": "http://mock-b:8081/v1", "timeout": "5s"}
+      ],
+      "models": {"support-default": {"chain": [{"provider": "mock-a", "model": "fixture-a"}, {"provider": "mock-b", "model": "fixture-b"}]}},
+      "keys": [{"key_env": "GATEWAY_KEY", "tenant": "support-rag", "rpm": 600, "tpm": 400000, "allowed_models": ["support-default"]}],
+      "breaker": {"failures": 3, "open_for": "15s"},
+      "redis": {"addr_env": "REDIS_ADDR", "on_error": "deny"}
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels: {{- include "rahro.labels" . | nindent 4 }}
+    app: gateway
+spec:
+  replicas: {{ .Values.gateway.replicas }}
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: gateway}
+  template:
+    metadata:
+      labels: {app: gateway}
+      annotations:
+        checksum/config: {{ .Values.gateway | toJson | sha256sum | trunc 16 }}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65532}
+      containers:
+        - name: gateway
+          image: {{ .Values.images.gateway }}
+          imagePullPolicy: {{ .Values.pullPolicy }}
+          env:
+            - {name: GATEWAY_ADDR, value: "0.0.0.0:8080"}
+            - {name: GATEWAY_CONFIG, value: /config/gateway.json}
+            - {name: REDIS_ADDR, value: {{ .Values.gateway.redisAddr | quote }}}
+            - name: GATEWAY_KEY
+              valueFrom: {secretKeyRef: {name: rahro-secrets, key: GATEWAY_KEY}}
+          ports: [{containerPort: 8080, name: http}]
+          readinessProbe: {{- include "rahro.probe" (dict "path" "/readyz" "port" 8080) | nindent 12 }}
+          livenessProbe: {{- include "rahro.probe" (dict "path" "/healthz" "port" 8080 "period" 10) | nindent 12 }}
+          resources: {{- toYaml .Values.gateway.resources | nindent 12 }}
+          securityContext: {readOnlyRootFilesystem: true, allowPrivilegeEscalation: false}
+          volumeMounts: [{name: config, mountPath: /config, readOnly: true}]
+      volumes:
+        - name: config
+          configMap: {name: gateway-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels: {{- include "rahro.labels" . | nindent 4 }}
+spec:
+  selector: {app: gateway}
+  ports: [{port: 8080, targetPort: http, name: http}]

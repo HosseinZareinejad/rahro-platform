@@ -1,0 +1,1 @@
+{"encoder":"e5","strategy":"fixed","mode":"rerank","reranker":"e5_interaction","rerank_weight":0.2,"candidate_limit":16,"threshold":0.8023266196250916,"alias":"kb_live"}

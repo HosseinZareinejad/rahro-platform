@@ -1,0 +1,6 @@
+{
+ "knowledge": "lexical",
+ "handoff_threshold_runtime": 0.55,
+ "selected_threshold_from_dev": 0.65,
+ "harness": "support_api.agent.localstack (SQLite, ASGI transports, stub gateway)"
+}

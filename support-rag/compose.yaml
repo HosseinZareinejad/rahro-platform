@@ -1,0 +1,68 @@
+x-mock: &mock
+  image: rahro/phase1-mock:local
+  build:
+    context: ${GATEWAY_CONTEXT:-../llm-gateway}
+    target: mock
+  read_only: true
+  healthcheck:
+    test: ["CMD", "/healthcheck", "http://127.0.0.1:8081/healthz"]
+    interval: 1s
+    timeout: 2s
+    retries: 15
+    start_period: 2s
+
+services:
+  mock-a:
+    <<: *mock
+    environment:
+      MOCK_ADDR: 0.0.0.0:8081
+      MOCK_MODE: ${MOCK_A_MODE:-ok}
+      MOCK_ENABLE_STATS: "1"
+  mock-b:
+    <<: *mock
+    environment:
+      MOCK_ADDR: 0.0.0.0:8081
+      MOCK_MODE: ${MOCK_B_MODE:-ok}
+      MOCK_ENABLE_STATS: "1"
+  gateway:
+    image: rahro/phase1-gateway:local
+    build:
+      context: ${GATEWAY_CONTEXT:-../llm-gateway}
+      target: gateway
+    read_only: true
+    environment:
+      GATEWAY_ADDR: 0.0.0.0:8080
+      GATEWAY_CONFIG: /config/phase1.json
+      GATEWAY_KEY: ${GATEWAY_KEY:-rahro-local-gateway}
+    volumes:
+      - ./deploy/gateway.phase1.json:/config/phase1.json:ro
+    depends_on:
+      mock-a:
+        condition: service_healthy
+      mock-b:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/healthcheck", "http://127.0.0.1:8080/healthz"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
+      start_period: 2s
+  api:
+    image: rahro/phase1-api:local
+    build: .
+    read_only: true
+    environment:
+      LLM_BASE_URL: http://gateway:8080/v1
+      GATEWAY_KEY: ${GATEWAY_KEY:-rahro-local-gateway}
+      CHAT_KEY: ${CHAT_KEY:-rahro-local-chat}
+    ports:
+      - "${CHAT_PUBLISH:-127.0.0.1:8000}:8000"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2).close()"]
+      interval: 1s
+      timeout: 3s
+      retries: 15
+      start_period: 2s

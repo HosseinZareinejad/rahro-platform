@@ -1,0 +1,32 @@
+name: Support API CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff format --check .
+      - run: python -m ruff check .
+      - run: python -m mypy
+      - run: python -m pytest -q
+      - name: Agent scenarios, red team and release gate
+        run: |
+          python -m scripts.eval_agent --output results/local/agent-ci
+          python -m scripts.agent_gate results/local/agent-ci/metrics.json
+      - run: docker build -t rahro-api:ci .
+      - name: Gate retrieval on pinned dev vectors
+        run: |
+          docker run -d --name qdrant-ci -p 127.0.0.1:6333:6333 qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46
+          curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 3 --fail --silent http://127.0.0.1:6333/readyz
+          python -m scripts.rag_gate

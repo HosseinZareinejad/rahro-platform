@@ -1,0 +1,301 @@
+{
+ "checks": [
+  {
+   "check": "initial: policy answer",
+   "passed": true,
+   "observed": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.\nآیا این پاسخ مشکل درخواست شمارهٔ ۱ را حل کرد؟"
+  },
+  {
+   "check": "initial: ride read through MCP",
+   "passed": true,
+   "observed": "طبق قانون رهرو: «لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.»\nسفر R1 از میدان ونک به تجریش، هزینهٔ لغو ۱۵٬۰۰۰ تومان، ۶۰ ثانیه پس از قبول راننده لغو شده ا"
+  },
+  {
+   "check": "initial: one ticket",
+   "passed": true,
+   "observed": "درخواست بررسی برای سفر R1 با شمارهٔ ۲ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خو"
+  },
+  {
+   "check": "initial: refund paused",
+   "passed": true,
+   "observed": "درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R1 ثبت شد و منتظر تصمیم کارشناس است. شمارهٔ پیگیری ۱ است. تا وقتی کارشناس تصمیم"
+  },
+  {
+   "check": "initial: approval wait survives API pod deletion",
+   "passed": true,
+   "observed": "waiting_for_approval"
+  },
+  {
+   "check": "initial: operator decision resumes once",
+   "passed": true,
+   "observed": {
+    "approval_id": 1,
+    "status": "approved",
+    "payment_executed": false,
+    "conversation_resumed": "resumed"
+   }
+  },
+  {
+   "check": "initial: foreign ride hidden",
+   "passed": true,
+   "observed": "سفری با شناسهٔ R7 در حساب شما پیدا نکردم."
+  },
+  {
+   "check": "initial: handoff ticket",
+   "passed": true,
+   "observed": {
+    "ticket_id": 3,
+    "reason": "user_requested",
+    "priority": "P2"
+   }
+  },
+  {
+   "check": "release deployed",
+   "passed": true,
+   "observed": {
+    "revision": 1,
+    "updated": "2026-12-19T02:20:20.8942636+03:30",
+    "status": "deployed",
+    "chart": "rahro-platform-0.6.0",
+    "app_version": "phase6",
+    "description": "Install complete"
+   }
+  },
+  {
+   "check": "bad release fails to become ready",
+   "passed": true,
+   "observed": "l=WARN msg=\"upgrade failed\" name=rahro error=\"resource Deployment/default/gateway not ready. status: InProgress, message: Updated: 1/2\\ncontext deadline exceeded\"\nError: UPGRADE FAILED: resource Deployment/default/gateway not ready. status: InProgress, message: Updated: 1/2\ncontext deadline exceeded"
+  },
+  {
+   "check": "old replicas served traffic during the failed rollout",
+   "passed": true,
+   "observed": {
+    "probes": 726,
+    "non_200": 0,
+    "pods_after_failure": "NAME                       READY   STATUS    RESTARTS   AGE    IP            NODE                  NOMINATED NODE   READINESS GATES\ngateway-756f6d76f6-l5kjm   1/1     Running   0          2m2s   10.244.0.39   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-ms7qw   1/1     Running   0          2m2s   10.244.0.40   rahro-control-plane   <none>           <none>\ngateway-7c4d89bf44-6xkgn   0/1     Running   0          91s    10.244.0.47   rahro-control-plane   <none>           <none>"
+   }
+  },
+  {
+   "check": "rollback restored the previous revision",
+   "passed": true,
+   "observed": {
+    "failed_upgrade_seconds": 90.5,
+    "rollback_to_ready_seconds": 0.5,
+    "probe_requests_total": 807,
+    "probe_non_200_total": 0,
+    "probe_codes": [
+     200
+    ]
+   }
+  },
+  {
+   "check": "after rollback: policy answer",
+   "passed": true,
+   "observed": "لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است."
+  },
+  {
+   "check": "after rollback: ride read through MCP",
+   "passed": true,
+   "observed": "طبق قانون رهرو: «لغو سفر تا دو دقیقه پس از تخصیص راننده رایگان است.»\nسفر R7 از پاسداران به میرداماد، هزینهٔ لغو ۱۵٬۰۰۰ تومان، ۹۰ ثانیه پس از قبول راننده لغو شده"
+  },
+  {
+   "check": "after rollback: one ticket",
+   "passed": true,
+   "observed": "درخواست بررسی برای سفر R7 با شمارهٔ ۴ ثبت شد و کارشناسان پشتیبانی آن را بررسی می‌کنند. ثبت این درخواست به معنی بازگشت خو"
+  },
+  {
+   "check": "after rollback: refund paused",
+   "passed": true,
+   "observed": "درخواست بازگشت وجه ۱۵٬۰۰۰ تومان برای سفر R7 ثبت شد و منتظر تصمیم کارشناس است. شمارهٔ پیگیری ۲ است. تا وقتی کارشناس تصمیم"
+  },
+  {
+   "check": "after rollback: operator decision resumes once",
+   "passed": true,
+   "observed": {
+    "approval_id": 2,
+    "status": "approved",
+    "payment_executed": false,
+    "conversation_resumed": "resumed"
+   }
+  },
+  {
+   "check": "after rollback: foreign ride hidden",
+   "passed": true,
+   "observed": "سفری با شناسهٔ R1 در حساب شما پیدا نکردم."
+  },
+  {
+   "check": "after rollback: handoff ticket",
+   "passed": true,
+   "observed": {
+    "ticket_id": 5,
+    "reason": "user_requested",
+    "priority": "P2"
+   }
+  }
+ ],
+ "steps": [
+  {
+   "t": 0.0,
+   "cmd": "kubectl --context kind-rahro get nodes -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME                  STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                               CONTAINER-RUNTIME\nrahro-control-plane   Ready    control-plane   11m   v1.37.0   172.20.0.2    <none>        Debian GNU/Linux 13 (trixie)   5.15.167.4-microsoft-standard-WSL2 (amd64)   containerd://2.3.4"
+  },
+  {
+   "t": 0.1,
+   "cmd": "kubectl --context kind-rahro get pods -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES\napi-66784f7cdc-5h9z4       1/1     Running   0          15s   10.244.0.35   rahro-control-plane   <none>           <none>\nbackend-8689d7b446-8zww5   1/1     Running   0          15s   10.244.0.41   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-l5kjm   1/1     Running   0          15s   10.244.0.39   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-ms7qw   1/1     Running   0          15s   10.244.0.40   rahro-control-plane   <none>           <none>\nmcp-f7975b858-8d9bz        1/1     Running   0          15s   10.244.0.42   rahro-control-plane   <none>           <none>\nmock-a-66c956df9f-j78jb    1/1     Running   0          15s   10.244.0.38   rahro-control-plane   <none>           <none>\nmock-b-7c6f7d59b6-f97n9    1/1     Running   0          15s   10.244.0.37   rahro-control-plane   <none>           <none>\npostgres-0                 1/1     Running   0          15s   10.244.0.44   rahro-control-plane   <none>           <none>\nredis-86cf47f7b6-j6529     1/1     Running   0          15s   10.244.0.36   rahro-control-plane   <none>           <none>"
+  },
+  {
+   "t": 2.5,
+   "cmd": "kubectl --context kind-rahro delete pod -l app=api --wait=true",
+   "exit": 0,
+   "seconds": 1.4,
+   "output": "pod \"api-66784f7cdc-5h9z4\" deleted"
+  },
+  {
+   "t": 3.9,
+   "cmd": "kubectl --context kind-rahro rollout status deployment/api --timeout=180s",
+   "exit": 0,
+   "seconds": 4.0,
+   "output": "Waiting for deployment \"api\" rollout to finish: 0 of 1 updated replicas are available...\ndeployment \"api\" successfully rolled out"
+  },
+  {
+   "t": 10.9,
+   "cmd": "helm --kube-context kind-rahro history rahro -o json",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "[{\"revision\":1,\"updated\":\"2026-12-19T02:20:20.8942636+03:30\",\"status\":\"deployed\",\"chart\":\"rahro-platform-0.6.0\",\"app_version\":\"phase6\",\"description\":\"Install complete\"}]"
+  },
+  {
+   "t": 11.0,
+   "cmd": "kubectl --context kind-rahro delete pod gateway-prober --ignore-not-found --wait=true",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": ""
+  },
+  {
+   "t": 11.1,
+   "cmd": "kubectl --context kind-rahro run gateway-prober --image=rahro/agent-api:local --image-pull-policy=Never --restart=Never --command -- python -c \nimport json, time, urllib.request, urllib.error\nbody = json.dumps({\"model\": \"support-default\", \"messages\": [{\"role\": \"user\", \"content\": \"ping\"}], \"max_tokens\": 8}).encode()\nwhile True:\n    req = urllib.request.Request(\"http://gateway:8080/v1/chat/completions\", data=body, method=\"POST\",\n        headers={\"Authorization\": \"Bearer rahro-local-gateway\", \"Content-Type\": \"application/json\"})\n    try:\n        code = urllib.request.urlopen(req, timeout=5).status\n    except urllib.error.HTTPError as exc:\n        code = exc.code\n    except Exception:\n        code = 0\n    print(f\"{time.time():.3f} {code}\", flush=True)\n    time.sleep(0.1)\n",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "pod/gateway-prober created"
+  },
+  {
+   "t": 11.2,
+   "cmd": "kubectl --context kind-rahro wait --for=condition=Ready pod/gateway-prober --timeout=60s",
+   "exit": 0,
+   "seconds": 0.5,
+   "output": "pod/gateway-prober condition met"
+  },
+  {
+   "t": 16.6,
+   "cmd": "helm --kube-context kind-rahro upgrade rahro deploy/helm/rahro-platform --set gateway.redisAddr=redis-missing:6379 --wait --timeout 90s",
+   "exit": 1,
+   "seconds": 90.5,
+   "output": "level=WARN msg=\"upgrade failed\" name=rahro error=\"resource Deployment/default/gateway not ready. status: InProgress, message: Updated: 1/2\\ncontext deadline exceeded\"\nError: UPGRADE FAILED: resource Deployment/default/gateway not ready. status: InProgress, message: Updated: 1/2\ncontext deadline exceeded"
+  },
+  {
+   "t": 107.2,
+   "cmd": "kubectl --context kind-rahro get pods -l app=gateway -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME                       READY   STATUS    RESTARTS   AGE    IP            NODE                  NOMINATED NODE   READINESS GATES\ngateway-756f6d76f6-l5kjm   1/1     Running   0          2m2s   10.244.0.39   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-ms7qw   1/1     Running   0          2m2s   10.244.0.40   rahro-control-plane   <none>           <none>\ngateway-7c4d89bf44-6xkgn   0/1     Running   0          91s    10.244.0.47   rahro-control-plane   <none>           <none>"
+  },
+  {
+   "t": 107.2,
+   "cmd": "kubectl --context kind-rahro get endpoints gateway -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME      ENDPOINTS                           AGE\ngateway   10.244.0.39:8080,10.244.0.40:8080   2m2s\nWarning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+  },
+  {
+   "t": 107.3,
+   "cmd": "kubectl --context kind-rahro get events --field-selector involvedObject.kind=Pod --sort-by=.lastTimestamp",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "od/redis-86cf47f7b6-j6529     Container created\n2m2s        Normal    Pulled      pod/redis-86cf47f7b6-j6529     Container image \"redis:7.4-alpine\" already present on machine and can be accessed by the pod\n2m2s        Normal    Created     pod/gateway-756f6d76f6-l5kjm   Container created\n2m2s        Warning   Unhealthy   pod/gateway-756f6d76f6-ms7qw   Readiness probe failed: Get \"http://10.244.0.40:8080/readyz\": dial tcp 10.244.0.40:8080: connect: connection refused\n2m2s        Normal    Created     pod/backend-8689d7b446-8zww5   Container created\n2m2s        Normal    Started     pod/backend-8689d7b446-8zww5   Container started\n2m          Warning   Unhealthy   pod/mcp-f7975b858-8d9bz        Startup probe failed: Get \"http://10.244.0.42:8020/healthz\": dial tcp 10.244.0.42:8020: connect: connection refused\n118s        Normal    Created     pod/postgres-0                 Container created\n118s        Warning   Unhealthy   pod/postgres-0                 Readiness probe failed: 127.0.0.1:5432 - no response\n118s        Normal    Started     pod/postgres-0                 Container started\n118s        Normal    Pulled      pod/postgres-0                 Container image \"postgres:17-alpine\" already present on machine and can be accessed by the pod\n112s        Normal    Created     pod/backend-8689d7b446-8zww5   Container created\n112s        Normal    Pulled      pod/api-66784f7cdc-5h9z4       Container image \"rahro/agent-api:local\" already present on machine and can be accessed by the pod\n112s        Normal    Created     pod/api-66784f7cdc-5h9z4       Container created\n112s        Normal    Started     pod/api-66784f7cdc-5h9z4       Container started\n112s        Normal    Pulled      pod/backend-8689d7b446-8zww5   Container image \"rahro/agent-api:local\" already present on machine and can be accessed by the pod\n112s        Normal    Started     pod/backend-8689d7b446-8zww5   Container started\n110s        Warning   Unhealthy   pod/backend-8689d7b446-8zww5   Startup probe failed: Get \"http://10.244.0.41:8030/healthz\": dial tcp 10.244.0.41:8030: connect: connection refused\n110s        Warning   Unhealthy   pod/api-66784f7cdc-5h9z4       Startup probe failed: Get \"http://10.244.0.35:8000/healthz\": dial tcp 10.244.0.35:8000: connect: connection refused\n105s        Normal    Pulled      pod/api-66784f7cdc-dpspq       Container image \"rahro/agent-api:local\" already present on machine and can be accessed by the pod\n105s        Normal    Created     pod/api-66784f7cdc-dpspq       Container created\n105s        Normal    Killing     pod/api-66784f7cdc-5h9z4       Stopping container api\n104s        Normal    Started     pod/api-66784f7cdc-dpspq       Container started\n103s        Normal    Created     pod/api-66784f7cdc-dpspq       Container created\n103s        Normal    Pulled      pod/api-66784f7cdc-dpspq       Container image \"rahro/agent-api:local\" already present on machine and can be accessed by the pod\n103s        Normal    Started     pod/api-66784f7cdc-dpspq       Container started\n96s         Normal    Started     pod/gateway-prober             Container started\n96s         Normal    Created     pod/gateway-prober             Container created\n96s         Normal    Pulled      pod/gateway-prober             Container image \"rahro/agent-api:local\" already present on machine and can be accessed by the pod\n90s         Normal    Started     pod/gateway-7c4d89bf44-6xkgn   Container started\n90s         Warning   Unhealthy   pod/gateway-7c4d89bf44-6xkgn   Readiness probe failed: Get \"http://10.244.0.47:8080/readyz\": dial tcp 10.244.0.47:8080: connect: connection refused\n90s         Normal    Created     pod/gateway-7c4d89bf44-6xkgn   Container created\n90s         Normal    Pulled      pod/gateway-7c4d89bf44-6xkgn   Container image \"rahro/phase1-gateway:local\" already present on machine and can be accessed by the pod\n5s          Warning   Unhealthy   pod/gateway-7c4d89bf44-6xkgn   Readiness probe failed: HTTP probe failed with statuscode: 503"
+  },
+  {
+   "t": 107.4,
+   "cmd": "kubectl --context kind-rahro describe deployment gateway",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "Name:                   gateway\nNamespace:              default\nCreationTimestamp:      Sat, 19 Dec 2026 02:20:21 +0330\nLabels:                 app=gateway\n                        app.kubernetes.io/managed-by=Helm\n                        app.kubernetes.io/part-of=rahro\n                        helm.sh/chart=rahro-platform-0.6.0\nAnnotations:            deployment.kubernetes.io/revision: 2\n                        meta.helm.sh/release-name: rahro\n                        meta.helm.sh/release-namespace: default\nSelector:               app=gateway\nReplicas:               2 desired | 1 updated | 3 total | 2 available | 1 unavailable\nStrategyType:           RollingUpdate\nMinReadySeconds:        0\nRollingUpdateStrategy:  0 max unavailable, 1 max surge\nPod Template:\n  Labels:       app=gateway\n  Annotations:  checksum/config: 69d602128598c1fd\n  Containers:\n   gateway:\n    Image:      rahro/phase1-gateway:local\n    Port:       8080/TCP\n    Host Port:  0/TCP\n    Limits:\n      cpu:     1\n      memory:  128Mi\n    Requests:\n      cpu:      100m\n      memory:   32Mi\n    Liveness:   http-get http://:8080/healthz delay=0s timeout=2s period=10s #success=1 #failure=3\n    Readiness:  http-get http://:8080/readyz delay=0s timeout=2s period=5s #success=1 #failure=3\n    Environment:\n      GATEWAY_ADDR:    0.0.0.0:8080\n      GATEWAY_CONFIG:  /config/gateway.json\n      REDIS_ADDR:      redis-missing:6379\n      GATEWAY_KEY:     <set to the key 'GATEWAY_KEY' in secret 'rahro-secrets'>  Optional: false\n    Mounts:\n      /config from config (ro)\n  Volumes:\n   config:\n    Type:          ConfigMap (a volume populated by a ConfigMap)\n    Name:          gateway-config\n    Optional:      false\n  Node-Selectors:  <none>\n  Tolerations:     <none>\nConditions:\n  Type           Status  Reason\n  ----           ------  ------\n  Available      True    MinimumReplicasAvailable\n  Progressing    True    ReplicaSetUpdated\nOldReplicaSets:  gateway-756f6d76f6 (2/2 replicas created)\nNewReplicaSet:   gateway-7c4d89bf44 (1/1 replicas created)\nEvents:\n  Type    Reason             Age   From                   Message\n  ----    ------             ----  ----                   -------\n  Normal  ScalingReplicaSet  2m2s  deployment-controller  Scaled up replica set gateway-756f6d76f6 from 0 to 2\n  Normal  ScalingReplicaSet  91s   deployment-controller  Scaled up replica set gateway-7c4d89bf44 from 0 to 1"
+  },
+  {
+   "t": 107.5,
+   "cmd": "helm --kube-context kind-rahro history rahro",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "REVISION\tUPDATED                 \tSTATUS  \tCHART               \tAPP VERSION\tDESCRIPTION                                                                                                     \n1       \tSat Dec 19 02:20:20 2026\tdeployed\trahro-platform-0.6.0\tphase6     \tInstall complete                                                                                                \n2       \tSat Dec 19 02:20:52 2026\tfailed  \trahro-platform-0.6.0\tphase6     \tUpgrade \"rahro\" failed: resource Deployment/default/gateway not ready. status: InProgress, message: Updated: ..."
+  },
+  {
+   "t": 107.6,
+   "cmd": "helm --kube-context kind-rahro rollback rahro --wait --timeout 180s",
+   "exit": 0,
+   "seconds": 0.4,
+   "output": "Rollback was a success! Happy Helming!"
+  },
+  {
+   "t": 108.0,
+   "cmd": "kubectl --context kind-rahro rollout status deployment/gateway --timeout=180s",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "deployment \"gateway\" successfully rolled out"
+  },
+  {
+   "t": 108.1,
+   "cmd": "kubectl --context kind-rahro get pods -l app=gateway -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME                       READY   STATUS        RESTARTS   AGE    IP            NODE                  NOMINATED NODE   READINESS GATES\ngateway-756f6d76f6-l5kjm   1/1     Running       0          2m3s   10.244.0.39   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-ms7qw   1/1     Running       0          2m3s   10.244.0.40   rahro-control-plane   <none>           <none>\ngateway-7c4d89bf44-6xkgn   0/1     Terminating   0          92s    10.244.0.47   rahro-control-plane   <none>           <none>"
+  },
+  {
+   "t": 108.1,
+   "cmd": "kubectl --context kind-rahro get endpoints gateway -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME      ENDPOINTS                           AGE\ngateway   10.244.0.39:8080,10.244.0.40:8080   2m3s\nWarning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+  },
+  {
+   "t": 113.3,
+   "cmd": "kubectl --context kind-rahro delete pod gateway-prober --wait=false",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "pod \"gateway-prober\" deleted"
+  },
+  {
+   "t": 113.4,
+   "cmd": "helm --kube-context kind-rahro history rahro -o json",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "[{\"revision\":1,\"updated\":\"2026-12-19T02:20:20.8942636+03:30\",\"status\":\"superseded\",\"chart\":\"rahro-platform-0.6.0\",\"app_version\":\"phase6\",\"description\":\"Install complete\"},{\"revision\":2,\"updated\":\"2026-12-19T02:20:52.6617572+03:30\",\"status\":\"failed\",\"chart\":\"rahro-platform-0.6.0\",\"app_version\":\"phase6\",\"description\":\"Upgrade \\\"rahro\\\" failed: resource Deployment/default/gateway not ready. status: InProgress, message: Updated: 1/2\\ncontext deadline exceeded\"},{\"revision\":3,\"updated\":\"2026-12-19T02:22:23.5710293+03:30\",\"status\":\"deployed\",\"chart\":\"rahro-platform-0.6.0\",\"app_version\":\"phase6\",\"rollback_revision\":1,\"description\":\"Rollback to 1\"}]"
+  },
+  {
+   "t": 117.6,
+   "cmd": "kubectl --context kind-rahro get pods -o wide",
+   "exit": 0,
+   "seconds": 0.1,
+   "output": "NAME                       READY   STATUS        RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES\napi-66784f7cdc-dpspq       1/1     Running       0          115s    10.244.0.45   rahro-control-plane   <none>           <none>\nbackend-8689d7b446-8zww5   1/1     Running       0          2m12s   10.244.0.41   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-l5kjm   1/1     Running       0          2m12s   10.244.0.39   rahro-control-plane   <none>           <none>\ngateway-756f6d76f6-ms7qw   1/1     Running       0          2m12s   10.244.0.40   rahro-control-plane   <none>           <none>\ngateway-prober             1/1     Terminating   0          106s    10.244.0.46   rahro-control-plane   <none>           <none>\nmcp-f7975b858-8d9bz        1/1     Running       0          2m12s   10.244.0.42   rahro-control-plane   <none>           <none>\nmock-a-66c956df9f-j78jb    1/1     Running       0          2m12s   10.244.0.38   rahro-control-plane   <none>           <none>\nmock-b-7c6f7d59b6-f97n9    1/1     Running       0          2m12s   10.244.0.37   rahro-control-plane   <none>           <none>\npostgres-0                 1/1     Running       0          2m12s   10.244.0.44   rahro-control-plane   <none>           <none>\nredis-86cf47f7b6-j6529     1/1     Running       0          2m12s   10.244.0.36   rahro-control-plane   <none>           <none>"
+  },
+  {
+   "t": 117.7,
+   "cmd": "kubectl --context kind-rahro top pods",
+   "exit": 1,
+   "seconds": 0.1,
+   "output": "error: Metrics API not available"
+  }
+ ],
+ "drill": {
+  "failed_upgrade_seconds": 90.5,
+  "rollback_to_ready_seconds": 0.5,
+  "probe_requests_total": 807,
+  "probe_non_200_total": 0,
+  "probe_codes": [
+   200
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "note": "Exploratory, computed offline from held-out outputs of both classifiers; not a tuned or selected configuration.",
+ "hybrid_rule": "use rules when rule confidence >= 0.8, else the LLM label",
+ "test": {
+  "cut": 0.8,
+  "n": 60,
+  "accuracy": 0.767,
+  "macro_f1": 0.709,
+  "handoff_recall": 1.0,
+  "llm_calls": 28
+ },
+ "test2": {
+  "cut": 0.8,
+  "n": 24,
+  "accuracy": 0.792,
+  "macro_f1": 0.731,
+  "handoff_recall": 1.0,
+  "llm_calls": 11
+ }
+}

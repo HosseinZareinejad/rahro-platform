@@ -1,0 +1,19 @@
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:b5197d09c3a2c93bd2b8348b4e9c1080975213ed101f3af1b96276f27ab9a30b
+    command: ["--model", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080", "--alias", "qwen-local", "--ctx-size", "4096", "--parallel", "1", "--threads", "4", "--no-webui"]
+    volumes:
+      - ./.models/qwen:/models:ro
+  gateway:
+    environment:
+      GATEWAY_CONFIG: /config/phase2.json
+    volumes:
+      - ./deploy/gateway.phase2.json:/config/phase2.json:ro
+    ports:
+      - "${RAG_GATEWAY_PUBLISH:-127.0.0.1:8080}:8080"
+    depends_on:
+      llama:
+        condition: service_started
+  api:
+    environment:
+      RAG_GENERATION: selector

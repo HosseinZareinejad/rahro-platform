@@ -1,0 +1,13 @@
+{
+  "fingerprint": "e8207bf554d81b32a0b34b4e21a5f3390ed5c971d6e964279289d527dade37e5",
+  "collection": "kb_live_e8207bf554d81b32_96a16dd6",
+  "published": false,
+  "articles": 38,
+  "chunks": 70,
+  "truncated_passages": null,
+  "chunk_words": {
+    "min": 22,
+    "max": 78,
+    "mean": 50.49
+  }
+}
