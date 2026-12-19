@@ -7,11 +7,11 @@ A passenger asks «سفرمو یه دقیقه بعد از قبول راننده 
 | Phase | What it adds | Evidence |
 |---|---|---|
 | 1 | Go gateway, SSE, fallback, cancellation | [phase 1](results/phase1/README.md) |
-| 2 | Persian RAG: E5, BM25 + RRF, reranking, cited answers | [phase 2](results/phase2/README.md) |
+| 2 | Persian RAG: E5, BM25 + RRF, reranking, cited answers; BGE cross-encoder comparison | [phase 2](results/phase2/README.md) · [BGE](results/phase2/bge/README.md) |
 | 3 | Mock backend, MCP tools, LangGraph agent, operator approval | [guide](docs/phase3.md) · [results](results/phase3/README.md) |
-| 4 | Gateway quotas, cache, breaker, cost ledger, load and failure tests | [gateway results](../llm-gateway/results/phase4/README.md) |
+| 4 | Gateway quotas, cache, breaker, cost ledger, load and failure tests; failover between two real llama.cpp servers | [gateway results](../llm-gateway/results/phase4/README.md) · [failover](../llm-gateway/results/failover/README.md) |
 | 5 | Agent evaluation, red team, local Qwen, Langfuse traces | [guide](docs/phase5.md) · [results](results/phase5/README.md) |
-| 6 | Helm on kind, failed rollout and rollback, CI gate | [results](results/phase6/README.md) · [runbook](docs/runbook.md) |
+| 6 | Helm on kind, failed rollout and rollback, gateway HPA, CI gate | [results](results/phase6/README.md) · [runbook](docs/runbook.md) |
 
 [Every reported number with its run](RESULTS.md) · [Requirements traceability](docs/traceability.md) · [Design decisions](docs/decisions/)
 
@@ -35,6 +35,14 @@ python -m scripts.k8s_drill --output results/local/phase6
 ```
 
 The drill script runs a chat smoke test, deletes the API pod during an approval wait, rolls out a gateway release that never becomes ready, rolls it back and replays the smoke test.
+
+For the autoscaling drill, install metrics-server and load the k6 image, then run the HPA drill:
+
+```powershell
+kubectl --context kind-rahro apply -k deploy/metrics-server/base   # or deploy/metrics-server/mirror if registry.k8s.io is blocked
+kind load docker-image --name rahro grafana/k6:1.2.0
+python -m scripts.hpa_drill --output results/local/phase6/hpa
+```
 
 ## Run the demo
 

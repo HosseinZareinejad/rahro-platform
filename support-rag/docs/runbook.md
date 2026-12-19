@@ -6,7 +6,7 @@ Scope: the kind cluster from `deploy/kind-config.yaml` with the `rahro-platform`
 
 | Component | kind release | Compose agent profile |
 |---|---|---|
-| Go gateway (2 replicas), Redis, two mock providers | in cluster | `compose.yaml` + `compose.agent.yaml` |
+| Go gateway (2 replicas, or 2–6 with the HPA), Redis, two mock providers | in cluster | `compose.yaml` + `compose.agent.yaml` |
 | Postgres (backend + agent state, PVC) | in cluster | `compose.agent.yaml` |
 | Mock backend, MCP server, agent API | in cluster | `compose.agent.yaml` |
 | Qdrant, E5 model service (RAG) | **outside**; the in-cluster API uses the lexical knowledge stand-in | `compose.rag.yaml` |
@@ -27,6 +27,7 @@ Scope: the kind cluster from `deploy/kind-config.yaml` with the `rahro-platform`
 | Every gateway response is 503 `quota_unavailable` | Redis unreachable while quotas fail closed | gateway `/readyz` = 503, `GatewayQuotaBackendDown` | Restore Redis. Only if budget protection may be waived, set `redis.on_error: allow`. |
 | Latency up, `fallbacks_total` rising | A provider is failing, breaker absorbing | `rahro_gateway_circuit_state`, `upstream_attempts_total` by outcome | No action while the fallback provider is healthy. Investigate the failing provider. |
 | Refund stuck at `waiting_for_approval` | Operator has not decided, or a resume failed | `GET /operator/approvals`, `agent_approval_waits.status` | Re-submit the same decision: it replays, and resumption is claimed once. |
+| Gateway HPA shows `<unknown>` CPU | metrics-server missing or not ready | `kubectl top pods`, `kubectl -n kube-system get pods -l k8s-app=metrics-server` | Install `deploy/metrics-server` (mirror overlay if the image cannot be pulled). The HPA keeps the current replica count until metrics return. |
 | Gateway rollout stuck | New pods not ready | `kubectl get pods -l app=gateway`, `kubectl get endpoints gateway`, `kubectl describe deployment gateway` | `helm rollback rahro`; old replicas keep serving (`maxUnavailable: 0`). |
 
 ## Rollback procedure (rehearsed in phase 6)

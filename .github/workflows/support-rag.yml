@@ -1,5 +1,9 @@
-name: Support API CI
-on: [push, pull_request]
+name: support-rag
+on:
+  push:
+    paths: ['support-rag/**', '.github/workflows/support-rag.yml']
+  pull_request:
+    paths: ['support-rag/**', '.github/workflows/support-rag.yml']
 
 permissions:
   contents: read
@@ -7,14 +11,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: support-rag
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements*.txt
+          cache-dependency-path: support-rag/requirements*.txt
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m ruff format --check .
       - run: python -m ruff check .

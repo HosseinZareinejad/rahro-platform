@@ -1,0 +1,22 @@
+name: Gateway integration
+# Builds the gateway and the support API from this repository and runs the phase 1 Compose checks.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - working-directory: support-rag
+        run: python scripts/verify_phase1.py --output results/phase1/compose-checks.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: compose-checks
+          path: support-rag/results/phase1/compose-checks.json

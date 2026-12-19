@@ -1,6 +1,6 @@
 # Results index
 
-Every number below links to a committed run. All data is synthetic and the providers in load and failure tests are deterministic mocks unless a row says otherwise. Hardware for all runs: Intel i7-13620H laptop, Windows 11, Docker Desktop (16 vCPU, 8 GiB VM).
+Every number below links to a committed run. All data is synthetic. The providers in load and failure tests are deterministic mocks unless a row says otherwise. Hardware for all runs: Intel i7-13620H laptop, Windows 11, Docker Desktop (16 vCPU, 8 GiB VM).
 
 ## Retrieval and answers (phase 2)
 
@@ -9,6 +9,8 @@ Every number below links to a committed run. All data is synthetic and the provi
 | Held-out Recall@5, dense baseline vs selected hybrid + rerank | 91.67% vs 90.48% (−1.19 pp, 95% CI [−3.66, 0.00]) | [test](results/phase2/test/metrics.json) |
 | Held-out extractive answers: correct / partial / incorrect | 30 / 5 / 15 of 50 | [answers](results/phase2/answers/metrics.json) |
 | Held-out Qwen2.5-1.5B evidence selector | 12 / 22 / 16 of 50; p50 1.91 s | [selector](results/phase5/selector/metrics.json) |
+| BGE cross-encoder lock, held-out Recall@5 / MRR@10 (vs E5 lock) | 95.24% / 0.897 (vs 90.48% / 0.823); p95 1.23 s vs 0.13 s | [bge](results/phase2/bge/README.md) |
+| BGE lock, extractive answers correct / partial / incorrect | 34 / 5 / 11 of 50 (E5 lock 30 / 5 / 15); false abstentions 6 vs 11 | same |
 
 ## Gateway (phase 4, mock providers with fixed 20 ms delay)
 
@@ -21,6 +23,10 @@ Every number below links to a committed run. All data is synthetic and the provi
 | Full outage of provider A | 12,001/12,001 succeeded; `GatewayCircuitOpen` fired | same |
 | Shared 60 rpm quota across two replicas | 79 admitted / 222 limited in the measured window | same |
 | Redis down, fail-closed | 196/196 → 503, readyz 503; 201/201 after recovery | same |
+| Two real llama.cpp servers, A killed then restarted under traffic | 271/271 succeeded; 104/104 served by B while A was down; slowest 1.88 s | [failover](../llm-gateway/results/failover/README.md) |
+| Same drill before `connect_timeout` (default dialer) | 246/246 succeeded; slowest 9.09 s (stale DNS for the removed container) | same |
+| Stream cut on A after the first tokens | not switched to B; closed without `[DONE]` | same |
+| golangci-lint 2.16.0 | 0 issues (11 found and fixed on first run) | [gateway README](../llm-gateway/README.md) |
 
 ## Agent (phases 3 and 5)
 
@@ -41,3 +47,4 @@ Every number below links to a committed run. All data is synthetic and the provi
 |---|---|---|
 | Agent release gate, normal vs output guard disabled | pass vs fail (RT11 premature approval claim) | [normal](results/phase6/ci/agent-gate-normal.json) · [degraded](results/phase6/ci/agent-gate-degraded.json) |
 | kind deployment, failed rollout and rollback | see phase 6 report | [phase 6](results/phase6/README.md) |
+| Gateway HPA on CPU, 600 rps in-cluster k6 | 2 → 6 replicas in 105 s, back to 2 after 92 s; 130,499 requests, 0 failed, p99 22.5 ms | [hpa](results/phase6/hpa/report.json) |
