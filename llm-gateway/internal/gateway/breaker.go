@@ -87,12 +87,6 @@ func (b *breaker) release() {
 	b.probing = false
 }
 
-func (b *breaker) current() circuitState {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	return b.state
-}
-
 func (b *breaker) setState(state circuitState) {
 	b.state = state
 	if b.onChange != nil {

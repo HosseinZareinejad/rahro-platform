@@ -148,19 +148,19 @@ func (m *mock) complete(w http.ResponseWriter, r *http.Request) {
 	}
 	if failNow(n, b.ErrorRate) {
 		m.injected.Add(1)
-		http.Error(w, "injected error", 503)
+		http.Error(w, "injected error", http.StatusServiceUnavailable)
 		return
 	}
 	switch b.Mode {
 	case "fail":
-		http.Error(w, "injected outage", 503)
+		http.Error(w, "injected outage", http.StatusServiceUnavailable)
 		return
 	case "rate_limit":
 		w.Header().Set("Retry-After", "1")
-		http.Error(w, "injected rate limit", 429)
+		http.Error(w, "injected rate limit", http.StatusTooManyRequests)
 		return
 	case "reject":
-		http.Error(w, "injected upstream rejection", 422)
+		http.Error(w, "injected upstream rejection", http.StatusUnprocessableEntity)
 		return
 	case "timeout":
 		<-r.Context().Done()
@@ -250,9 +250,9 @@ func (m *mock) content(schema, firstRole, system, last string) (string, bool) {
 		return `{"picks":[]}`, true
 	case "handoff_summary":
 		// Labeled as mock output so a reader never mistakes it for a model summary.
-		return `{"reason":"mock_summary","what_was_tried":"خلاصهٔ آزمایشی ارائه‌دهندهٔ ساختگی",` +
-			`"suggested_next_action":"بررسی پرونده توسط کارشناس",` +
-			`"transcript_summary":"[mock] این خلاصه را ارائه‌دهندهٔ آزمایشی ساخته است، نه مدل زبانی."}`, true
+		return "{\"reason\":\"mock_summary\",\"what_was_tried\":\"خلاصهٔ آزمایشی ارائه\u200cدهندهٔ ساختگی\"," +
+			"\"suggested_next_action\":\"بررسی پرونده توسط کارشناس\"," +
+			"\"transcript_summary\":\"[mock] این خلاصه را ارائه\u200cدهندهٔ آزمایشی ساخته است، نه مدل زبانی.\"}", true
 	}
 	if firstRole == "system" {
 		var fixture struct {
