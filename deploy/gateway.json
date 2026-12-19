@@ -1,0 +1,23 @@
+{
+  "request_timeout": "10s",
+  "providers": [
+    {"name": "mock-a", "base_url": "http://mock-a:8081/v1", "timeout": "3s"},
+    {"name": "mock-b", "base_url": "http://mock-b:8081/v1", "timeout": "3s"}
+  ],
+  "models": {
+    "support-default": {"chain": [{"provider": "mock-a", "model": "fixture-a"}, {"provider": "mock-b", "model": "fixture-b"}]},
+    "support-faq": {"chain": [{"provider": "mock-a", "model": "fixture-a"}]}
+  },
+  "keys": [
+    {"key_env": "GATEWAY_KEY", "tenant": "support-rag", "rpm": 6000, "tpm": 4000000, "allowed_models": ["support-default", "support-faq"], "allow_cache": true},
+    {"key_env": "LOADTEST_KEY", "tenant": "loadtest", "rpm": 10000000, "tpm": 2000000000, "allowed_models": ["support-default", "support-faq"], "allow_cache": true},
+    {"key_env": "QUOTA_KEY", "tenant": "quota-demo", "rpm": 60, "tpm": 200000, "allowed_models": ["support-default"]}
+  ],
+  "pricing": {
+    "mock-a/fixture-a": {"input_per_mtok": 0.5, "output_per_mtok": 1.5, "source": "synthetic fixture to exercise ledger math; not a provider price", "as_of": "2026-12-19"}
+  },
+  "cache": {"enabled": true, "ttl": "10m", "models": ["support-faq"]},
+  "breaker": {"failures": 5, "open_for": "10s"},
+  "retry": {"attempts_per_provider": 1, "backoff": "50ms", "max_backoff": "500ms"},
+  "redis": {"addr_env": "REDIS_ADDR", "on_error": "deny"}
+}

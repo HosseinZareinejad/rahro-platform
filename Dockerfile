@@ -1,9 +1,11 @@
 FROM golang:1.26-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 WORKDIR /src
-COPY go.mod ./
+COPY go.mod go.sum ./
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY cmd ./cmd
 COPY internal ./internal
-RUN CGO_ENABLED=0 go build -trimpath -o /out/gateway ./cmd/gateway && \
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 go build -trimpath -o /out/gateway ./cmd/gateway && \
     CGO_ENABLED=0 go build -trimpath -o /out/mockupstream ./cmd/mockupstream && \
     CGO_ENABLED=0 go build -trimpath -o /out/healthcheck ./cmd/healthcheck
 
