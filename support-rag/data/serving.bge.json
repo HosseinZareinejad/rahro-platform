@@ -1,0 +1,10 @@
+{
+  "encoder": "e5",
+  "strategy": "fixed",
+  "mode": "rerank",
+  "reranker": "bge",
+  "rerank_weight": 0.6,
+  "candidate_limit": 16,
+  "threshold": -5.664668083190918,
+  "alias": "kb_live"
+}
